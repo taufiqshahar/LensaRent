@@ -11,26 +11,42 @@ import {
   brand,
   cancellation,
   deposit,
+  filterBase,
   fromPrice,
+  handoverEveryDay,
+  handoverWindow,
   lateFee,
+  locationCount,
   maxDays,
+  minLeadHours,
   priceRows,
   whatsappGeneral,
 } from "../content/facts";
+import { moodImage, photo, screenshots } from "../content/media";
 import {
   addOnDetails,
   areaLine,
   faqs,
   kit,
+  kitPieces,
   meetupNote,
+  reasons,
   slotsNote,
   specs,
   steps,
+  trustPoints,
+  vlogComboPieces,
 } from "../content/site";
 import { addOnInputs } from "../render/addOnInputs";
 import type { SafeHtml } from "../render/html";
 import { html } from "../render/html";
 import type { BuildContext, Page } from "../render/layout";
+
+/**
+ * The landing page (redesign, Nov 2026). Editorial art direction: ink and paper, oversized
+ * serif type, real photography slots. Every claim on it is something the business does;
+ * every number comes from the settings through content/facts.ts.
+ */
 
 export function faqList(): SafeHtml {
   return html`<div class="faq">
@@ -44,207 +60,521 @@ export function faqList(): SafeHtml {
   </div>`;
 }
 
+function kicker(index: string, label: string): SafeHtml {
+  return html`<p class="kicker">
+    ${index ? html`<span class="kicker__index">${index}</span>` : null} ${label}
+  </p>`;
+}
+
 function hero(): SafeHtml {
-  // v2.1 §3/§9: the price is labelled with its package, and the deposit is NOT mentioned
-  // here; it appears in the calculator, the quote and checkout.
+  // v2.1 §3/§9: price labelled with its package; no deposit in the hero.
   return html`<section class="hero" aria-labelledby="hero-title">
-    <div class="container hero__inner">
-      <p class="eyebrow">Sewa kamera · ${areaLine}</p>
-      <h1 id="hero-title">Sewa DJI Osmo Pocket 4P</h1>
-      <p class="hero__price">
-        Mula <strong>${fromPrice}/hari</strong>
-        <span class="hero__package">${basePackage}</span>
-      </p>
-      <p class="hero__lead">
-        Kamera gimbal poket yang ringkas dan stabil, untuk vlog, percutian dan majlis anda.
-      </p>
-      <div class="hero__actions">
-        <a class="button" href="/tempah">Tempah sekarang</a>
-        <a class="button button--whatsapp" href="${whatsappGeneral}" rel="noopener"
-          >WhatsApp kami</a
-        >
-        <a class="button button--ghost" href="#semak">Tanya dahulu</a>
+    ${moodImage()}
+    <div class="hero__mood-veil" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero__grid">
+        <div>
+          ${kicker("", `Sewa kamera · ${areaLine}`)}
+          <h1 id="hero-title">
+            Abadikan setiap momen.
+            <span class="display-italic">Tanpa beli kamera mahal.</span>
+          </h1>
+          <p class="hero__lead">
+            Sewa DJI Osmo Pocket 4P — kamera gimbal poket yang stabil untuk vlog, percutian dan
+            majlis. Set lengkap dengan hard case, harga dikira terus, tempah dalam talian.
+          </p>
+          <div class="hero__price">
+            <span class="price-from">Mula</span>
+            <span class="price-figure">${fromPrice}<small>/hari</small></span>
+            <span class="package-tag">${basePackage}</span>
+          </div>
+          <div class="hero__actions">
+            <a class="button button--large" href="/tempah">Tempah sekarang</a>
+            <a class="button button--large button--light" href="#pakej">Lihat pakej</a>
+          </div>
+        </div>
+        <div class="hero__visual">
+          ${photo("hero-pocket4p", { sizes: "(min-width: 60rem) 30rem, 90vw", eager: true })}
+        </div>
       </div>
+      <ul class="facts" aria-label="Ringkasan">
+        <li><strong>${kitPieces} keping</strong><span>set asas lengkap</span></li>
+        <li>
+          <strong>${handoverWindow}</strong
+          ><span>${handoverEveryDay ? "serahan setiap hari" : "waktu serahan"}</span>
+        </li>
+        <li><strong>${locationCount} lokasi</strong><span>${areaLine}</span></li>
+        <li><strong>1–${maxDays} hari</strong><span>tempoh sewaan</span></li>
+      </ul>
     </div>
   </section>`;
 }
 
-function specsSection(): SafeHtml {
-  return html`<section class="section" aria-labelledby="spesifikasi">
+function packagesSection(): SafeHtml {
+  const vlog = addOns.find((item) => item.code === "VLOG_COMBO");
+  const lens = addOns.find((item) => item.code === "LENS_FILTER");
+  return html`<section class="section" aria-labelledby="pakej-title" id="pakej">
     <div class="container">
-      <h2 id="spesifikasi">Kenapa Pocket 4P</h2>
-      <ul class="cards">
-        ${specs.map(
-          (spec) =>
-            html`<li class="card">
-              <h3>${spec.title}</h3>
-              <p>${spec.text}</p>
+      <div class="section-head">
+        <div>
+          ${kicker("01", "Kamera & pakej")}
+          <h2 id="pakej-title">
+            Satu kamera. <span class="display-italic">Pakej yang ikut cara anda merakam.</span>
+          </h2>
+        </div>
+        <p>
+          Semua sewaan bermula dengan set asas. Tambah add-on hanya bila anda perlukannya — setiap
+          add-on dicaj ikut hari.
+        </p>
+      </div>
+
+      <div class="product">
+        ${photo("kit-standard", { sizes: "(min-width: 60rem) 42rem, 92vw" })}
+        <div>
+          <p class="kicker">Kamera yang disewa</p>
+          <h3 class="product__name">DJI Osmo Pocket 4P</h3>
+          <p class="muted">
+            Kamera poket dengan gimbal tiga paksi. Rakaman kekal stabil walaupun anda berjalan atau
+            bercakap sambil memegangnya — sesuai untuk yang mahu hasil kemas tanpa peralatan besar.
+          </p>
+          <ul class="spec-list">
+            ${specs.map((spec) => html`<li><strong>${spec.title}</strong>${spec.text}</li>`)}
+          </ul>
+        </div>
+      </div>
+
+      <ul class="packages">
+        <li class="package package--base">
+          <p class="package__type">Pakej asas</p>
+          <h3>${basePackage}</h3>
+          <p class="package__price">${fromPrice}<small> / hari, mula</small></p>
+          <ul class="package__list">
+            ${kit.map((item) => html`<li>${item}</li>`)}
+          </ul>
+          <a class="button button--block" href="/tempah">Tempah pakej asas</a>
+        </li>
+        ${
+          vlog
+            ? html`<li class="package">
+                <p class="package__type">Add-on · ${vlogComboPieces} keping</p>
+                <h3>${vlog.name}</h3>
+                <p class="package__price">+${addOnPrice(vlog)}</p>
+                <p class="package__list">${addOnDetails[vlog.code] ?? ""}</p>
+                <a class="button button--block button--ghost" href="/tempah?addon=${vlog.code}"
+                  >Tempah dengan Vlog Combo</a
+                >
+              </li>`
+            : null
+        }
+        ${
+          lens
+            ? html`<li class="package">
+                <p class="package__type">Add-on</p>
+                <h3>${lens.name}</h3>
+                <p class="package__price">+${addOnPrice(lens)}</p>
+                <p class="package__list">${addOnDetails[lens.code] ?? ""}</p>
+                <a class="button button--block button--ghost" href="/tempah?addon=${lens.code}"
+                  >Tempah dengan lens filter</a
+                >
+              </li>`
+            : null
+        }
+      </ul>
+    </div>
+  </section>`;
+}
+
+function reasonsSection(): SafeHtml {
+  return html`<section class="section section--paper-2" aria-labelledby="kenapa-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          ${kicker("02", `Kenapa ${brand}`)}
+          <h2 id="kenapa-title">
+            Rakam lebih, <span class="display-italic">bimbang kurang.</span>
+          </h2>
+        </div>
+        <p>Perkara yang kami buat untuk memudahkan anda, dari tempahan hingga pemulangan.</p>
+      </div>
+      <ol class="reasons">
+        ${reasons.map(
+          (reason) =>
+            html`<li>
+              <h3>${reason.title}</h3>
+              <p>${reason.text}</p>
             </li>`,
         )}
-      </ul>
+      </ol>
     </div>
   </section>`;
 }
 
-function kitSection(): SafeHtml {
-  return html`<section class="section section--alt" aria-labelledby="kit">
+function inTheBoxSection(): SafeHtml {
+  const vlog = addOns.find((item) => item.code === "VLOG_COMBO");
+  const lens = addOns.find((item) => item.code === "LENS_FILTER");
+  return html`<section class="section" aria-labelledby="kit-title" id="kit">
     <div class="container">
-      <h2 id="kit">Apa yang anda terima — ${basePackage}</h2>
-      <ul class="checklist">
-        ${kit.map((item) => html`<li>${item}</li>`)}
-      </ul>
-    </div>
-  </section>`;
-}
-
-function pricingSection(): SafeHtml {
-  return html`<section class="section" aria-labelledby="harga" id="harga">
-    <div class="container pricing">
-      <div>
-        <h2>Harga</h2>
-        <p class="muted">${basePackage}</p>
-        <table class="price-table">
-          <caption class="visually-hidden">
-            Harga sewa mengikut tempoh
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">Tempoh</th>
-              <th scope="col">Harga sewa</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${priceRows.map(
-              (row) =>
-                html`<tr>
-                  <th scope="row">${row.label}</th>
-                  <td>${row.price}</td>
-                </tr>`,
-            )}
-          </tbody>
-        </table>
-        ${
-          addOns.length > 0
-            ? html`<h3>Add-on</h3>
-                <ul class="addon-cards">
-                  ${addOns.map(
-                    (item) =>
-                      html`<li class="card addon-card">
-                        <p class="addon-card__price">+${addOnPrice(item)}</p>
-                        <h4>${item.name}</h4>
-                        <p class="small">${addOnDetails[item.code] ?? ""}</p>
-                        <p class="muted small">Dicaj setiap hari sewa.</p>
-                      </li>`,
-                  )}
-                </ul>`
-            : null
-        }
-        <p class="muted">${meetupNote}</p>
+      <div class="section-head">
+        <div>
+          ${kicker("03", "Isi kotak")}
+          <h2 id="kit-title">
+            Tahu tepat <span class="display-italic">apa yang anda terima.</span>
+          </h2>
+        </div>
+        <p>
+          Setiap item disemak bersama anda semasa serahan dan pemulangan. Gambar di bawah ialah kit
+          sebenar kami.
+        </p>
       </div>
-
-      <form class="calculator card" id="kalkulator" aria-labelledby="kalkulator-title">
-        <h3 id="kalkulator-title">Kira anggaran</h3>
-        <label for="calc-days">Bilangan hari</label>
-        <select id="calc-days" name="days">
-          ${Array.from({ length: maxDays }, (_, index) => {
-            const days = (index + 1).toString();
-            return html`<option value="${days}">${days} hari</option>`;
-          })}
-        </select>
+      <div class="gallery">
+        <figure>
+          ${photo("detail-gimbal", { sizes: "(min-width: 48rem) 40rem, 92vw" })}
+          <figcaption>Gimbal tiga paksi dan skrin.</figcaption>
+        </figure>
+        <figure>
+          ${photo("detail-hardcase", { sizes: "(min-width: 48rem) 28rem, 92vw" })}
+          <figcaption>LionShield Hard Case — kamera dibawa dengan selamat.</figcaption>
+        </figure>
+        <figure>
+          ${photo("addon-vlog-combo", { sizes: "(min-width: 48rem) 28rem, 92vw" })}
+          <figcaption>Add-on Vlog Combo + Powerbank.</figcaption>
+        </figure>
+        <figure>
+          ${photo("addon-lens-filter", { sizes: "(min-width: 48rem) 28rem, 92vw" })}
+          <figcaption>Add-on lens filter: CPL dan VND 2-32.</figcaption>
+        </figure>
+      </div>
+      <div class="kit-columns">
+        <div>
+          <h3>Set asas · ${kitPieces} keping</h3>
+          <ul class="kit-list">
+            ${kit.map((item) => html`<li>${item}</li>`)}
+          </ul>
+        </div>
         ${
-          addOns.length > 0
-            ? html`<fieldset>
-                <legend>Add-on (setiap hari)</legend>
-                ${addOnInputs({ details: false })}
-              </fieldset>`
+          vlog
+            ? html`<div>
+                <h3>${vlog.name} · ${vlogComboPieces} keping</h3>
+                <p class="muted">${addOnDetails[vlog.code] ?? ""}</p>
+              </div>`
             : null
         }
-        <dl class="calculator__result" aria-live="polite">
-          <div>
-            <dt>Sewa</dt>
-            <dd data-out="rental">${fromPrice}</dd>
-          </div>
-          <div>
-            <dt>Add-on</dt>
-            <dd data-out="addons">RM0</dd>
-          </div>
-          <div class="calculator__total">
-            <dt>Jumlah sewa</dt>
-            <dd data-out="charges">${fromPrice}</dd>
-          </div>
-          <div>
-            <dt>Deposit (dipulangkan, berasingan)</dt>
-            <dd data-out="deposit">${deposit}</dd>
-          </div>
-          <div class="calculator__total">
-            <dt>Jumlah dibayar</dt>
-            <dd data-out="total"></dd>
-          </div>
-        </dl>
-        <p class="muted small">Anggaran sahaja. Jumlah muktamad disahkan semasa tempahan.</p>
-      </form>
+        ${
+          lens
+            ? html`<div>
+                <h3>${lens.name}</h3>
+                <p class="muted">
+                  ${lens.options.map((option) => option.name).join(" / ")}, atau kedua-duanya.
+                  ${filterBase} disertakan tanpa caj.
+                </p>
+              </div>`
+            : null
+        }
+      </div>
     </div>
   </section>`;
 }
 
 function stepsSection(): SafeHtml {
-  return html`<section class="section section--alt" aria-labelledby="cara-tempah" id="cara-tempah">
+  return html`<section class="section section--paper-2" aria-labelledby="cara-title" id="cara-sewa">
     <div class="container">
-      <h2>Cara tempah</h2>
-      <ol class="steps">
+      <div class="section-head">
+        <div>
+          ${kicker("04", "Cara sewa")}
+          <h2 id="cara-title">Lima langkah. <span class="display-italic">Tiada kejutan.</span></h2>
+        </div>
+        <p>${slotsNote} ${meetupNote}</p>
+      </div>
+      <ol class="timeline">
         ${steps.map(
           (step) =>
-            html`<li class="steps__item">
+            html`<li>
               <h3>${step.title}</h3>
               <p>${step.text}</p>
             </li>`,
         )}
       </ol>
-      <p class="muted">${slotsNote}</p>
     </div>
   </section>`;
 }
 
-function policySection(): SafeHtml {
-  return html`<section class="section" aria-labelledby="polisi-ringkas">
+function trustSection(): SafeHtml {
+  return html`<section class="section section--ink" aria-labelledby="yakin-title" id="yakin">
+    <div class="container trust">
+      <div>
+        ${kicker("05", "Sewa dengan yakin")}
+        <h2 id="yakin-title">
+          Menyewa kamera daripada orang baharu?
+          <span class="display-italic">Kami faham.</span>
+        </h2>
+        <p class="muted">
+          Ini yang berlaku pada setiap sewaan — supaya anda tahu apa yang dijangka, dan kami berdua
+          dilindungi.
+        </p>
+        <p>
+          <a href="/polisi">Polisi sewaan</a> · <a href="/terma">Terma &amp; syarat</a> ·
+          <a href="/privasi">Privasi</a>
+        </p>
+      </div>
+      <div>
+        <ul class="trust__list">
+          ${trustPoints.map(
+            (point) =>
+              html`<li>
+                <h3>${point.title}</h3>
+                <p>${point.text}</p>
+              </li>`,
+          )}
+        </ul>
+        <p class="honest-note">
+          Kami perniagaan tempatan yang baru bermula, jadi belum ada ulasan untuk dipaparkan. Kami
+          hanya akan menunjukkan ulasan daripada pelanggan sebenar.
+        </p>
+      </div>
+    </div>
+  </section>`;
+}
+
+function pricingSection(): SafeHtml {
+  return html`<section class="section" aria-labelledby="harga-title" id="harga">
     <div class="container">
-      <h2 id="polisi-ringkas">Polisi ringkas</h2>
-      <ul class="cards">
-        <li class="card">
-          <h3>Deposit</h3>
-          <p>${deposit}, dipulangkan melalui DuitNow selepas unit diperiksa.</p>
-        </li>
-        <li class="card">
-          <h3>Pembatalan</h3>
-          <p>
-            Lebih ${cancellation.fullAbove.toString()} jam sebelum ambil: bayaran balik penuh. Lebih
-            dekat dari itu, caj ${cancellation.fee} mungkin dikenakan.
+      <div class="section-head">
+        <div>
+          ${kicker("06", "Harga")}
+          <h2 id="harga-title">
+            Harga telus, <span class="display-italic">dikira sebelum bayar.</span>
+          </h2>
+        </div>
+        <p>${basePackage}. Setiap 24 jam yang dimulakan dikira satu hari.</p>
+      </div>
+      <div class="pricing">
+        <div>
+          <table class="rate-table">
+            <caption class="visually-hidden">
+              Harga sewa mengikut tempoh
+            </caption>
+            <thead class="visually-hidden">
+              <tr>
+                <th scope="col">Tempoh</th>
+                <th scope="col">Harga sewa</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${priceRows.map(
+                (row) =>
+                  html`<tr>
+                    <th scope="row">${row.label}</th>
+                    <td>${row.price}</td>
+                  </tr>`,
+              )}
+            </tbody>
+          </table>
+          <h3>Add-on, dicaj setiap hari</h3>
+          <ul class="addon-rates">
+            ${addOns.map(
+              (item) =>
+                html`<li class="addon-rate">
+                  <p class="addon-rate__price">+${addOnPrice(item)}</p>
+                  <h4>${item.name}</h4>
+                  <p>${addOnDetails[item.code] ?? ""}</p>
+                </li>`,
+            )}
+          </ul>
+          <h3>Caj lain, jika berlaku</h3>
+          <ul class="charges">
+            <li>
+              <strong>Lewat pulang</strong>
+              Tempoh ihsan ${lateFee.grace.toString()} minit, kemudian ${lateFee.perBlock} bagi
+              setiap ${lateFee.blockHours.toString()} jam, dihadkan kepada ${lateFee.cap} bagi
+              setiap 24 jam.
+            </li>
+            <li>
+              <strong>Pembatalan</strong>
+              Lebih ${cancellation.fullAbove.toString()} jam sebelum ambil: bayaran balik penuh.
+              Lebih dekat: tukar tarikh sekali atau caj ${cancellation.fee}.
+              <a href="/polisi">Butiran</a>
+            </li>
+            <li>
+              <strong>Kerosakan atau kehilangan</strong>
+              Mengikut nilai ganti dalam perjanjian sewaan, ditolak daripada deposit.
+            </li>
+          </ul>
+          <p class="muted small">Sewaan paling lama ${maxDays.toString()} hari. ${meetupNote}</p>
+        </div>
+
+        <form class="calculator card" id="kalkulator" aria-labelledby="kalkulator-title">
+          <h3 id="kalkulator-title">Kira anggaran</h3>
+          <label for="calc-days">Bilangan hari</label>
+          <select id="calc-days" name="days">
+            ${Array.from({ length: maxDays }, (_, index) => {
+              const days = (index + 1).toString();
+              return html`<option value="${days}">${days} hari</option>`;
+            })}
+          </select>
+          ${
+            addOns.length > 0
+              ? html`<fieldset>
+                  <legend>Add-on (setiap hari)</legend>
+                  ${addOnInputs({ details: false })}
+                </fieldset>`
+              : null
+          }
+          <dl class="calculator__result" aria-live="polite">
+            <div>
+              <dt>Sewa</dt>
+              <dd data-out="rental">${fromPrice}</dd>
+            </div>
+            <div>
+              <dt>Add-on</dt>
+              <dd data-out="addons">RM0</dd>
+            </div>
+            <div class="calculator__total">
+              <dt>Jumlah sewa</dt>
+              <dd data-out="charges">${fromPrice}</dd>
+            </div>
+            <div>
+              <dt>Deposit (dipulangkan, berasingan)</dt>
+              <dd data-out="deposit">${deposit}</dd>
+            </div>
+            <div class="calculator__total">
+              <dt>Jumlah dibayar</dt>
+              <dd data-out="total"></dd>
+            </div>
+          </dl>
+          <a class="button button--block" href="/tempah">Pilih tarikh &amp; tempah</a>
+          <p class="muted small">
+            Anggaran. Jumlah muktamad dikira semula oleh sistem sebelum anda membayar.
           </p>
+        </form>
+      </div>
+    </div>
+  </section>`;
+}
+
+function bookingShowcase(): SafeHtml | null {
+  const shots = screenshots();
+  if (!shots) return null;
+  return html`<section
+    class="section section--paper-2"
+    aria-labelledby="tempah-title"
+    id="tempah-online"
+  >
+    <div class="container">
+      <div class="section-head">
+        <div>
+          ${kicker("07", "Tempah dalam talian")}
+          <h2 id="tempah-title">
+            Tempah dalam <span class="display-italic">beberapa minit.</span>
+          </h2>
+        </div>
+        <p>
+          Paparan sebenar sistem tempahan kami. Anda nampak tarikh yang kosong dan jumlah penuh
+          sebelum membayar.
+        </p>
+      </div>
+      <ul class="screens">
+        <li>
+          <figure>
+            <img
+              class="screen"
+              src="/images/screens/calendar.webp"
+              width="720"
+              height="${shots.calendar}"
+              alt="Kalendar tempahan LensaRent: tarikh yang sudah penuh tidak boleh dipilih"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              <strong>Pilih tarikh kosong</strong>
+              <span>Tarikh yang penuh dikelabukan. Tempoh dan waktu serahan dipaparkan.</span>
+            </figcaption>
+          </figure>
         </li>
-        <li class="card">
-          <h3>Lewat pulang</h3>
-          <p>
-            Tempoh ihsan ${lateFee.grace.toString()} minit, kemudian ${lateFee.perBlock} setiap
-            ${lateFee.blockHours.toString()} jam.
-          </p>
+        <li>
+          <figure>
+            <img
+              class="screen"
+              src="/images/screens/summary.webp"
+              width="720"
+              height="${shots.summary}"
+              alt="Ringkasan harga tempahan: sewa, add-on, deposit dan jumlah"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              <strong>Semak jumlah</strong>
+              <span>Sewa, add-on dan deposit dipaparkan berasingan sebelum bayar.</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img
+              class="screen"
+              src="/images/screens/status.webp"
+              width="720"
+              height="${shots.status}"
+              alt="Contoh halaman status tempahan selepas bayaran disahkan"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              <strong>Bayar &amp; terima pengesahan</strong>
+              <span>Status tempahan dan resit sentiasa boleh disemak semula.</span>
+            </figcaption>
+          </figure>
         </li>
       </ul>
-      <p><a href="/polisi">Baca polisi sewaan penuh</a></p>
+      <p><a class="button" href="/tempah">Cuba pilih tarikh</a></p>
     </div>
   </section>`;
 }
 
-function reviewsSection(): SafeHtml {
-  // Real reviews only. Never invent testimonials.
-  return html`<section class="section section--alt" aria-labelledby="ulasan">
-    <div class="container">
-      <h2 id="ulasan">Ulasan pelanggan</h2>
-      <p class="muted">
-        Kami baru bermula, jadi belum ada ulasan lagi. Ulasan pelanggan sebenar akan dipaparkan di
-        sini.
-      </p>
+function faqSection(): SafeHtml {
+  return html`<section class="section" aria-labelledby="soalan-title" id="soalan">
+    <div class="container faq-layout">
+      <div>
+        ${kicker("08", "Soalan lazim")}
+        <h2 id="soalan-title">Soalan <span class="display-italic">sebelum menyewa.</span></h2>
+        <div class="contact-card">
+          <p><strong>Ada soalan lain?</strong></p>
+          <p class="muted">Kami jawab melalui WhatsApp.</p>
+          <a class="button button--whatsapp button--block" href="${whatsappGeneral}" rel="noopener"
+            >WhatsApp kami</a
+          >
+        </div>
+      </div>
+      <div>${faqList()}</div>
     </div>
   </section>`;
+}
+
+function finale(): SafeHtml {
+  return html`<section class="finale" aria-labelledby="finale-title">
+    ${moodImage()}
+    <div class="hero__mood-veil" aria-hidden="true"></div>
+    <div class="container finale__inner">
+      ${kicker("09", "Sedia?")}
+      <h2 id="finale-title">Sedia untuk cipta <span class="display-italic">momen anda?</span></h2>
+      <p>
+        Pilih tarikh anda sekarang — harga dikira serta-merta, dan tarikh ditahan sementara anda
+        membayar. Tempah sekurang-kurangnya ${minLeadHours.toString()} jam lebih awal.
+      </p>
+      <div class="hero__actions">
+        <a class="button button--large" href="/tempah">Tempah sekarang</a>
+        <a class="button button--large button--whatsapp" href="${whatsappGeneral}" rel="noopener"
+          >WhatsApp kami</a
+        >
+      </div>
+    </div>
+  </section>`;
+}
+
+function stickyCta(): SafeHtml {
+  return html`<div class="sticky-cta" id="sticky-cta" data-hidden="true">
+    <p class="sticky-cta__price">${fromPrice}/hari<small>${basePackage}</small></p>
+    <a class="button" href="/tempah">Tempah</a>
+  </div>`;
 }
 
 function select(
@@ -264,112 +594,110 @@ function select(
 }
 
 function leadForm(context: BuildContext): SafeHtml {
-  return html`<section class="section section--brand" aria-labelledby="semak-title" id="semak">
-    <div class="container narrow">
-      <h2 id="semak-title">Semak tarikh</h2>
-      <p>
-        Beritahu kami tarikh yang anda mahu. Kami akan sahkan ketersediaan melalui WhatsApp,
-        biasanya pada hari yang sama.
-      </p>
-      <form
-        class="lead-form card"
-        id="lead-form"
-        novalidate
-        data-sitekey="${context.turnstileSiteKey}"
-      >
-        <div class="field">
-          <label for="name">Nama</label>
-          <input
-            id="name"
-            name="name"
-            autocomplete="name"
-            required
-            minlength="2"
-            maxlength="80"
-            aria-describedby="name-error"
-          />
-          <p class="field__error" id="name-error" hidden></p>
-        </div>
-        <div class="field">
-          <label for="phone">No. telefon bimbit (WhatsApp)</label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            inputmode="tel"
-            autocomplete="tel"
-            placeholder="012-345 6789"
-            required
-            maxlength="20"
-            aria-describedby="phone-error"
-          />
-          <p class="field__error" id="phone-error" hidden></p>
-        </div>
-        <div class="field">
-          <label for="desiredDate">Tarikh diingini <span class="muted">(tidak wajib)</span></label>
-          <input
-            id="desiredDate"
-            name="desiredDate"
-            type="date"
-            aria-describedby="desiredDate-error"
-          />
-          <p class="field__error" id="desiredDate-error" hidden></p>
-        </div>
-        ${select("usage", "Untuk apa?", LEAD_USAGES, LEAD_USAGE_LABELS)}
-        ${select("source", "Dari mana anda tahu tentang kami?", LEAD_SOURCES, LEAD_SOURCE_LABELS)}
-        <div class="field">
-          <label class="check">
-            <input
-              id="consent"
-              name="consent"
-              type="checkbox"
-              required
-              aria-describedby="consent-error"
-            />
-            <span
-              >Saya bersetuju ${brand} menghubungi saya melalui WhatsApp dan memproses maklumat ini
-              mengikut <a href="/privasi">notis privasi</a>.</span
-            >
-          </label>
-          <p class="field__error" id="consent-error" hidden></p>
-        </div>
-        <div class="turnstile" id="turnstile"></div>
-        <p class="field__error" id="turnstileToken-error" hidden></p>
-        <button class="button button--block" type="submit">Hantar</button>
-        <p class="form-status" id="lead-status" role="status" aria-live="polite"></p>
-      </form>
-      <noscript>
-        <p>
-          Borang ini memerlukan JavaScript. Anda juga boleh
-          <a href="${whatsappGeneral}">WhatsApp kami terus</a>.
+  return html`<section class="section section--paper-2" aria-labelledby="semak-title" id="semak">
+    <div class="container ask">
+      <div>
+        <p class="kicker"><span class="kicker__index">10</span> Tanya dahulu</p>
+        <h2 id="semak-title">Belum pasti? Tinggalkan nombor anda.</h2>
+        <p class="muted">
+          Beritahu kami tarikh yang anda mahu. Kami hubungi anda melalui WhatsApp untuk menjawab
+          soalan dan mengesahkan ketersediaan.
         </p>
-      </noscript>
-      <p class="muted">
-        Lebih suka bercakap terus? <a href="${whatsappGeneral}" rel="noopener">WhatsApp kami</a>.
-      </p>
+      </div>
+      <div>
+        <form
+          class="lead-form card"
+          id="lead-form"
+          novalidate
+          data-sitekey="${context.turnstileSiteKey}"
+        >
+          <div class="field">
+            <label for="name">Nama</label>
+            <input
+              id="name"
+              name="name"
+              autocomplete="name"
+              required
+              minlength="2"
+              maxlength="80"
+              aria-describedby="name-error"
+            />
+            <p class="field__error" id="name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="phone">No. telefon bimbit (WhatsApp)</label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              placeholder="012-345 6789"
+              required
+              maxlength="20"
+              aria-describedby="phone-error"
+            />
+            <p class="field__error" id="phone-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="desiredDate"
+              >Tarikh diingini <span class="muted">(tidak wajib)</span></label
+            >
+            <input
+              id="desiredDate"
+              name="desiredDate"
+              type="date"
+              aria-describedby="desiredDate-error"
+            />
+            <p class="field__error" id="desiredDate-error" hidden></p>
+          </div>
+          ${select("usage", "Untuk apa?", LEAD_USAGES, LEAD_USAGE_LABELS)}
+          ${select("source", "Dari mana anda tahu tentang kami?", LEAD_SOURCES, LEAD_SOURCE_LABELS)}
+          <div class="field">
+            <label class="check">
+              <input
+                id="consent"
+                name="consent"
+                type="checkbox"
+                required
+                aria-describedby="consent-error"
+              />
+              <span
+                >Saya bersetuju ${brand} menghubungi saya melalui WhatsApp dan memproses maklumat
+                ini mengikut <a href="/privasi">notis privasi</a>.</span
+              >
+            </label>
+            <p class="field__error" id="consent-error" hidden></p>
+          </div>
+          <div class="turnstile" id="turnstile"></div>
+          <p class="field__error" id="turnstileToken-error" hidden></p>
+          <button class="button button--block" type="submit">Hantar</button>
+          <p class="form-status" id="lead-status" role="status" aria-live="polite"></p>
+        </form>
+        <noscript>
+          <p>
+            Borang ini memerlukan JavaScript. Anda juga boleh
+            <a href="${whatsappGeneral}">WhatsApp kami terus</a>.
+          </p>
+        </noscript>
+        <p class="muted">
+          Lebih suka bercakap terus? <a href="${whatsappGeneral}" rel="noopener">WhatsApp kami</a>.
+        </p>
+      </div>
     </div>
   </section>`;
 }
 
-function faqSection(): SafeHtml {
-  return html`<section class="section" aria-labelledby="soalan">
-    <div class="container narrow">
-      <h2 id="soalan">Soalan lazim</h2>
-      ${faqList()}
-      <p><a href="/soalan-lazim">Lihat semua soalan</a></p>
-    </div>
-  </section>`;
-}
-
-/** The landing page, in the order of master prompt §11. */
+/** The landing page: the conversion order of the redesign brief. */
 export const landingPage: Page = {
   entry: "index",
   path: "/",
-  title: `Sewa DJI Osmo Pocket 4P · ${areaLine} | ${brand}`,
-  description: `Sewa kamera DJI Osmo Pocket 4P di ${areaLine}. Mulai ${fromPrice} sehari, deposit ${deposit} dipulangkan. Semak tarikh sekarang.`,
+  title: `Sewa DJI Osmo Pocket 4P di ${areaLine} — mula ${fromPrice}/hari | ${brand}`,
+  description: `Sewa kamera DJI Osmo Pocket 4P di ${areaLine}. ${basePackage}, mula ${fromPrice} sehari. Pilih tarikh kosong, lihat jumlah penuh dan tempah dalam talian.`,
   script: "/src/main.ts",
+  bodyClass: "has-sticky-cta",
   body: (context) =>
-    html`${hero()} ${/* Section 2, demo video: added once a real video exists. */ null}
-    ${specsSection()} ${kitSection()} ${pricingSection()} ${stepsSection()} ${leadForm(context)}
-    ${policySection()} ${reviewsSection()} ${faqSection()}`,
+    html`${hero()} ${packagesSection()} ${reasonsSection()} ${inTheBoxSection()} ${stepsSection()}
+    ${trustSection()} ${pricingSection()} ${bookingShowcase()} ${faqSection()} ${leadForm(context)}
+    ${finale()} ${stickyCta()}`,
 };

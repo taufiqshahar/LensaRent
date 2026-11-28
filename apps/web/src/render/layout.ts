@@ -1,4 +1,11 @@
-import { brand, phoneDisplay, settings, whatsappGeneral } from "../content/facts";
+import {
+  brand,
+  listBm,
+  locationNames,
+  phoneDisplay,
+  settings,
+  whatsappGeneral,
+} from "../content/facts";
 import { draft } from "./drafts";
 import type { SafeHtml } from "./html";
 import { html, trusted } from "./html";
@@ -26,6 +33,8 @@ export interface Page {
   hidden?: boolean;
   /** No site header/footer (admin). */
   bare?: boolean;
+  /** Extra class on <body>, e.g. room for the phone booking bar. */
+  bodyClass?: string;
 }
 
 const business = settings.businessInfo;
@@ -51,35 +60,76 @@ function businessDetails(): SafeHtml {
   </address>`;
 }
 
+/** The wordmark: "LensaRent" set as "Lensa" + italic "Rent". */
+export function brandMark(): SafeHtml {
+  return brand.endsWith("Rent") ? html`${brand.slice(0, -4)}<em>Rent</em>` : html`${brand}`;
+}
+
+const NAV_LINKS = [
+  { href: "/#pakej", label: "Pakej" },
+  { href: "/#harga", label: "Harga" },
+  { href: "/#cara-sewa", label: "Cara sewa" },
+  { href: "/#soalan", label: "Soalan" },
+  { href: "#hubungi", label: "Hubungi" },
+] as const;
+
 function header(): SafeHtml {
   return html`<header class="site-header">
     <div class="container site-header__inner">
-      <a class="brand" href="/">${brand}</a>
+      <a class="brand" href="/" aria-label="${brand}, laman utama">${brandMark()}</a>
       <nav aria-label="Utama">
         <ul class="nav">
-          <li><a href="/#harga">Harga</a></li>
-          <li><a href="/#cara-tempah">Cara tempah</a></li>
-          <li><a href="/soalan-lazim">Soalan lazim</a></li>
-          <li><a href="/#semak">Semak tarikh</a></li>
-          <li><a class="button button--small" href="/tempah">Tempah</a></li>
+          ${NAV_LINKS.map((link) => html`<li><a href="${link.href}">${link.label}</a></li>`)}
         </ul>
       </nav>
+      <div class="header__actions">
+        <details class="menu">
+          <summary>Menu</summary>
+          <ul class="menu__panel">
+            ${NAV_LINKS.map((link) => html`<li><a href="${link.href}">${link.label}</a></li>`)}
+            <li><a href="${whatsappGeneral}" rel="noopener">WhatsApp ${phoneDisplay}</a></li>
+          </ul>
+        </details>
+        <a class="button button--small" href="/tempah">Tempah</a>
+      </div>
     </div>
   </header>`;
 }
 
 function footer(): SafeHtml {
   const year = new Date().getFullYear().toString();
-  return html`<footer class="site-footer">
+  return html`<footer class="site-footer" id="hubungi">
     <div class="container footer__grid">
-      ${businessDetails()}
+      <div>
+        <a class="brand" href="/">${brandMark()}</a>
+        <p class="footer__about">
+          Sewa DJI Osmo Pocket 4P di ${listBm(locationNames)}. Set lengkap dengan hard case, harga
+          telus dan tempahan dalam talian.
+        </p>
+        <p>
+          <a class="button button--whatsapp" href="${whatsappGeneral}" rel="noopener"
+            >WhatsApp ${phoneDisplay}</a
+          >
+        </p>
+        ${businessDetails()}
+      </div>
+      <nav aria-label="Laman">
+        <p class="footer__title">Laman</p>
+        <ul class="footer__links">
+          <li><a href="/tempah">Tempah</a></li>
+          <li><a href="/#pakej">Pakej</a></li>
+          <li><a href="/#harga">Harga</a></li>
+          <li><a href="/#cara-sewa">Cara sewa</a></li>
+          <li><a href="/soalan-lazim">Soalan lazim</a></li>
+        </ul>
+      </nav>
       <nav aria-label="Polisi">
+        <p class="footer__title">Polisi</p>
         <ul class="footer__links">
           <li><a href="/terma">Terma &amp; syarat</a></li>
-          <li><a href="/privasi">Notis privasi</a></li>
           <li><a href="/polisi">Polisi sewaan</a></li>
+          <li><a href="/privasi">Notis privasi</a></li>
           <li><a href="/panduan">Panduan sewaan</a></li>
-          <li><a href="/soalan-lazim">Soalan lazim</a></li>
         </ul>
       </nav>
     </div>
@@ -112,6 +162,10 @@ function localBusinessJsonLd(context: BuildContext): SafeHtml | null {
   );
 }
 
+function bodyClass(page: Page): string {
+  return [page.bare ? "bare" : "", page.bodyClass ?? ""].filter((name) => name !== "").join(" ");
+}
+
 /** A complete HTML document for a page. */
 export function renderDocument(
   page: Page,
@@ -140,11 +194,25 @@ export function renderDocument(
     <meta property="og:description" content="${page.description}" />
     ${canonical ? html`<meta property="og:url" content="${canonical}" />` : null}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/fonts/instrument-serif-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/manrope-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/src/styles.css" />
     ${page.path === "/" ? localBusinessJsonLd(context) : null}
     ${page.script ? html`<script type="module" src="${page.script}"></script>` : null}
   </head>
-  <body${page.bare ? html` class="bare"` : null}>
+  <body${bodyClass(page) ? html` class="${bodyClass(page)}"` : null}>
     ${hasDrafts() && context.mode !== "production" ? draftBanner() : null}
     <a class="skip-link" href="#kandungan">Langkau ke kandungan</a>
     ${page.bare ? null : header()}

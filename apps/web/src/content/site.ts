@@ -3,6 +3,7 @@ import {
   addOnPrice,
   addOns,
   brand,
+  phoneDisplay,
   cancellation,
   deposit,
   lateFee,
@@ -45,6 +46,12 @@ export const specs = draft("Spesifikasi Pocket 4P (sahkan dengan dji.com/my)", [
   },
 ]);
 
+/** v2.1 §1 (confirmed by the owner): the base set is 10 pieces. */
+export const kitPieces = 10;
+
+/** v2.1 §2: the Vlog Combo add-on is 14 pieces. */
+export const vlogComboPieces = 14;
+
 /** v2.1 §1 (confirmed by the owner): the base set, 10 pieces. */
 export const kit = [
   "DJI Osmo Pocket 4P",
@@ -66,22 +73,83 @@ export const addOnDetails: Readonly<Record<string, string>> = {
 
 export const optionalKit = addOns.map((item) => item.name);
 
+/** How renting works: the real online flow, step by step. */
 export const steps = [
   {
-    title: "Semak tarikh",
-    text: "Isi borang di bawah atau WhatsApp kami dengan tarikh yang anda mahu.",
+    title: "Pilih pakej",
+    text: "Mula dengan Standard Combo + hard case. Tambah Vlog Combo atau lens filter jika perlu.",
   },
   {
-    title: "Kami sahkan",
-    text: "Kami semak ketersediaan dan maklumkan jumlah bayaran serta slot serahan melalui WhatsApp.",
+    title: "Pilih tarikh",
+    text: `Kalendar hanya membenarkan tarikh yang masih kosong. Tempah sekurang-kurangnya ${minLeadHours.toString()} jam lebih awal, sehingga ${maxDays.toString()} hari.`,
   },
-  draft("Langkah bayaran & pengesahan identiti (Fasa 1, manual)", {
+  {
+    title: "Bayar dalam talian",
+    text: "Sewa, add-on dan deposit dalam satu bayaran melalui CHIP (FPX, kad atau e-dompet). Tarikh anda ditahan sementara anda membayar.",
+  },
+  {
     title: "Ambil kamera",
-    text: `Jumpa kami di ${areaLine}. Bawa MyKad untuk pengesahan, buat bayaran sewa dan deposit ${deposit}, dan semak kit bersama kami.`,
-  }),
+    text: `Jumpa kami di ${areaLine}. Bawa MyKad; kami catat 4 digit terakhir sahaja. Kita semak kit bersama-sama.`,
+  },
   {
     title: "Pulangkan",
-    text: `Pulangkan pada slot yang dipersetujui. Deposit ${deposit} dipulangkan selepas pemeriksaan unit.`,
+    text: `Pulangkan pada slot yang dipilih. Selepas unit diperiksa, deposit ${deposit} dipulangkan melalui DuitNow.`,
+  },
+];
+
+/** Why rent here. Each point is something the business really does. */
+export const reasons = [
+  {
+    title: "Lebih jimat daripada membeli",
+    text: "Bayar hanya untuk hari anda guna. Sesuai untuk percutian, majlis atau projek sekali-sekala.",
+  },
+  {
+    title: "Set lengkap, sedia guna",
+    text: "Set asas 10 keping termasuk hard case. Tambah Vlog Combo atau lens filter hanya bila perlu.",
+  },
+  {
+    title: "Harga telus",
+    text: "Jumlah dikira serta-merta sebelum anda bayar. Tiada caj tersembunyi; caj lain ditulis dalam polisi.",
+  },
+  {
+    title: "Tempah dalam talian",
+    text: "Pilih tarikh kosong, bayar dengan FPX, kad atau e-dompet, dan terima pengesahan serta resit.",
+  },
+  {
+    title: "Serahan dekat dengan anda",
+    text: `Di ${areaLine}, dalam slot masa yang tetap setiap hari.`,
+  },
+  {
+    title: "Bantuan melalui WhatsApp",
+    text: "Tanya apa sahaja sebelum menempah, atau semasa anda menggunakan kamera.",
+  },
+];
+
+/** Trust: what actually happens to protect both sides. No invented guarantees. */
+export const trustPoints = [
+  {
+    title: "Setiap unit diperiksa",
+    text: "Sebelum serahan dan selepas pemulangan, kami ikut senarai semak dan mengambil gambar keadaan unit sebagai rekod bersama.",
+  },
+  {
+    title: "Deposit dipulangkan",
+    text: `Deposit ${deposit} dipegang sepanjang sewaan dan dipulangkan melalui DuitNow selepas pemeriksaan. Potongan hanya untuk caj lewat, kerosakan atau kehilangan, mengikut polisi bertulis.`,
+  },
+  {
+    title: "MyKad tidak disimpan",
+    text: "Kami menyemak MyKad secara bersemuka dan hanya merekod 4 digit terakhir. Tiada salinan atau gambar MyKad disimpan.",
+  },
+  {
+    title: "Bayaran melalui CHIP",
+    text: "Bayaran diproses oleh CHIP. Butiran kad atau akaun bank anda tidak sampai kepada kami.",
+  },
+  {
+    title: "Polisi ditulis jelas",
+    text: "Terma, pembatalan, lewat pulang dan kerosakan boleh dibaca sebelum anda membayar.",
+  },
+  {
+    title: "Orang sebenar menjawab",
+    text: `WhatsApp ${phoneDisplay}. Anda bercakap terus dengan pemilik ${brand}.`,
   },
 ];
 
@@ -100,44 +168,51 @@ export interface Faq {
 
 export const faqs: Faq[] = [
   {
+    question: "Bagaimana cara menyewa?",
+    answer: `Tekan "Tempah", pilih pakej dan add-on, pilih tarikh yang masih kosong, isi nama, telefon dan emel, kemudian bayar dalam talian. Anda terima pengesahan dan resit melalui emel. Lebih suka bertanya dahulu? WhatsApp ${phoneDisplay}.`,
+  },
+  {
+    question: "Apa yang termasuk dalam setiap pakej?",
+    answer: `Set asas (Standard Combo + hard case) ada ${kitPieces.toString()} keping: ${kit.join(", ")}. ${addOns.map((item) => `${item.name} (${addOnPrice(item)}): ${addOnDetails[item.code] ?? ""}`).join(" ")}`,
+  },
+  {
     question: "Berapakah harga sewa?",
-    answer: `Rujuk jadual harga di atas. Harga dikira mengikut bilangan hari; setiap 24 jam yang dimulakan dikira sebagai satu hari. Sewaan paling lama ${maxDays.toString()} hari.`,
+    answer: `Rujuk jadual harga. Harga dikira mengikut bilangan hari; setiap 24 jam yang dimulakan dikira satu hari, sehingga ${maxDays.toString()} hari. Add-on dicaj setiap hari sewa. Jumlah penuh dipaparkan sebelum anda membayar.`,
   },
   {
-    question: "Adakah deposit dipulangkan?",
-    answer: `Ya. Deposit ${deposit} bukan sebahagian daripada harga sewa. Ia dipulangkan sepenuhnya selepas unit dipulangkan dan diperiksa, kecuali jika ada caj lewat, kerosakan atau aksesori yang hilang.`,
+    question: "Perlukah deposit?",
+    answer: `Ya, deposit ${deposit} dibayar bersama sewa. Ia bukan sebahagian daripada harga sewa dan dipulangkan melalui DuitNow selepas unit dipulangkan dan diperiksa, kecuali jika ada caj lewat, kerosakan atau item yang hilang.`,
   },
   {
-    question: "Bagaimana deposit dipulangkan?",
-    answer: "Deposit dipulangkan melalui DuitNow ke akaun anda selepas pemeriksaan unit selesai.",
+    question: "Bagaimana saya semak tarikh kosong?",
+    answer: `Buka halaman Tempah. Kalendar menunjukkan tarikh yang masih kosong; tarikh yang sudah ditempah tidak boleh dipilih. Tempah sekurang-kurangnya ${minLeadHours.toString()} jam sebelum masa ambil.`,
   },
   {
-    question: "Berapa awal saya perlu menempah?",
-    answer: `Sekurang-kurangnya ${minLeadHours.toString()} jam sebelum masa ambil. Lebih awal lebih baik, terutamanya untuk hujung minggu dan musim cuti.`,
+    question: "Bagaimana cara bayaran?",
+    answer:
+      "Dalam talian melalui CHIP: FPX, kad atau e-dompet. Sewa, add-on dan deposit dibayar sekali gus. Tarikh anda ditahan untuk beberapa minit sementara anda membayar; jika bayaran tidak selesai, tarikh dilepaskan secara automatik.",
   },
   {
-    question: "Di mana saya boleh mengambil kamera?",
-    answer: `Di ${areaLine}, dalam slot masa yang dipersetujui. ${meetupNote}`,
+    question: "Di mana saya ambil dan pulangkan kamera?",
+    answer: `Di ${areaLine}. ${slotsNote} ${meetupNote}`,
   },
   {
     question: "Apakah dokumen yang perlu dibawa?",
     answer:
-      "MyKad yang sah untuk pengesahan identiti. Kami hanya merekod empat digit terakhir nombor IC dalam sistem; kami tidak menyimpan salinan MyKad secara digital.",
+      "MyKad yang sah untuk pengesahan identiti. Kami hanya merekod empat digit terakhir nombor IC; kami tidak menyimpan salinan MyKad.",
   },
   {
-    question: "Bagaimana jika saya perlu membatalkan tempahan?",
-    answer: `Lebih ${cancellation.fullAbove.toString()} jam sebelum ambil: bayaran dipulangkan sepenuhnya (tolak caj gerbang pembayaran). Antara ${cancellation.feeFrom.toString()} hingga ${cancellation.fullAbove.toString()} jam: tukar tarikh sekali secara percuma, atau dapatkan bayaran balik tolak ${cancellation.fee}. Kurang ${cancellation.feeFrom.toString()} jam atau tidak hadir: ${cancellation.fee} dilucutkan, baki termasuk deposit dipulangkan.`,
+    question: "Bagaimana jika kamera rosak atau item hilang?",
+    answer:
+      "Maklumkan kami secepat mungkin. Kerosakan (termasuk haus dan lusuh) dan item yang hilang boleh dicaj mengikut nilai ganti dalam perjanjian sewaan, dan ditolak daripada deposit. Gambar keadaan unit semasa serahan dan pemulangan menjadi rujukan bersama.",
   },
   {
     question: "Bagaimana jika saya lewat memulangkan kamera?",
     answer: `Ada tempoh ihsan ${lateFee.grace.toString()} minit. Selepas itu, caj ${lateFee.perBlock} dikenakan bagi setiap ${lateFee.blockHours.toString()} jam yang dimulakan, dihadkan kepada ${lateFee.cap} bagi setiap 24 jam.`,
   },
   {
-    question: "Ada add-on?",
-    answer:
-      addOns.length > 0
-        ? `Ada, dicaj setiap hari sewa: ${addOns.map((item) => `${item.name} (${addOnPrice(item)})`).join(", ")}. ${addOnDetails.LENS_FILTER ?? ""}`
-        : "Tiada add-on buat masa ini.",
+    question: "Bagaimana jika saya perlu membatalkan tempahan?",
+    answer: `Lebih ${cancellation.fullAbove.toString()} jam sebelum ambil: bayaran dipulangkan sepenuhnya (tolak caj gerbang pembayaran). Antara ${cancellation.feeFrom.toString()} hingga ${cancellation.fullAbove.toString()} jam: tukar tarikh sekali secara percuma, atau dapatkan bayaran balik tolak ${cancellation.fee}. Kurang ${cancellation.feeFrom.toString()} jam atau tidak hadir: ${cancellation.fee} dilucutkan, baki termasuk deposit dipulangkan.`,
   },
   {
     question: `Adakah ${brand} menghantar kamera?`,

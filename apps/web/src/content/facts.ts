@@ -95,3 +95,9 @@ export const slotTimes = listBm(
       return `${days}, ${slot.startTime}–${slot.endTime}`;
     }),
 );
+
+/** The first active handover slot as "21:00–22:00", and whether it runs every day. */
+const firstSlot = settings.handoverSlots.slots.find((slot) => slot.active);
+export const handoverWindow = firstSlot ? `${firstSlot.startTime}–${firstSlot.endTime}` : "";
+export const handoverEveryDay = firstSlot?.daysOfWeek.length === 7;
+export const locationCount = locations.length;
