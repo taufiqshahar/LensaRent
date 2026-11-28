@@ -587,7 +587,7 @@ Lapisan 1: D1 Time Travel (point-in-time). Lapisan 2: `.github/workflows/backup.
 `wrangler d1 export` setiap malam, **dipulihkan ke D1 sementara dan disemak**
 (`scripts/verify-backup.sh`: `quick_check`, migrasi, bilangan baris) sebelum dimuat naik
 ke bucket R2 peribadi `lensarent-backups`. Pulih diuji secara tempatan (18 Nov 2026).
-Keperluan: secret GitHub `CLOUDFLARE_API_TOKEN` (D1 + R2 sahaja) dan `CLOUDFLARE_ACCOUNT_ID`;
+Keperluan: secret GitHub `CLOUDFLARE_API_TOKEN` (id akaun dalam `wrangler.toml`);
 peraturan lifecycle R2 (cadangan: padam selepas 90 hari). Prosedur: `RUNBOOK_MANUAL_FALLBACK.md`.
 
 ---

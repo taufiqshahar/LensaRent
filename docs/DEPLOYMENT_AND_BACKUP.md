@@ -67,6 +67,12 @@ Simpan salinannya dalam pengurus kata laluan.
 
 ## 2. Deploy
 
+**Cara biasa:** GitHub → **Actions → Deploy → Run workflow**, pilih `staging` atau
+`production`. Ia menjalankan semua ujian, membina laman, memasang migrasi D1, kemudian
+deploy (`.github/workflows/deploy.yml`). Perlu secret repo `CLOUDFLARE_API_TOKEN`.
+
+Arahan manual (dari komputer sendiri) di bawah masih sah:
+
 ```sh
 pnpm test                                           # mesti hijau
 cd apps/worker && wrangler d1 migrations apply DB --env staging --remote && cd ../..
@@ -118,7 +124,7 @@ binding/secret tertinggal (`500` generik; butiran dalam Workers Logs).
   `RUNBOOK_MANUAL_FALLBACK.md`. Diuji tempatan 18 Nov 2026.
 - Persediaan: `wrangler r2 bucket create lensarent-backups`; peraturan lifecycle padam
   selepas 90 hari; secret repo `CLOUDFLARE_API_TOKEN` (kebenaran D1 Edit + R2 Edit sahaja)
-  dan `CLOUDFLARE_ACCOUNT_ID`. Tanpa secret, job melangkau dengan amaran.
+  (id akaun dalam `wrangler.toml`). Tanpa secret, job melangkau dengan amaran.
 
 Arahan dan pilihan di atas disahkan dengan `--help` wrangler 4.160. ⚠️ Tempoh 7/30 hari
 mengikut pelan diambil daripada sumber sekunder; sahkan di halaman harga.

@@ -31,7 +31,7 @@ keputusan, semakan undang-undang). Tanda ✅ apabila selesai. Langkah teknikal t
       production, brand id → `CHIP_SECRET_KEY`, `CHIP_BRAND_ID`.
 - [ ] **Resend**: domain pengirim disahkan (SPF/DKIM), kunci API → `RESEND_API_KEY`, `EMAIL_FROM`.
 - [ ] `SITE_ORIGIN` (Worker) dan `VITE_SITE_ORIGIN` (web).
-- [ ] GitHub secrets `CLOUDFLARE_API_TOKEN` (D1 + R2 sahaja) dan `CLOUDFLARE_ACCOUNT_ID` untuk sandaran.
+- [ ] GitHub secret `CLOUDFLARE_API_TOKEN` untuk aliran kerja Deploy dan sandaran (id akaun sudah dalam `wrangler.toml`).
 
 ## D. Staging (wajib lulus sebelum production)
 

@@ -5,8 +5,8 @@ name: Backup D1
 # restore for 30 days) is the first line; these exports are the off-database copy.
 # See docs/DEPLOYMENT_AND_BACKUP.md for setup and the restore procedure.
 #
-# Needs repository secrets CLOUDFLARE_API_TOKEN (D1 Edit + R2 Edit on this account
-# only) and CLOUDFLARE_ACCOUNT_ID. Until they exist the job skips itself.
+# Needs the repository secret CLOUDFLARE_API_TOKEN (D1 and R2 permissions); the account
+# id is in apps/worker/wrangler.toml. Until the secret exists the job skips itself.
 
 on:
   schedule:
@@ -31,14 +31,13 @@ jobs:
     timeout-minutes: 15
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       TARGET: ${{ inputs.environment || 'production' }}
     steps:
       - name: Skip until Cloudflare credentials are configured
         id: ready
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::warning::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set; no backup taken."
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN not set; no backup taken."
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
             echo "run=true" >> "$GITHUB_OUTPUT"
