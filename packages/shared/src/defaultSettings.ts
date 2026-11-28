@@ -44,11 +44,28 @@ export const DEFAULT_SETTINGS: AllSettings = {
       { id: "nibong-tebal", name: "Nibong Tebal", feeSen: 0, active: true },
     ],
   },
-  // TO CONFIRM: the real handover schedule. Empty on purpose — it is not guessed.
-  handoverSlots: { slots: [] },
+  // Confirmed by the owner (28 Nov 2026): one slot every day, 21:00–22:00 MYT, at every
+  // location, for both pickup and return.
+  handoverSlots: {
+    slots: [
+      {
+        id: "malam",
+        label: "Malam",
+        daysOfWeek: [0, 1, 2, 3, 4, 5, 6],
+        startTime: "21:00",
+        endTime: "22:00",
+        kinds: ["pickup", "return"],
+        locationIds: ["parit-buntar", "bandar-baharu", "nibong-tebal"],
+        active: true,
+      },
+    ],
+  },
   // Flat RM100 for every tier in the MVP; the tier is still recorded for risk and reports.
   depositTiers: { new: 10000, verified: 10000, returning: 10000 },
-  buffer: { normalHours: 12, peakHours: 24 },
+  // Confirmed by the owner (28 Nov 2026): 2 hours. A return ending 22:00 is clear by
+  // midnight, so the next customer can collect the following night. 12 hours would have
+  // locked that day too. The peak buffer is unchanged.
+  buffer: { normalHours: 2, peakHours: 24 },
   peakPeriods: { periods: [] },
   // TO CONFIRM: how long an unpaid hold keeps its dates.
   holdMinutes: { minutes: 15 },

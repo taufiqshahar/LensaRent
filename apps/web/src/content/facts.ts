@@ -66,3 +66,21 @@ export function listBm(items: readonly string[]): string {
   if (items.length <= 1) return items.join("");
   return `${items.slice(0, -1).join(", ")} dan ${items.at(-1) ?? ""}`;
 }
+
+const DAY_NAMES = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
+
+/** "setiap hari, 21:00–22:00" — the handover slots, as configured. */
+export const slotTimes = listBm(
+  settings.handoverSlots.slots
+    .filter((slot) => slot.active)
+    .map((slot) => {
+      const days =
+        slot.daysOfWeek.length === 7
+          ? "setiap hari"
+          : [...slot.daysOfWeek]
+              .sort()
+              .map((day) => DAY_NAMES[day] ?? "")
+              .join(", ");
+      return `${days}, ${slot.startTime}–${slot.endTime}`;
+    }),
+);

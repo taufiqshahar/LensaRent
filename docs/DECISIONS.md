@@ -641,13 +641,16 @@ dalam environment sesi, dan dokumentasi dibaca terus.
 Semua ini nilai dalam `settings/*` (boleh diubah tanpa deploy), ditanda `TO CONFIRM` dalam
 `packages/shared/src/defaultSettings.ts`:
 
-1. **Jadual slot serahan** — kosong; tidak diteka.
+1. ✅ **Jadual slot serahan** — disahkan 28 Nov 2026: setiap hari 21:00–22:00, semua lokasi, ambil & pulang.
 2. **Add-on lens RM5** — dicaj sekali setiap tempahan (bukan sehari), maksimum 1 setiap
    jenis.
 3. **`holdMinutes`** — 15 minit (tiada nilai dalam master prompt).
 4. **Had caj lewat 24 jam** — RM69 (kadar 1 hari). Dengan RM15 × 4 blok = RM60, had ini
    tidak pernah tercapai pada nilai semasa.
 5. **Buffer peak** — 24 jam terpakai apabila _tarikh pemulangan_ jatuh dalam `peakPeriods`.
+   ✅ Buffer biasa disahkan **2 jam** (28 Nov 2026): pulangan 22:00 selesai sebelum tengah
+   malam, jadi pelanggan seterusnya boleh ambil malam berikutnya. (12 jam akan mengunci hari
+   itu juga.) Buffer peak 24 jam masih mengunci satu hari selepas pemulangan pada musim puncak.
 6. **Yuran meetup** — yuran lokasi pickup + yuran lokasi pemulangan (kedua-duanya RM0
    sekarang).
 7. **Sempadan pembatalan** — `> 72 jam` refund penuh; `24–72 jam` inklusif; `< 24 jam`

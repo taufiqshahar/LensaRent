@@ -74,7 +74,7 @@ describe("DEFAULT_SETTINGS", () => {
     expect(DEFAULT_SETTINGS.minLeadHours.hours).toBe(24);
     expect(DEFAULT_SETTINGS.maxRentalDays.days).toBe(7);
     const buffer: BufferSettings = DEFAULT_SETTINGS.buffer;
-    expect(buffer).toEqual({ normalHours: 12, peakHours: 24 });
+    expect(buffer).toEqual({ normalHours: 2, peakHours: 24 });
     expect(DEFAULT_SETTINGS.meetupLocations.locations.map((location) => location.name)).toEqual([
       "Parit Buntar",
       "Bandar Baharu",

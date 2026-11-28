@@ -6,8 +6,7 @@ keputusan, semakan undang-undang). Tanda ✅ apabila selesai. Langkah teknikal t
 
 ## A. Keputusan perniagaan (tanpa ini, sistem tidak boleh dibuka)
 
-- [ ] **Jadual slot serahan** — hari, masa mula/tamat, ambil/pulang, lokasi setiap slot.
-      (Dimasukkan sendiri dalam Admin → Tetapan selepas deploy, atau beri kepada pembangun.)
+- [x] **Jadual slot serahan** — setiap hari 21:00–22:00, semua lokasi (28 Nov 2026).
 - [ ] Sahkan tafsiran dalam `DECISIONS.md` → "Tafsiran domain yang menunggu pengesahan"
       (13 perkara: tambahan RM5 sekali, tahanan 15 minit, had caj lewat, dll.).
 - [ ] Maklumat perniagaan untuk footer & resit: nama berdaftar, no. SSM, alamat, emel.

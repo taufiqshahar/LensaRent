@@ -129,7 +129,7 @@ describe("planBooking", () => {
     expect(plan.value.rentalDays).toBe(2);
     expect(plan.value.pickup.start).toEqual(mytDateTime("2026-12-10", "10:00"));
     expect(plan.value.return.end).toEqual(mytDateTime("2026-12-12", "11:00"));
-    // Return slot ends 11:00 on the 12th; the 12-hour buffer ends 23:00 the same day.
+    // Return slot ends 11:00 on the 12th; the 2-hour buffer ends 13:00 the same day.
     expect(plan.value.lockedDates).toEqual(["2026-12-10", "2026-12-11", "2026-12-12"]);
     expect(plan.value.quote.breakdown).toMatchObject({
       rentalSen: 12000,
@@ -221,5 +221,28 @@ describe("planBooking", () => {
   it("rethrows errors that are not domain errors", () => {
     const broken = { ...settings, pricing: null } as unknown as AllSettings;
     expect(() => planBooking(request, broken, "new", now)).toThrow(TypeError);
+  });
+});
+
+describe("the owner's schedule (default settings)", () => {
+  const now = mytDateTime("2026-12-01", "09:00");
+  const nightly = (pickupDate: string, returnDate: string) => ({
+    pickupDate,
+    pickupSlotId: "malam",
+    pickupLocationId: "parit-buntar",
+    returnDate,
+    returnSlotId: "malam",
+    returnLocationId: "nibong-tebal",
+    addOns: [],
+  });
+
+  it("lets the next customer collect the night after a return", () => {
+    // Returned Monday 7 Dec, 21:00–22:00; the next rental starts Tuesday 8 Dec at 21:00.
+    const first = planBooking(nightly("2026-12-05", "2026-12-07"), DEFAULT_SETTINGS, "new", now);
+    const next = planBooking(nightly("2026-12-08", "2026-12-09"), DEFAULT_SETTINGS, "new", now);
+    if (!first.ok || !next.ok) throw new Error("plan failed");
+    expect(first.value.rentalDays).toBe(2);
+    expect(first.value.lockedDates).toEqual(["2026-12-05", "2026-12-06", "2026-12-07"]);
+    expect(next.value.lockedDates).toEqual(["2026-12-08", "2026-12-09"]);
   });
 });

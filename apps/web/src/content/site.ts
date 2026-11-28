@@ -11,6 +11,7 @@ import {
   maxDays,
   meetupFree,
   minLeadHours,
+  slotTimes,
 } from "./facts";
 
 /**
@@ -72,8 +73,9 @@ export const steps = [
   },
 ];
 
-export const slotsNote =
-  "Serahan dan pemulangan dibuat dalam slot masa tetap. Slot yang tersedia untuk tarikh anda akan dimaklumkan melalui WhatsApp.";
+export const slotsNote = slotTimes
+  ? `Serahan dan pemulangan dibuat ${slotTimes} (waktu Malaysia).`
+  : "Serahan dan pemulangan dibuat dalam slot masa tetap. Slot yang tersedia untuk tarikh anda akan dimaklumkan melalui WhatsApp.";
 
 export const meetupNote = meetupFree
   ? `Serahan percuma di ${areaLine}.`
