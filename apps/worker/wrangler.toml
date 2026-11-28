@@ -64,8 +64,12 @@ name = "lensarent-staging"
 # TODO(owner): route staging to a hostname on the real domain (e.g. staging.<domain>) and
 # put it behind Cloudflare Access; then set workers_dev = false.
 
+# TODO(owner): the account has used the Workers Free limit of 5 cron triggers (other
+# projects). Staging runs WITHOUT the cron until the account is on Workers Paid: expired
+# holds are not released automatically and queued emails are not sent. Restore with
+# crons = ["* * * * *"] after upgrading.
 [env.staging.triggers]
-crons = ["* * * * *"]
+crons = []
 
 [[env.staging.d1_databases]]
 binding = "DB"
