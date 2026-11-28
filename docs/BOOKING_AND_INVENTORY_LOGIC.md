@@ -32,12 +32,15 @@ Semakan tempoh (`validateRentalPeriod`):
 
 ## Harga
 
+Kemas kini bisnes v2.1 (`docs/BUSINESS_UPDATE_v2.1.md`): harga untuk **Pakej Standard Combo +
+hard case**.
+
 | Hari          | Harga          |
 | ------------- | -------------- |
-| 1             | RM69.00        |
-| 2             | RM120.00       |
-| 3             | RM170.00       |
-| 4 dan ke atas | RM50.00 × hari |
+| 1             | RM49.00        |
+| 2             | RM80.00        |
+| 3             | RM110.00       |
+| 4 dan ke atas | RM35.00 × hari |
 
 `quote()` mengira dan memulangkan pecahan berikut. Harga daripada klien tidak pernah
 dipercayai.
@@ -45,20 +48,27 @@ dipercayai.
 | Medan             | Kiraan                                                                    |
 | ----------------- | ------------------------------------------------------------------------- |
 | `rentalSen`       | Jadual di atas                                                            |
-| `addOnsSen`       | Σ (harga add-on × kuantiti)                                               |
+| `addOnsSen`       | Σ (harga add-on sehari × `rentalDays`)                                    |
 | `meetupSen`       | Yuran lokasi pickup + yuran lokasi pemulangan ⚠️                          |
 | `discountSen`     | 0 pada MVP; tidak boleh melebihi caj sewa; tidak pernah menyentuh deposit |
 | `depositSen`      | `depositTiers[tier]` — RM100 rata untuk semua tier                        |
 | `totalPayableSen` | sewa + add-on + meetup − diskaun + deposit                                |
 
-**Add-on.** Penapis CPL dan VND 2-32, RM5 setiap satu ⚠️ (sekali setiap tempahan,
-maksimum 1 setiap jenis). Apabila mana-mana penapis lensa dipilih, Magnetic Filter Base
-disertakan automatik dan percuma (`includedItems`); ia bukan item yang boleh dipilih.
+**Add-on (v2.1) — dicaj setiap hari sewa.**
 
-**Deposit** ialah liabiliti, bukan hasil, dan sentiasa dipaparkan berasingan. Tier
-pelanggan direkod untuk risiko dan laporan tetapi tidak mengubah amaun pada MVP.
+| Kod           | Nama                   | Sehari | Pilihan                                    |
+| ------------- | ---------------------- | ------ | ------------------------------------------ |
+| `VLOG_COMBO`  | Vlog Combo + Powerbank | RM10   | —                                          |
+| `LENS_FILTER` | Lens filter            | RM5    | `CPL`, `VND` atau kedua-duanya: harga sama |
 
-Contoh: 3 hari + CPL + VND = RM170 + RM10 + deposit RM100 = **RM280.00**.
+Lens filter mesti ada sekurang-kurangnya satu lens. Magnetic Filter Base disertakan
+automatik dan percuma (`includedItems`). Battery handle ialah powerbank dan hanya ada dalam
+Vlog Combo. Kod dokumen v2.1 `vlogCombo`/`lensFilter` = `VLOG_COMBO`/`LENS_FILTER` di sini.
+
+**Deposit** ialah liabiliti, bukan hasil, dan sentiasa dipaparkan berasingan (tidak di
+hero atau jadual harga utama, v2.1 §3).
+
+Contoh: 2 hari + Vlog Combo + lens filter = RM80 + RM20 + RM10 = **RM110** + deposit RM100.
 
 ## Hari yang dikunci
 
@@ -69,7 +79,7 @@ buffer selepas pemulangan berakhir**:
 hari dikunci = tarikh(pickupAt) … tarikh(returnSlotEnd + buffer − 1 ms)
 ```
 
-- `buffer` = 12 jam; 24 jam jika tarikh pemulangan jatuh dalam `peakPeriods` ⚠️.
+- `buffer` = 2 jam (disahkan pemilik); 24 jam jika tarikh pemulangan jatuh dalam `peakPeriods` ⚠️.
 - Unit bebas tepat pada saat buffer tamat, jadi buffer yang berakhir tepat tengah malam
   **tidak** mengunci hari berikutnya; satu minit selepas itu mengunci.
 
@@ -83,9 +93,9 @@ hari dikunci = tarikh(pickupAt) … tarikh(returnSlotEnd + buffer − 1 ms)
 ### Nota bisnes: penggunaan unit
 
 Kunci peringkat hari adalah ringkas dan selamat, tetapi kasar: satu unit melayan paling
-banyak satu tempahan pada mana-mana hari kalendar. Sewaan 1 hari (RM69) dengan slot
-pulang malam mengunci **3 hari**. Dengan satu unit, ini mengehadkan kira-kira 10–15
-tempahan sebulan.
+banyak satu tempahan pada mana-mana hari kalendar. Dengan slot 21:00–22:00 dan buffer 2
+jam (disahkan 28 Nov 2026), sewaan 1 hari mengunci 2 hari kalendar dan pelanggan
+seterusnya boleh mengambil malam selepas pemulangan.
 
 Pilihan untuk dinilai dengan data sebenar (Fasa 3), tanpa mengubah kod — semuanya
 `settings`:
@@ -173,7 +183,9 @@ Contoh lewat pulang RM15 ditolak daripada deposit:
 
 - Tiada caj dalam grace 30 minit selepas `returnSlotEnd`. Selepas itu status → `overdue`.
 - Kelewatan dikira dari `returnSlotEnd` ⚠️. RM15 bagi setiap blok 6 jam yang dimulakan,
-  dihadkan RM69 bagi setiap 24 jam ⚠️.
+  dihadkan kepada **kadar sewa sehari tempahan itu** bagi setiap 24 jam: harga 1 hari +
+  add-on sehari yang dipilih (`dailyChargeSen`, disnapshot semasa tempahan). Contoh: set
+  asas sahaja = RM49. **PERLU SAHKAN DENGAN TAUFIQ** (v2.1 §4).
 - `lateFeeSen` hanya **cadangan**; admin mesti meluluskan sebelum ia menjadi entri
   `LATE_FEE`.
 

@@ -6,10 +6,10 @@ import { fakePem } from "../helpers";
 /** Personal data and secrets planted in the log calls below. None may reach the output. */
 const PLANTED = [
   "Ahmad bin Ali",
-  "+60174913169",
-  "017-491 3169",
-  "0174913169",
-  "60174913169",
+  "+60123456789",
+  "012-345 6789",
+  "0123456789",
+  "60123456789",
   "ahmad@example.com",
   "1234",
   "lookup-value-lookup-value-lookup-value-lookup-value",
@@ -43,17 +43,17 @@ describe("logger redaction", () => {
       pickupAt: new Date("2026-12-26T01:00:00.000Z"),
       lockedDates: ["2026-12-26", "2026-12-27"],
       name: "Ahmad bin Ali",
-      phoneE164: "+60174913169",
+      phoneE164: "+60123456789",
       phoneHash: "lookup-value-lookup-value-lookup-value-lookup-value",
       email: "ahmad@example.com",
       idLast4: "1234",
       lookupToken: "lookup-value-lookup-value-lookup-value-lookup-value",
       notes: "Pelanggan minta slot awal",
-      customerSnapshot: { name: "Ahmad bin Ali", phoneE164: "+60174913169" },
+      customerSnapshot: { name: "Ahmad bin Ali", phoneE164: "+60123456789" },
       consent: { termsVersion: "v1", ipHash: "abc", address: "Jalan Besar" },
       headers: { Authorization: "Bearer ya29.super-secret-access-token" },
       detail:
-        "Hubungi ahmad@example.com atau 017-491 3169 / 0174913169 / wa.me/60174913169, " +
+        "Hubungi ahmad@example.com atau 012-345 6789 / 0123456789 / wa.me/60123456789, " +
         "token eyJhbGciOiJ9.eyJzdWIiOiJ9.c2lnbg, " +
         "Bearer ya29.super-secret-access-token, " +
         `kunci ${fakePem("PRIVATE KEY", "FAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKE").trimEnd()}`,
@@ -103,7 +103,7 @@ describe("logger redaction", () => {
   it("scrubs error messages and their causes, and hides stacks once deployed", () => {
     const { logger, lines } = capture("production");
     const cause = new Error("lookup failed for ahmad@example.com");
-    const error = Object.assign(new Error("could not notify +60174913169", { cause }), {
+    const error = Object.assign(new Error("could not notify +60123456789", { cause }), {
       code: "UNAVAILABLE",
       httpStatus: 503,
     });

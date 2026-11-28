@@ -4,6 +4,10 @@
 > Stack muktamad: **Firebase (Firestore, Authentication, Cloud Storage) + Cloudflare (Workers + Static Assets, DNS, Turnstile, Web Analytics, R2 untuk backup)**
 > Bahasa UI pelanggan: **Bahasa Melayu** (wajib — CPETTR 2024). Kod, identifier & komen dalam English.
 > Jenama: **LensaRent**
+>
+> **Dikemas kini oleh `docs/BUSINESS_UPDATE_v2.1.md` (28 Nov 2026):** harga, add-on, nombor
+> WhatsApp, retention foto dan landing page. Jika bercanggah, dokumen v2.1 yang terpakai.
+> Stack Firebase di bawah juga telah digantikan dengan Cloudflare D1 + Access (ADR-017/018).
 
 ---
 
@@ -175,14 +179,16 @@ Peraturan umum:
 
 | Tempoh | Harga |
 |---|---|
-| 1 hari | 6900 |
-| 2 hari | 12000 |
-| 3 hari | 17000 |
-| 4 hari ke atas | 5000 × hari |
+| 1 hari | 4900 |
+| 2 hari | 8000 |
+| 3 hari | 11000 |
+| 4 hari ke atas | 3500 × hari |
+
+*(v2.1: harga untuk Standard Combo + hard case.)*
 
 - **rentalDays** = `ceil((returnAt − pickupAt) / 24j)`, minimum 1.
 - Tiada pakej hujung minggu.
-- **Add-on lens filter:** CPL / VND 2-32, 500 setiap satu, maksimum mengikut bilangan yang dipilih. Magnetic Filter Base disertakan automatik & percuma apabila mana-mana lens dipilih (bukan item berasingan yang boleh dipilih sendiri).
+- **Add-on (v2.1, dicaj setiap hari sewa):** Vlog Combo + Powerbank 1000/hari; Lens filter 500/hari — CPL, VND 2-32 atau kedua-duanya pada harga sama. Magnetic Filter Base disertakan automatik & percuma apabila lens filter dipilih (bukan item berasingan yang boleh dipilih sendiri).
 - **Meetup:** mengikut `meetupLocations` dalam settings (nilai awal: Parit Buntar / Bandar Baharu / Nibong Tebal = 0).
 
 ### Slot serahan (MYT)
@@ -579,7 +585,7 @@ Semua dokumen mesti konsisten dengan kod dan dikemas kini setiap fasa.
 4. Akaun CHIP (sandbox & live) — akaun berasingan atau berkongsi dengan bisnes lain.
 5. Domain penghantar email + API key.
 6. Email admin.
-7. Nombor WhatsApp Business (017-491 3169).
+7. Nombor WhatsApp Business (011-1302 4833, v2.1).
 8. Maklumat perniagaan untuk footer (SSM, alamat, telefon).
 9. Versi akhir T&C, privasi & polisi. Draf awal boleh dijana sebagai placeholder bertanda **"DRAF — BELUM DISEMAK PEGUAM"**.
 10. Keputusan MFA admin: naik taraf Identity Platform (ada kos) atau mitigasi alternatif (Seksyen 8).

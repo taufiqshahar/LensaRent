@@ -1,13 +1,20 @@
-/* LensaRent — mobile-first, no framework. Colours meet WCAG AA on their backgrounds. */
+/* LensaRent — mobile-first, no framework. Colours meet WCAG AA on their backgrounds.
+ * Brand (business update v2.1): orange #FF6B2C, WhatsApp green #25D366. Both are too light
+ * for white text (2.8:1 and 2:1), so they carry dark text; orange text uses the darker
+ * --color-accent-dark (5.7:1 on white). */
 :root {
   --color-bg: #ffffff;
   --color-surface: #f8fafc;
   --color-border: #d6dde6;
   --color-text: #0f172a;
   --color-muted: #475569;
-  --color-accent: #0f766e;
-  --color-accent-dark: #115e59;
-  --color-accent-soft: #e6f4f2;
+  --color-accent: #ff6b2c;
+  --color-accent-hover: #e85a1e;
+  --color-accent-dark: #b3420f;
+  --color-accent-soft: #fff1ea;
+  --color-on-accent: #0f172a;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #1ebe5a;
   --color-error: #b91c1c;
   --color-ok: #166534;
   --color-focus: #1d4ed8;
@@ -149,7 +156,7 @@ a {
   border: 2px solid var(--color-accent);
   border-radius: 999px;
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
   font: inherit;
   font-weight: 700;
   text-decoration: none;
@@ -157,8 +164,19 @@ a {
 }
 
 .button:hover {
-  background: var(--color-accent-dark);
-  border-color: var(--color-accent-dark);
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.button--whatsapp {
+  background: var(--color-whatsapp);
+  border-color: var(--color-whatsapp);
+  color: var(--color-on-accent);
+}
+
+.button--whatsapp:hover {
+  background: var(--color-whatsapp-hover);
+  border-color: var(--color-whatsapp-hover);
 }
 
 .button:disabled {
@@ -344,7 +362,7 @@ a {
   content: "✓";
   position: absolute;
   left: var(--space-2);
-  color: var(--color-accent);
+  color: var(--color-accent-dark);
   font-weight: 800;
 }
 
@@ -452,7 +470,7 @@ a {
   margin-bottom: var(--space-3);
   border-radius: 50%;
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
   font-weight: 800;
 }
 
@@ -730,7 +748,7 @@ body.bare {
 
 .admin__nav button[aria-current="page"] {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .ops-list {
@@ -814,4 +832,58 @@ body.bare {
 
 .cal-cell[data-kind="maintenance"] {
   background: #e7e5e4;
+}
+
+/* ── Business update v2.1: hero price, add-ons ──────────────────────────────────────── */
+.hero__price {
+  font-size: 1.25rem;
+  margin: var(--space-2) 0;
+}
+
+.hero__price strong {
+  font-size: 1.75rem;
+  color: var(--color-accent-dark);
+}
+
+.hero__package {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.addon-cards {
+  list-style: none;
+  margin: var(--space-4) 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 40rem) {
+  .addon-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.addon-card h4 {
+  margin: 0 0 var(--space-2);
+}
+
+.addon-card__price {
+  margin: 0;
+  font-weight: 800;
+  color: var(--color-accent-dark);
+}
+
+.addon__group {
+  margin: var(--space-2) 0;
+}
+
+.addon__title {
+  margin: 0 0 var(--space-1);
+}
+
+.addon__detail {
+  margin: 0 0 var(--space-2) 1.75rem;
 }

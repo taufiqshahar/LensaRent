@@ -12,7 +12,7 @@ import {
 
 const valid = {
   name: "  Aisyah  ",
-  phone: "017-491 3169",
+  phone: "012-345 6789",
   desiredDate: "2026-12-24",
   usage: "travel",
   source: "tiktok",
@@ -24,7 +24,7 @@ describe("leadSubmissionSchema", () => {
   it("normalises a valid submission", () => {
     expect(leadSubmissionSchema.parse(valid)).toEqual({
       name: "Aisyah",
-      phone: "+60174913169",
+      phone: "+60123456789",
       desiredDate: "2026-12-24",
       usage: "travel",
       source: "tiktok",

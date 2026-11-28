@@ -127,10 +127,7 @@ export const bookingConfigHandler: Handler = async (context) => {
     maxDaysAhead: MAX_BOOKING_DAYS_AHEAD,
     pricing: settings.pricing,
     depositSen: settings.depositTiers.new,
-    addOns: {
-      items: settings.addOns.items.filter((item) => item.active),
-      lensFilterBase: settings.addOns.lensFilterBase,
-    },
+    addOns: { items: settings.addOns.items.filter((item) => item.active) },
     locations: settings.meetupLocations.locations.filter((location) => location.active),
     slots: settings.handoverSlots.slots.filter((slot) => slot.active),
     minLeadHours: settings.minLeadHours.hours,

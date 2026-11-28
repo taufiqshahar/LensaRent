@@ -60,7 +60,7 @@ had per IP (10/jam) dan per telefon (3/hari) → simpan.
 ```json
 {
   "name": "Nur Aisyah",
-  "phone": "017-491 3169",
+  "phone": "012-345 6789",
   "desiredDate": "2026-12-24",
   "usage": "travel",
   "source": "tiktok",
@@ -151,7 +151,7 @@ Log masuk dan log keluar diuruskan oleh Cloudflare Access (log keluar:
     {
       "id": "Xk2pQ9LmN4vR7sT1uW3y",
       "name": "Nur Aisyah",
-      "phoneE164": "+60174913169",
+      "phoneE164": "+60123456789",
       "desiredDate": "2026-12-24",
       "usage": "travel",
       "source": "tiktok",

@@ -6,36 +6,40 @@ import type { AllSettings } from "./schemas";
  * deploy. Items marked TO CONFIRM are placeholders awaiting the business owner's decision.
  */
 export const DEFAULT_SETTINGS: AllSettings = {
+  // Business update v2.1 (28 Nov 2026): Standard Combo + hard case.
   pricing: {
     fixedPrices: [
-      { days: 1, priceSen: 6900 },
-      { days: 2, priceSen: 12000 },
-      { days: 3, priceSen: 17000 },
+      { days: 1, priceSen: 4900 },
+      { days: 2, priceSen: 8000 },
+      { days: 3, priceSen: 11000 },
     ],
-    // 4 days and longer: 5000 × days.
-    dailyRateSen: 5000,
+    // 4 days and longer: 3500 × days.
+    dailyRateSen: 3500,
   },
+  // v2.1: every add-on is charged per rental day.
   addOns: {
     items: [
-      // TO CONFIRM: RM5 is charged once per booking (not per day), one of each filter.
       {
-        code: "CPL",
-        name: "Penapis CPL",
-        priceSen: 500,
-        maxQty: 1,
+        code: "VLOG_COMBO",
+        name: "Vlog Combo + Powerbank",
+        perDaySen: 1000,
         active: true,
-        lensFilter: true,
+        options: [],
+        included: [],
       },
       {
-        code: "VND_2_32",
-        name: "Penapis VND 2-32",
-        priceSen: 500,
-        maxQty: 1,
+        // One price whether the customer takes CPL, VND or both.
+        code: "LENS_FILTER",
+        name: "Lens filter",
+        perDaySen: 500,
         active: true,
-        lensFilter: true,
+        options: [
+          { code: "CPL", name: "CPL" },
+          { code: "VND", name: "VND 2-32" },
+        ],
+        included: [{ code: "MAGNETIC_FILTER_BASE", name: "Magnetic Filter Base" }],
       },
     ],
-    lensFilterBase: { code: "MAGNETIC_FILTER_BASE", name: "Magnetic Filter Base" },
   },
   meetupLocations: {
     locations: [
@@ -71,8 +75,9 @@ export const DEFAULT_SETTINGS: AllSettings = {
   holdMinutes: { minutes: 15 },
   minLeadHours: { hours: 24 },
   maxRentalDays: { days: 7 },
-  // TO CONFIRM: the 24-hour cap is set to the one-day rental price.
-  lateFee: { graceMinutes: 30, blockHours: 6, perBlockSen: 1500, capPer24hSen: 6900 },
+  // TO CONFIRM (v2.1 §4): RM15 per started 6 hours, capped per 24 hours at the booking's
+  // daily charge (one-day price + its add-ons per day) — see dailyChargeSen.
+  lateFee: { graceMinutes: 30, blockHours: 6, perBlockSen: 1500 },
   cancellation: { fullRefundAboveHours: 72, feeWindowFromHours: 24, feeSen: 3000 },
   policyVersions: { terms: "draf-0", privacy: "draf-0", rentalPolicy: "draf-0" },
   businessInfo: {
@@ -80,9 +85,127 @@ export const DEFAULT_SETTINGS: AllSettings = {
     legalName: "",
     ssmNumber: "",
     address: "",
-    phoneE164: "+60174913169",
-    whatsappE164: "+60174913169",
+    phoneE164: "+601113024833",
+    whatsappE164: "+601113024833",
     email: "",
   },
-  retention: { photoDays: 30 },
+  // v2.1 §7: photos go 24 hours after the deposit is settled without a dispute.
+  retention: { photoHours: 24 },
+  // v2.1 §8 (contract Schedule 1). Values marked estimate are the owner's estimates.
+  replacementValues: {
+    items: [
+      {
+        code: "POCKET_4P",
+        name: "Osmo Pocket 4P (kamera)",
+        valueSen: 200000,
+        group: "BASE",
+        estimate: true,
+      },
+      {
+        code: "BASE_ACCESSORIES",
+        name: "Aksesori asas (handle, fill light, wrist strap)",
+        valueSen: 12000,
+        group: "BASE",
+        estimate: true,
+      },
+      {
+        code: "USB_C_CABLE",
+        name: "Kabel USB-C to USB-C PD",
+        valueSen: 1000,
+        group: "BASE",
+        estimate: true,
+      },
+      {
+        code: "CARRYING_POUCH",
+        name: "Portable Carrying Pouch",
+        valueSen: 2000,
+        group: "BASE",
+        estimate: true,
+      },
+      {
+        code: "HARD_CASE",
+        name: "LionShield Hard Case (termasuk 3 strap/hook)",
+        valueSen: 9100,
+        group: "BASE",
+        estimate: false,
+      },
+      {
+        code: "FRAMETAP",
+        name: "Osmo FrameTap",
+        valueSen: 30000,
+        group: "VLOG_COMBO",
+        estimate: true,
+      },
+      {
+        code: "VIEWFINDER_STRAP",
+        name: "LionShield Magnetic Viewfinder Wrist Strap",
+        valueSen: 2500,
+        group: "VLOG_COMBO",
+        estimate: false,
+      },
+      {
+        code: "MIC_MINI_2_TX",
+        name: "DJI Mic Mini 2 Transmitter",
+        valueSen: 13900,
+        group: "VLOG_COMBO",
+        estimate: false,
+      },
+      {
+        code: "MIC_ACCESSORIES",
+        name: "Aksesori mic (5 keping)",
+        valueSen: 3000,
+        group: "VLOG_COMBO",
+        estimate: true,
+      },
+      {
+        code: "MINI_TRIPOD_STRAP",
+        name: "Mini tripod & wrist strap tambahan",
+        valueSen: 3000,
+        group: "VLOG_COMBO",
+        estimate: true,
+      },
+      {
+        code: "FRAMETAP_MIC_CABLES",
+        name: "Kabel cas FrameTap & Mic Mini 2",
+        valueSen: 2000,
+        group: "VLOG_COMBO",
+        estimate: true,
+      },
+      {
+        code: "CARRYING_BAG",
+        name: "Carrying Bag",
+        valueSen: 2000,
+        group: "VLOG_COMBO",
+        estimate: true,
+      },
+      {
+        code: "BATTERY_HANDLE",
+        name: "LionShield 5000mAh Battery Handle (powerbank)",
+        valueSen: 9590,
+        group: "VLOG_COMBO",
+        estimate: false,
+      },
+      {
+        code: "VND_FILTER",
+        name: "LionShield VND 2-32 Filter",
+        valueSen: 6690,
+        group: "LENS_FILTER",
+        estimate: false,
+      },
+      {
+        code: "CPL_FILTER",
+        name: "LionShield CPL Filter",
+        valueSen: 4790,
+        group: "LENS_FILTER",
+        estimate: false,
+      },
+      {
+        code: "FILTER_BASE",
+        name: "LionShield Magnetic Filter Base",
+        valueSen: 2190,
+        group: "LENS_FILTER",
+        estimate: false,
+      },
+    ],
+  },
 };

@@ -36,7 +36,7 @@ describe("depositBalanceSen", () => {
   it("is the deposit while it is still held", () => {
     expect(
       depositBalanceSen([
-        { type: "RENTAL", amountSen: 6900 },
+        { type: "RENTAL", amountSen: 4900 },
         { type: "DEPOSIT_IN", amountSen: 10000 },
       ]),
     ).toBe(10000);
@@ -75,7 +75,7 @@ describe("depositBalanceSen", () => {
   it("ignores entries that are not about the deposit", () => {
     expect(
       depositBalanceSen([
-        { type: "RENTAL", amountSen: 6900 },
+        { type: "RENTAL", amountSen: 4900 },
         { type: "ADD_ON", amountSen: 500 },
         { type: "REFUND", amountSen: -7400 },
         { type: "GATEWAY_FEE", amountSen: -100 },
@@ -106,7 +106,7 @@ describe("ledger signs", () => {
 
   it("flip for reversals", () => {
     expect(hasLedgerSign("DEPOSIT_REFUND", 10000, true)).toBe(true);
-    expect(hasLedgerSign("RENTAL", -6900, true)).toBe(true);
-    expect(hasLedgerSign("RENTAL", 6900, true)).toBe(false);
+    expect(hasLedgerSign("RENTAL", -4900, true)).toBe(true);
+    expect(hasLedgerSign("RENTAL", 4900, true)).toBe(false);
   });
 });

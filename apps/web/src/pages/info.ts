@@ -153,8 +153,9 @@ export const privacyPage: Page = {
           <p>
             Kami menyimpan data hanya selama perlu untuk tujuan di atas dan untuk rekod perakaunan
             yang dikehendaki undang-undang. Gambar serahan dipadam secara automatik
-            ${settings.retention.photoDays} hari selepas tempahan ditutup, kecuali jika ada
-            pertikaian. Rekod emel yang telah dihantar dipadam selepas 90 hari.
+            ${settings.retention.photoHours} jam selepas deposit dipulangkan tanpa pertikaian; jika
+            ada pertikaian, gambar disimpan sehingga ia selesai. Rekod emel yang telah dihantar
+            dipadam selepas 90 hari.
           </p>
           <h2>Hak anda</h2>
           <p>
@@ -224,15 +225,20 @@ export const policyPage: Page = {
           <p>
             Tempoh ihsan ${lateFee.grace.toString()} minit selepas slot pemulangan tamat. Selepas
             itu, ${lateFee.perBlock} bagi setiap ${lateFee.blockHours.toString()} jam yang
-            dimulakan, maksimum ${lateFee.cap} bagi setiap 24 jam. Caj lewat disahkan oleh kami
-            sebelum ditolak daripada deposit.
+            dimulakan, dihadkan kepada ${lateFee.cap} bagi setiap 24 jam. Caj lewat disahkan oleh
+            kami sebelum ditolak daripada deposit.
           </p>
           <h2>Serahan dan pemulangan</h2>
           <p>${meetupNote} Serahan dan pemulangan dibuat dalam slot masa yang dipersetujui.</p>
-          <h2>Aksesori</h2>
+          <h2>Add-on dan aksesori</h2>
           <p>
-            ${filterBase} disertakan percuma apabila anda memilih mana-mana penapis lensa. Semua
-            aksesori mesti dipulangkan bersama unit.
+            Add-on dicaj bagi setiap hari sewa. ${filterBase} disertakan percuma bersama add-on lens
+            filter. Semua item dalam set asas dan add-on mesti dipulangkan bersama unit.
+          </p>
+          <h2>Kerosakan dan kehilangan</h2>
+          <p>
+            Kerosakan, termasuk haus dan lusuh, serta item yang hilang boleh dicaj mengikut nilai
+            ganti dalam perjanjian sewaan, dan ditolak daripada deposit.
           </p>`,
         { legal: policyVersions.rentalPolicy },
       ),

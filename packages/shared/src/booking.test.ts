@@ -23,9 +23,9 @@ const period = {
 
 const hold = {
   ...period,
-  addOns: [{ code: "CPL", qty: 1 }],
+  addOns: [{ code: "LENS_FILTER", options: ["CPL"] }],
   name: " Nur Aisyah ",
-  phone: "017-491 3169",
+  phone: "012-345 6789",
   email: " Aisyah@Example.COM ",
   consent: { terms: true, privacy: true },
   turnstileToken: "t",
@@ -37,15 +37,16 @@ describe("quoteRequestSchema", () => {
   });
 
   it("does not take a phone number (it would reveal the customer's tier)", () => {
-    expect(quoteRequestSchema.safeParse({ ...period, phone: "0174913169" }).success).toBe(false);
+    expect(quoteRequestSchema.safeParse({ ...period, phone: "0123456789" }).success).toBe(false);
   });
 
   it.each([
     ["an impossible date", { pickupDate: "2026-02-30" }],
     ["a slot id that is not a slug", { pickupSlotId: "Malam!" }],
     ["a client-sent price", { totalSen: 1 }],
-    ["too many add-ons", { addOns: Array.from({ length: 11 }, () => ({ code: "CPL", qty: 1 })) }],
-    ["a zero quantity", { addOns: [{ code: "CPL", qty: 0 }] }],
+    ["too many add-ons", { addOns: Array.from({ length: 11 }, () => ({ code: "VLOG_COMBO" })) }],
+    ["a quantity (add-ons are per day now)", { addOns: [{ code: "VLOG_COMBO", qty: 1 }] }],
+    ["a lowercase option", { addOns: [{ code: "LENS_FILTER", options: ["cpl"] }] }],
   ])("rejects %s", (_label, override) => {
     expect(quoteRequestSchema.safeParse({ ...period, ...override }).success).toBe(false);
   });
@@ -55,7 +56,7 @@ describe("holdRequestSchema", () => {
   it("normalises name, phone and email", () => {
     expect(holdRequestSchema.parse(hold)).toMatchObject({
       name: "Nur Aisyah",
-      phone: "+60174913169",
+      phone: "+60123456789",
       email: "aisyah@example.com",
     });
   });
@@ -119,7 +120,7 @@ describe("planBooking", () => {
     returnDate: "2026-12-12",
     returnSlotId: "pagi",
     returnLocationId: "parit-buntar",
-    addOns: [{ code: "CPL", qty: 1 }],
+    addOns: [{ code: "LENS_FILTER", options: ["CPL"] }],
   };
 
   it("prices the period and lists the days to lock, buffer included", () => {
@@ -132,10 +133,10 @@ describe("planBooking", () => {
     // Return slot ends 11:00 on the 12th; the 2-hour buffer ends 13:00 the same day.
     expect(plan.value.lockedDates).toEqual(["2026-12-10", "2026-12-11", "2026-12-12"]);
     expect(plan.value.quote.breakdown).toMatchObject({
-      rentalSen: 12000,
-      addOnsSen: 500,
+      rentalSen: 8000,
+      addOnsSen: 1000,
       depositSen: 10000,
-      totalPayableSen: 22500,
+      totalPayableSen: 19000,
     });
   });
 
@@ -196,8 +197,18 @@ describe("planBooking", () => {
       "returnDate",
       "EXCEEDS_MAX_RENTAL_DAYS",
     ],
-    ["an unknown add-on", { addOns: [{ code: "GIMBAL", qty: 1 }] }, "addOns", "INVALID_ADD_ONS"],
-    ["too many of an add-on", { addOns: [{ code: "CPL", qty: 2 }] }, "addOns", "INVALID_ADD_ONS"],
+    [
+      "an unknown add-on",
+      { addOns: [{ code: "GIMBAL", options: [] }] },
+      "addOns",
+      "INVALID_ADD_ONS",
+    ],
+    [
+      "a lens filter with no lens",
+      { addOns: [{ code: "LENS_FILTER", options: [] }] },
+      "addOns",
+      "INVALID_ADD_ONS",
+    ],
   ])("rejects %s", (_label, override, field, problem) => {
     expect(planBooking({ ...request, ...override }, settings, "new", now)).toEqual({
       ok: false,

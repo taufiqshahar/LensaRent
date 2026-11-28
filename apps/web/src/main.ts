@@ -2,6 +2,7 @@ import { DEFAULT_SETTINGS } from "@lensarent/shared/defaultSettings";
 import { formatRM } from "@lensarent/shared/money";
 import { quote } from "@lensarent/shared/pricing";
 import { mytDateString } from "@lensarent/shared/time";
+import { readAddOns } from "./addOnForm";
 import type { ApiError } from "./dom";
 import { NETWORK_ERROR, apiError, byId } from "./dom";
 import { loadTurnstile } from "./turnstile";
@@ -28,10 +29,15 @@ function setupCalculator(): void {
     const result = quote(
       {
         rentalDays: Number(data.get("days")),
-        addOns: data
-          .getAll("addon")
-          .filter((code): code is string => typeof code === "string")
-          .map((code) => ({ code, qty: 1 })),
+        // A lens filter ticked without a lens is ignored until a lens is chosen.
+        addOns: readAddOns(data).filter((item) => {
+          const definition = DEFAULT_SETTINGS.addOns.items.find(
+            (addOn) => addOn.code === item.code,
+          );
+          return (
+            definition !== undefined && (definition.options.length === 0 || item.options.length > 0)
+          );
+        }),
         pickupLocationId: DEFAULT_SETTINGS.meetupLocations.locations[0]?.id ?? "",
         returnLocationId: DEFAULT_SETTINGS.meetupLocations.locations[0]?.id ?? "",
         customerTier: "new",

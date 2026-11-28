@@ -1,5 +1,12 @@
 import type { AllSettings } from "@lensarent/shared";
-import { addDays, addMinutes, mytDateString, mytDateTime, mytTimeOfDay } from "@lensarent/shared";
+import {
+  addDays,
+  addHours,
+  addMinutes,
+  mytDateString,
+  mytDateTime,
+  mytTimeOfDay,
+} from "@lensarent/shared";
 import type { Actor } from "./lib/bookings";
 import { StaleBookingError, prepareTransition, runTransition } from "./lib/bookings";
 import { PaymentProviderError } from "./lib/chip";
@@ -324,22 +331,21 @@ export async function cleanUp(context: JobContext): Promise<void> {
 }
 
 /**
- * Handover photos are evidence for the deposit. Once a booking has closed (completed,
- * refunded or cancelled — a dispute keeps them) and `retention.photoDays` have passed,
- * the objects are deleted from R2 and the rows marked deleted.
+ * Handover photos are evidence for the deposit (business update v2.1 §7). They are deleted
+ * `retention.photoHours` after the booking closes (completed, refunded or cancelled) — by
+ * then the deposit is settled. A booking in dispute keeps them until it is resolved.
  */
 export async function expirePhotos(context: JobContext): Promise<number> {
   const { services, settings, now } = context;
   const bucket = services.photos;
   if (!bucket) return 0;
-  const cutoff = addDays(mytDateString(now), -settings.retention.photoDays);
   const { results } = await services.db
     .prepare(
       `SELECT p.id, p.r2_key FROM handover_photos p JOIN bookings b ON b.id = p.booking_id
        WHERE p.deleted_at IS NULL AND b.status IN ('completed', 'refunded', 'cancelled')
          AND b.updated_at < ? LIMIT ?`,
     )
-    .bind(mytDateTime(cutoff).toISOString(), BATCH)
+    .bind(addHours(now, -settings.retention.photoHours).toISOString(), BATCH)
     .all<{ id: string; r2_key: string }>();
   if (results.length === 0) return 0;
   await bucket.delete(results.map((row) => row.r2_key));

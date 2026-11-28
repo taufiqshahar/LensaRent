@@ -231,10 +231,10 @@ describe("cancellation and refunds", () => {
         initiator: "customer",
       }),
     );
-    expect(cancelled.outcome).toMatchObject({ tier: "FULL_REFUND", refundSen: 22400 });
+    expect(cancelled.outcome).toMatchObject({ tier: "FULL_REFUND", refundSen: 18900 });
     expect(await getBooking(db, id)).toMatchObject({
       status: "refund_pending",
-      refund_due_sen: 22400,
+      refund_due_sen: 18900,
     });
     const locks = await db
       .prepare("SELECT COUNT(*) AS n FROM availability_locks WHERE booking_id = ?")
@@ -256,7 +256,7 @@ describe("cancellation and refunds", () => {
       (
         await admin("POST", `/api/admin/bookings/${id}/refund`, {
           from: "refund_pending",
-          amountSen: 22400,
+          amountSen: 18900,
           method: "duitnow",
           reference: "DN9",
         })
@@ -406,7 +406,7 @@ describe("photos", () => {
     });
     await admin("POST", `/api/admin/bookings/${id}/refund`, {
       from: "refund_pending",
-      amountSen: 22500,
+      amountSen: 19000,
       method: "duitnow",
       reference: "DN1",
     });
@@ -420,6 +420,13 @@ describe("photos", () => {
       logger: { debug() {}, info() {}, warn() {}, error() {} },
       now: mytDateTime(addDays(world.today, 40)),
     };
+    // Within 24 hours of closing the photos are kept (v2.1 §7: retention.photoHours).
+    await expirePhotos({ ...context, now: world.clock.now });
+    const kept = await db
+      .prepare("SELECT deleted_at FROM handover_photos WHERE id = ?")
+      .bind(photoId)
+      .first();
+    expect(kept).toEqual({ deleted_at: null });
     await expirePhotos(context);
     const row = await db
       .prepare("SELECT deleted_at FROM handover_photos WHERE id = ?")

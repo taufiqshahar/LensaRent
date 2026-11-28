@@ -10,8 +10,6 @@ export interface LateFeeSettings {
   blockHours: number;
   /** Fee for each started block. */
   perBlockSen: Sen;
-  /** Most that can be charged for any 24 hours of lateness. */
-  capPer24hSen: Sen;
 }
 
 /** True once the grace period after the return slot has fully passed. */
@@ -25,8 +23,14 @@ export function isOverdue(returnSlotEnd: Date, now: Date, graceMinutes: number):
  * 24 hours. This is only a suggestion: an admin must approve it before it becomes a
  * `LATE_FEE` ledger entry.
  */
-export function lateFeeSen(returnSlotEnd: Date, returnedAt: Date, settings: LateFeeSettings): Sen {
-  const { graceMinutes, blockHours, perBlockSen, capPer24hSen } = settings;
+export function lateFeeSen(
+  returnSlotEnd: Date,
+  returnedAt: Date,
+  settings: LateFeeSettings,
+  /** Most that can be charged for any 24 hours of lateness: the booking's daily charge. */
+  capPer24hSen: Sen,
+): Sen {
+  const { graceMinutes, blockHours, perBlockSen } = settings;
   assertSen(perBlockSen, "late fee per block");
   assertSen(capPer24hSen, "late fee cap");
   if (!(blockHours > 0)) {

@@ -52,7 +52,7 @@ async function seedLeads(): Promise<{ day: string; ids: string[] }> {
         .prepare(
           `INSERT INTO leads (id, name, phone_e164, phone_hash, desired_date, usage, source, status,
              notes, privacy_version, consent_at, created_at, updated_at)
-           VALUES (?, ?, '+60174913169', 'hash', NULL, 'travel', 'tiktok', ?, '', 'draf-0', ?, ?, ?)`,
+           VALUES (?, ?, '+60123456789', 'hash', NULL, 'travel', 'tiktok', ?, '', 'draf-0', ?, ?, ?)`,
         )
         .bind(
           ids[index],
@@ -149,7 +149,7 @@ describe("admin leads", () => {
           .prepare(
             `INSERT INTO leads (id, name, phone_e164, phone_hash, usage, source, privacy_version,
                consent_at, created_at, updated_at)
-             VALUES (?, 'Sama Masa', '+60174913169', 'h', 'vlog', 'other', 'v', ?, ?, ?)`,
+             VALUES (?, 'Sama Masa', '+60123456789', 'h', 'vlog', 'other', 'v', ?, ?, ?)`,
           )
           .bind(id, at, at, at),
       ),
@@ -259,7 +259,7 @@ describe("admin leads", () => {
     );
     expect(lines).toHaveLength(6);
     expect(text).toContain(`"'=HYPERLINK(""http://evil"")"`);
-    expect(text).toContain('"017-491 3169"');
+    expect(text).toContain('"012-345 6789"');
     expect(text).toContain('"Percutian / pelancongan"');
   });
 });

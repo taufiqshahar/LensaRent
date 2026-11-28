@@ -1,8 +1,9 @@
 # LensaRent — notes for Claude Code
 
 Booking system for renting a DJI Osmo Pocket 4P (northern Peninsular Malaysia). The full
-brief is `CLAUDE_CODE_MASTER_PROMPT.md`; decisions that refine or override it are in
-`docs/DECISIONS.md`. Read both before changing behaviour.
+brief is `CLAUDE_CODE_MASTER_PROMPT.md`, updated by `docs/BUSINESS_UPDATE_v2.1.md` (prices,
+per-day add-ons, WhatsApp number, brand colours, photo retention); decisions that refine or
+override them are in `docs/DECISIONS.md`. Read them before changing behaviour.
 
 **Status:** Fasa 0 (foundation), Fasa 1 (landing page, interest form, admin leads) and
 Fasa 2 (online booking, CHIP payments, cron, email, admin operations, photos, backups) are
@@ -102,6 +103,9 @@ Locally the admin is `ACCESS_DEV_EMAIL` (wrangler.toml); deployed, it is Cloudfl
 - Emails are queued in `notifications_outbox` inside the same batch (payload = ids only) and
   sent by the cron; never send email inside a request.
 - Admin-editable settings are only the keys in `ADMIN_EDITABLE_SETTINGS` (ADR-020).
+- Add-ons are priced per rental day; a request names `{ code, options }` (no quantity).
+  `apps/web/test/legacyValues.test.ts` fails if the pre-v2.1 prices or WhatsApp numbers
+  come back anywhere in the repo.
 - Test fixtures must not look like real credentials: build PEM blocks with `fakePem()`
   and keep fake tokens short and low-entropy. `.gitleaksignore` is only for findings
   confirmed to be fake.

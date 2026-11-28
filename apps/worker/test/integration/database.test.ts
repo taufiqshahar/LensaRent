@@ -15,7 +15,7 @@ function insertLead(overrides: Record<string, string | null> = {}): D1PreparedSt
   const row = {
     id: leadId(),
     name: "Ujian",
-    phone_e164: "+60174913169",
+    phone_e164: "+60123456789",
     usage: "vlog",
     source: "other",
     status: "new",
@@ -157,6 +157,6 @@ describe("rate limits", () => {
   });
 
   it("refuses a key that is not a hash", async () => {
-    await expect(hitRateLimit(db, rule, "+60174913169", new Date())).rejects.toThrow("hash");
+    await expect(hitRateLimit(db, rule, "+60123456789", new Date())).rejects.toThrow("hash");
   });
 });

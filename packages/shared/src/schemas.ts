@@ -68,19 +68,26 @@ const pricingSchema = z
     path: ["fixedPrices"],
   });
 
+const namedCodeSchema = z.object({ code: codeSchema, name: labelSchema });
+
 const addOnsSchema = z
   .object({
     items: z.array(
-      z.object({
-        code: codeSchema,
-        name: labelSchema,
-        priceSen: nonNegativeSenSchema,
-        maxQty: z.int().min(1).max(10),
-        active: z.boolean(),
-        lensFilter: z.boolean(),
-      }),
+      z
+        .object({
+          code: codeSchema,
+          name: labelSchema,
+          /** Charged per rental day (business update v2.1). */
+          perDaySen: positiveSenSchema,
+          active: z.boolean(),
+          options: z.array(namedCodeSchema).max(10),
+          included: z.array(namedCodeSchema).max(10),
+        })
+        .refine((item) => allUnique(item.options, (option) => option.code), {
+          message: "option codes must be unique",
+          path: ["options"],
+        }),
     ),
-    lensFilterBase: z.object({ code: codeSchema, name: labelSchema }),
   })
   .refine((value) => allUnique(value.items, (item) => item.code), {
     message: "add-on codes must be unique",
@@ -155,12 +162,34 @@ const peakPeriodsSchema = z.object({
   ),
 });
 
+/** The cap per 24 hours is the booking's daily charge (`dailyChargeSen`), not a setting. */
 const lateFeeSchema = z.object({
   graceMinutes: z.int().min(0).max(1440),
   blockHours: z.int().min(1).max(24),
   perBlockSen: nonNegativeSenSchema,
-  capPer24hSen: nonNegativeSenSchema,
 });
+
+/** Contract Schedule 1: what each item costs to replace, for deposit deductions. */
+const replacementValuesSchema = z
+  .object({
+    items: z
+      .array(
+        z.object({
+          code: codeSchema,
+          name: labelSchema,
+          valueSen: positiveSenSchema,
+          /** BASE, or the add-on code the item comes with. */
+          group: codeSchema,
+          /** The value is the owner's estimate, not a receipt price. */
+          estimate: z.boolean(),
+        }),
+      )
+      .max(100),
+  })
+  .refine((value) => allUnique(value.items, (item) => item.code), {
+    message: "item codes must be unique",
+    path: ["items"],
+  });
 
 const cancellationSchema = z
   .object({
@@ -208,8 +237,12 @@ export const settingsSchemas = {
   cancellation: cancellationSchema,
   policyVersions: policyVersionsSchema,
   businessInfo: businessInfoSchema,
-  /** How long handover photos are kept once the deposit is settled without a dispute. */
-  retention: z.object({ photoDays: z.int().min(1).max(365) }),
+  /**
+   * Handover photos are deleted this many hours after the booking closes with its deposit
+   * settled; a booking in dispute keeps them until it is resolved (business update v2.1 §7).
+   */
+  retention: z.object({ photoHours: z.int().min(1).max(8760) }),
+  replacementValues: replacementValuesSchema,
 } as const;
 
 export type SettingsKey = keyof typeof settingsSchemas;
@@ -230,6 +263,7 @@ export const ADMIN_EDITABLE_SETTINGS = [
   "minLeadHours",
   "buffer",
   "retention",
+  "replacementValues",
 ] as const satisfies readonly SettingsKey[];
 export type AdminEditableSetting = (typeof ADMIN_EDITABLE_SETTINGS)[number];
 

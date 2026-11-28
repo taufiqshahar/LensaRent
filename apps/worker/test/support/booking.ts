@@ -95,7 +95,7 @@ export function period(today: string, startOffset = 2, days = 2) {
     returnDate: addDays(today, startOffset + days),
     returnSlotId: "pagi",
     returnLocationId: "nibong-tebal",
-    addOns: [{ code: "CPL", qty: 1 }],
+    addOns: [{ code: "LENS_FILTER", options: ["CPL"] }],
   };
 }
 

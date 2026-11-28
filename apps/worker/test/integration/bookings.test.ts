@@ -117,7 +117,7 @@ describe("POST /api/quote", () => {
     expect(await response.json()).toMatchObject({
       rentalDays: 2,
       available: true,
-      breakdown: { rentalSen: 12000, addOnsSen: 500, depositSen: 10000, totalPayableSen: 22500 },
+      breakdown: { rentalSen: 8000, addOnsSen: 1000, depositSen: 10000, totalPayableSen: 19000 },
       includedItems: [{ code: "MAGNETIC_FILTER_BASE" }],
     });
   });
@@ -192,13 +192,13 @@ describe("POST /api/bookings/hold", () => {
     expect(body.refCode).toMatch(/^PK-[2-9A-HJKMNP-Z]{6}$/);
     expect(body.lookupToken.length).toBeGreaterThanOrEqual(30);
     expect(body.checkoutUrl).toBe(purchase.checkout_url);
-    expect(body.breakdown.totalPayableSen).toBe(22500);
+    expect(body.breakdown.totalPayableSen).toBe(19000);
 
     expect(row).toMatchObject({
       status: "pending_payment",
       customer_name: "Nur Aisyah",
       rental_days: 2,
-      total_payable_sen: 22500,
+      total_payable_sen: 19000,
       unit_id: "fixture-unit-a",
     });
     // The token itself is never stored.
@@ -212,7 +212,7 @@ describe("POST /api/bookings/hold", () => {
     ).toBe(true);
 
     // CHIP is told the server's price, due at the end of the hold.
-    expect(purchase.purchase.total).toBe(22500);
+    expect(purchase.purchase.total).toBe(19000);
     expect(purchase.due).toBe(Math.floor(Date.parse(body.holdExpiresAt) / 1000));
     const create = chip.requests.find((r) => r.path === "/purchases/");
     expect(create?.authorization).toBe("Bearer test-chip-key");
@@ -396,17 +396,17 @@ describe("POST /api/webhooks/chip", () => {
     );
 
     expect(await ledgerOf(row.id)).toEqual([
-      { type: "ADD_ON", amount_sen: 500 },
+      { type: "ADD_ON", amount_sen: 1000 },
       { type: "DEPOSIT_IN", amount_sen: 10000 },
       { type: "GATEWAY_FEE", amount_sen: -120 },
-      { type: "RENTAL", amount_sen: 12000 },
+      { type: "RENTAL", amount_sen: 8000 },
     ]);
 
     const payment = await db
       .prepare("SELECT status, paid_sen, fee_sen FROM payments WHERE provider_ref = ?")
       .bind(purchase.id)
       .first();
-    expect(payment).toEqual({ status: "paid", paid_sen: 22500, fee_sen: 120 });
+    expect(payment).toEqual({ status: "paid", paid_sen: 19000, fee_sen: 120 });
 
     const { results: outbox } = await db
       .prepare(
@@ -430,6 +430,42 @@ describe("POST /api/webhooks/chip", () => {
       to_status: "confirmed",
       actor_type: "webhook",
     });
+  });
+
+  it("charges add-ons per day, one ledger entry each (business update v2.1)", async () => {
+    const { row, purchase } = await heldBooking({
+      addOns: [{ code: "VLOG_COMBO" }, { code: "LENS_FILTER", options: ["CPL", "VND"] }],
+    });
+    // 2 days: rental RM80 + Vlog Combo RM10 × 2 + lens filter RM5 × 2 + deposit RM100.
+    expect(row.total_payable_sen).toBe(8000 + 2000 + 1000 + 10000);
+    expect(purchase.purchase.products.map((product) => product.name)).toEqual([
+      "Sewa DJI Osmo Pocket 4P (2 hari)",
+      "Vlog Combo + Powerbank, 2 hari",
+      "Lens filter (CPL + VND 2-32), 2 hari",
+      "Deposit keselamatan RM100.00 (dipulangkan)",
+    ]);
+    const snapshot = JSON.parse(String(row.add_ons)) as { dailyChargeSen: number };
+    expect(snapshot.dailyChargeSen).toBe(4900 + 1000 + 500);
+
+    chip.pay(purchase.id);
+    await deliver(purchase.id);
+    const { results } = await db
+      .prepare(
+        "SELECT amount_sen, note FROM ledger_entries WHERE booking_id = ? AND type = 'ADD_ON' ORDER BY amount_sen",
+      )
+      .bind(row.id)
+      .all();
+    expect(results).toEqual([
+      { amount_sen: 1000, note: "LENS_FILTER CPL+VND, 2 hari" },
+      { amount_sen: 2000, note: "VLOG_COMBO, 2 hari" },
+    ]);
+  });
+
+  it("refuses a lens filter without a lens", async () => {
+    const response = await hold({ addOns: [{ code: "LENS_FILTER", options: [] }] });
+    expect(response.status).toBe(400);
+    const body: { error: { fields: Record<string, string> } } = await response.json();
+    expect(body.error.fields).toHaveProperty("addOns");
   });
 
   it("processes a repeated or concurrent delivery once", async () => {

@@ -3,7 +3,7 @@ import { DomainError } from "./errors";
 import { assertSen, formatRM, isSen, multiplySen, sumSen } from "./money";
 
 describe("isSen / assertSen", () => {
-  it.each([0, 6900, -3000, Number.MAX_SAFE_INTEGER])("accepts integer sen %d", (value) => {
+  it.each([0, 4900, -3000, Number.MAX_SAFE_INTEGER])("accepts integer sen %d", (value) => {
     expect(isSen(value)).toBe(true);
     expect(() => {
       assertSen(value);
@@ -35,12 +35,12 @@ describe("isSen / assertSen", () => {
 describe("sumSen", () => {
   it("adds integer sen exactly", () => {
     expect(sumSen([])).toBe(0);
-    expect(sumSen([6900, 500, 10000])).toBe(17400);
+    expect(sumSen([4900, 500, 10000])).toBe(15400);
     expect(sumSen([10000, -1500, -8500])).toBe(0);
   });
 
   it("never lets a float into a total", () => {
-    expect(() => sumSen([6900, 0.5])).toThrow(DomainError);
+    expect(() => sumSen([4900, 0.5])).toThrow(DomainError);
   });
 
   it("rejects a total that is no longer a safe integer", () => {
@@ -66,7 +66,7 @@ describe("multiplySen", () => {
 
 describe("formatRM", () => {
   it.each([
-    [6900, "RM69.00"],
+    [4900, "RM49.00"],
     [5, "RM0.05"],
     [0, "RM0.00"],
     [-3000, "-RM30.00"],

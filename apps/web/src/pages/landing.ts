@@ -5,28 +5,29 @@ import {
   LEAD_USAGE_LABELS,
 } from "../render/shared.ts";
 import {
+  addOnPrice,
   addOns,
+  basePackage,
   brand,
   cancellation,
   deposit,
-  filterBase,
   fromPrice,
   lateFee,
   maxDays,
   priceRows,
-  rm,
   whatsappGeneral,
 } from "../content/facts";
 import {
+  addOnDetails,
   areaLine,
   faqs,
   kit,
   meetupNote,
-  optionalKit,
   slotsNote,
   specs,
   steps,
 } from "../content/site";
+import { addOnInputs } from "../render/addOnInputs";
 import type { SafeHtml } from "../render/html";
 import { html } from "../render/html";
 import type { BuildContext, Page } from "../render/layout";
@@ -44,18 +45,25 @@ export function faqList(): SafeHtml {
 }
 
 function hero(): SafeHtml {
+  // v2.1 §3/§9: the price is labelled with its package, and the deposit is NOT mentioned
+  // here; it appears in the calculator, the quote and checkout.
   return html`<section class="hero" aria-labelledby="hero-title">
     <div class="container hero__inner">
       <p class="eyebrow">Sewa kamera · ${areaLine}</p>
-      <h1 id="hero-title">Sewa DJI Osmo Pocket 4P untuk vlog, percutian dan majlis anda</h1>
+      <h1 id="hero-title">Sewa DJI Osmo Pocket 4P</h1>
+      <p class="hero__price">
+        Mula <strong>${fromPrice}/hari</strong>
+        <span class="hero__package">${basePackage}</span>
+      </p>
       <p class="hero__lead">
-        Kamera gimbal poket yang ringkas dan stabil. Mulai <strong>${fromPrice} sehari</strong>,
-        dengan deposit ${deposit} yang dipulangkan.
+        Kamera gimbal poket yang ringkas dan stabil, untuk vlog, percutian dan majlis anda.
       </p>
       <div class="hero__actions">
         <a class="button" href="/tempah">Tempah sekarang</a>
+        <a class="button button--whatsapp" href="${whatsappGeneral}" rel="noopener"
+          >WhatsApp kami</a
+        >
         <a class="button button--ghost" href="#semak">Tanya dahulu</a>
-        <a class="button button--ghost" href="${whatsappGeneral}" rel="noopener">WhatsApp kami</a>
       </div>
     </div>
   </section>`;
@@ -81,18 +89,10 @@ function specsSection(): SafeHtml {
 function kitSection(): SafeHtml {
   return html`<section class="section section--alt" aria-labelledby="kit">
     <div class="container">
-      <h2 id="kit">Apa yang anda terima</h2>
+      <h2 id="kit">Apa yang anda terima — ${basePackage}</h2>
       <ul class="checklist">
         ${kit.map((item) => html`<li>${item}</li>`)}
       </ul>
-      ${
-        optionalKit.length > 0
-          ? html`<p class="muted">
-              Pilihan tambahan: ${optionalKit.join(", ")}. ${filterBase} disertakan percuma bersama
-              mana-mana penapis lensa.
-            </p>`
-          : null
-      }
     </div>
   </section>`;
 }
@@ -102,6 +102,7 @@ function pricingSection(): SafeHtml {
     <div class="container pricing">
       <div>
         <h2>Harga</h2>
+        <p class="muted">${basePackage}</p>
         <table class="price-table">
           <caption class="visually-hidden">
             Harga sewa mengikut tempoh
@@ -122,16 +123,20 @@ function pricingSection(): SafeHtml {
             )}
           </tbody>
         </table>
-        <p class="deposit-note">
-          <strong>Deposit ${deposit}</strong> dibayar berasingan dan dipulangkan selepas pemeriksaan
-          unit. Deposit bukan sebahagian daripada harga sewa.
-        </p>
         ${
           addOns.length > 0
-            ? html`<p class="muted">
-                Aksesori: ${addOns.map((item) => `${item.name} ${rm(item.priceSen)}`).join(" · ")}
-                (sekali bayar setiap tempahan).
-              </p>`
+            ? html`<h3>Add-on</h3>
+                <ul class="addon-cards">
+                  ${addOns.map(
+                    (item) =>
+                      html`<li class="card addon-card">
+                        <p class="addon-card__price">+${addOnPrice(item)}</p>
+                        <h4>${item.name}</h4>
+                        <p class="small">${addOnDetails[item.code] ?? ""}</p>
+                        <p class="muted small">Dicaj setiap hari sewa.</p>
+                      </li>`,
+                  )}
+                </ul>`
             : null
         }
         <p class="muted">${meetupNote}</p>
@@ -149,14 +154,8 @@ function pricingSection(): SafeHtml {
         ${
           addOns.length > 0
             ? html`<fieldset>
-                <legend>Aksesori</legend>
-                ${addOns.map(
-                  (item) =>
-                    html`<label class="check">
-                      <input type="checkbox" name="addon" value="${item.code}" />
-                      ${item.name} (${rm(item.priceSen)})
-                    </label>`,
-                )}
+                <legend>Add-on (setiap hari)</legend>
+                ${addOnInputs({ details: false })}
               </fieldset>`
             : null
         }
@@ -166,7 +165,7 @@ function pricingSection(): SafeHtml {
             <dd data-out="rental">${fromPrice}</dd>
           </div>
           <div>
-            <dt>Aksesori</dt>
+            <dt>Add-on</dt>
             <dd data-out="addons">RM0</dd>
           </div>
           <div class="calculator__total">
@@ -174,7 +173,7 @@ function pricingSection(): SafeHtml {
             <dd data-out="charges">${fromPrice}</dd>
           </div>
           <div>
-            <dt>Deposit (dipulangkan)</dt>
+            <dt>Deposit (dipulangkan, berasingan)</dt>
             <dd data-out="deposit">${deposit}</dd>
           </div>
           <div class="calculator__total">

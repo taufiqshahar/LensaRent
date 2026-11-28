@@ -24,8 +24,9 @@ const periodFields = {
   returnDate: dateStringSchema,
   returnSlotId: slugSchema,
   returnLocationId: slugSchema,
+  // v2.1: add-ons are charged per day; some (lens filter) carry a choice of options.
   addOns: z
-    .array(z.strictObject({ code: codeSchema, qty: z.int().min(1).max(10) }))
+    .array(z.strictObject({ code: codeSchema, options: z.array(codeSchema).max(5).default([]) }))
     .max(10)
     .default([]),
 };

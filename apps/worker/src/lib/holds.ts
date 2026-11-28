@@ -1,5 +1,5 @@
 import type { AllSettings, BookingPlan, CustomerTier, HoldRequest } from "@lensarent/shared";
-import { REF_CODE_ALPHABET, addMinutes, formatRM } from "@lensarent/shared";
+import { REF_CODE_ALPHABET, addMinutes, dailyChargeSen, formatRM } from "@lensarent/shared";
 import { acquireDayLocks, releaseBookingLocksStatement } from "./availabilityLocks";
 import type { Actor, BookingRow } from "./bookings";
 import { prepareTransition, runTransition } from "./bookings";
@@ -149,7 +149,11 @@ export async function createHold(
           request.returnLocationId,
           JSON.stringify(plan.lockedDates),
           plan.rentalDays,
-          JSON.stringify({ lines: plan.quote.addOnLines, included: plan.quote.includedItems }),
+          JSON.stringify({
+            lines: plan.quote.addOnLines,
+            included: plan.quote.includedItems,
+            dailyChargeSen: dailyChargeSen(settings.pricing, plan.quote.addOnLines),
+          }),
           breakdown.rentalSen,
           breakdown.addOnsSen,
           breakdown.meetupSen,
@@ -234,8 +238,11 @@ export function checkoutLines(plan: BookingPlan): CheckoutLine[] {
       name: `Sewa DJI Osmo Pocket 4P (${rentalDays.toString()} hari)`,
       priceSen: breakdown.rentalSen,
     },
+    // v2.1: add-ons are charged per day, e.g. "Lens filter (CPL + VND 2-32), 2 hari".
     ...addOnLines.map((line) => ({
-      name: line.qty > 1 ? `${line.name} × ${line.qty.toString()}` : line.name,
+      name: `${line.name}${
+        line.options.length > 0 ? ` (${line.options.map((option) => option.name).join(" + ")})` : ""
+      }, ${line.days.toString()} hari`,
       priceSen: line.totalSen,
     })),
   ];

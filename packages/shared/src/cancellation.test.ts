@@ -14,7 +14,7 @@ const base: CancellationInput = {
   pickupAt,
   cancelledAt: before(100),
   initiator: "customer",
-  totalPaidSen: 16900, // RM69 rental + RM100 deposit
+  totalPaidSen: 14900, // RM49 rental + RM100 deposit
   gatewayFeeSen: 100,
   rescheduleUsed: false,
 };
@@ -27,7 +27,7 @@ describe("cancellationOutcome", () => {
       tier: "BUSINESS",
       cancellationFeeSen: 0,
       gatewayFeeSen: 0,
-      refundSen: 16900,
+      refundSen: 14900,
       rescheduleAllowed: false,
     });
   });
@@ -37,7 +37,7 @@ describe("cancellationOutcome", () => {
       tier: "FULL_REFUND",
       cancellationFeeSen: 0,
       gatewayFeeSen: 100,
-      refundSen: 16800,
+      refundSen: 14800,
       rescheduleAllowed: false,
     });
     expect(cancellationOutcome({ ...base, cancelledAt: before(72, 1) }, settings).tier).toBe(
@@ -51,7 +51,7 @@ describe("cancellationOutcome", () => {
         tier: "RESCHEDULE_OR_FEE",
         cancellationFeeSen: 3000,
         gatewayFeeSen: 0,
-        refundSen: 13900,
+        refundSen: 11900,
         rescheduleAllowed: true,
       });
     }
@@ -71,7 +71,7 @@ describe("cancellationOutcome", () => {
       tier: "FORFEIT_FEE",
       cancellationFeeSen: 3000,
       gatewayFeeSen: 0,
-      refundSen: 13900,
+      refundSen: 11900,
       rescheduleAllowed: false,
     };
     expect(cancellationOutcome({ ...base, cancelledAt: before(24, -1) }, settings)).toEqual(
@@ -91,17 +91,17 @@ describe("cancellationOutcome", () => {
       cancellationOutcome({ ...base, cancelledAt: before(1), totalPaidSen: 2000 }, settings),
     ).toMatchObject({ cancellationFeeSen: 2000, refundSen: 0 });
     expect(cancellationOutcome({ ...base, gatewayFeeSen: 99999 }, settings)).toMatchObject({
-      gatewayFeeSen: 16900,
+      gatewayFeeSen: 14900,
       refundSen: 0,
     });
     expect(cancellationOutcome({ ...base, gatewayFeeSen: -50 }, settings)).toMatchObject({
       gatewayFeeSen: 0,
-      refundSen: 16900,
+      refundSen: 14900,
     });
   });
 
   it("rejects float amounts", () => {
-    expect(() => cancellationOutcome({ ...base, totalPaidSen: 169.5 }, settings)).toThrow(
+    expect(() => cancellationOutcome({ ...base, totalPaidSen: 149.5 }, settings)).toThrow(
       DomainError,
     );
     expect(() => cancellationOutcome({ ...base, gatewayFeeSen: 1.5 }, settings)).toThrow(

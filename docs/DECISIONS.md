@@ -40,6 +40,7 @@ Status: ✅ muktamad · ⏳ menunggu kelulusan pemilik · 📌 dicatat, dilaksan
 | 024 | Emel melalui outbox + Resend                                  | ✅           |
 | 025 | Foto serahan dalam R2 peribadi, dipadam selepas tempoh simpan | ✅           |
 | 026 | Sandaran: Time Travel + eksport malam yang disahkan           | ✅           |
+| 027 | Kemas kini bisnes v2.1 (harga, add-on, jenama, retention)     | ✅ (1 ⏳)    |
 
 ---
 
@@ -592,6 +593,28 @@ peraturan lifecycle R2 (cadangan: padam selepas 90 hari). Prosedur: `RUNBOOK_MAN
 
 ---
 
+## ADR-027 — Kemas kini bisnes v2.1 ✅ (caj lewat ⏳)
+
+Sumber: `docs/BUSINESS_UPDATE_v2.1.md` (28 Nov 2026), mengatasi master prompt jika bercanggah.
+Dokumen itu menyebut Firestore; di sini `settings/*` bermaksud `DEFAULT_SETTINGS` dalam kod
+ditambah baris `settings` D1 untuk kunci admin-editable (ADR-020).
+
+| Perkara        | Pelaksanaan                                                                                                                                                                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Harga          | 4900 / 8000 / 11000, kemudian 3500 × hari (Standard Combo + hard case)                                                                                                                                                                                  |
+| Add-on         | Model baharu `perDaySen` × `rentalDays`; `options` (pilih ≥ 1, harga sama) dan `included` (percuma). Permintaan: `{ code, options }`, tiada `qty`. Lejar: satu `ADD_ON` setiap add-on, `note` = kod, lens dan hari (ganti `meta.addOnKey`/`meta.days`). |
+| Caj lewat      | Had 24 jam = `dailyChargeSen` (harga 1 hari + add-on sehari), disnapshot dalam `bookings.add_ons` semasa hold. **PERLU SAHKAN DENGAN TAUFIQ.**                                                                                                          |
+| WhatsApp       | +60 11-1302 4833; nombor lama dibuang (ujian `legacyValues.test.ts` menghalangnya kembali).                                                                                                                                                             |
+| Jenama         | Oren `#FF6B2C`, hijau WhatsApp `#25D366`. Kedua-duanya terlalu cerah untuk teks putih (2.8:1, 2:1), jadi butang guna teks gelap; teks oren guna `#B3420F` (5.7:1).                                                                                      |
+| Retention foto | `retention.photoHours` = 24: dipadam 24 jam selepas tempahan ditutup (deposit selesai). Tempahan `disputed` menyimpannya sehingga selesai — kemudian dipadam 24 jam selepas ditutup (mengikut kontrak "sehingga selesai").                              |
+| Nilai ganti    | `settings.replacementValues` (admin-editable); senarai pilihan dalam borang selesai deposit. Haus dan lusuh boleh dicaj.                                                                                                                                |
+| Landing        | Hero "Mula RM49/hari · Pakej Standard Combo + hard case", tiada deposit di hero/jadual harga; kad add-on "setiap hari"; kalkulator dengan deposit berasingan. Tiada gambar produk lagi, jadi nota "*Gambar termasuk item add-on" belum diperlukan.      |
+| Cap jari       | Tidak dibina.                                                                                                                                                                                                                                           |
+
+Data lama tidak dikira semula: setiap tempahan menyimpan harga dan add-on sendiri.
+
+---
+
 ## Dependency & justifikasi
 
 | Pakej                                                                                           | Di mana        | Sebab                                                                                                                                                                                    |
@@ -642,11 +665,11 @@ Semua ini nilai dalam `settings/*` (boleh diubah tanpa deploy), ditanda `TO CONF
 `packages/shared/src/defaultSettings.ts`:
 
 1. ✅ **Jadual slot serahan** — disahkan 28 Nov 2026: setiap hari 21:00–22:00, semua lokasi, ambil & pulang.
-2. **Add-on lens RM5** — dicaj sekali setiap tempahan (bukan sehari), maksimum 1 setiap
-   jenis.
+2. ✅ **Add-on** — v2.1: dicaj setiap hari; lens filter satu harga untuk CPL/VND/kedua-dua.
 3. **`holdMinutes`** — 15 minit (tiada nilai dalam master prompt).
-4. **Had caj lewat 24 jam** — RM69 (kadar 1 hari). Dengan RM15 × 4 blok = RM60, had ini
-   tidak pernah tercapai pada nilai semasa.
+4. **Had caj lewat 24 jam** — **PERLU SAHKAN DENGAN TAUFIQ** (v2.1 §4): had = harga 1 hari +
+   add-on sehari yang dipilih (set asas = RM49). Dengan RM15 × 4 blok = RM60, had ini
+   **terpakai** untuk set asas sahaja (24 jam lewat = RM49, bukan RM60).
 5. **Buffer peak** — 24 jam terpakai apabila _tarikh pemulangan_ jatuh dalam `peakPeriods`.
    ✅ Buffer biasa disahkan **2 jam** (28 Nov 2026): pulangan 22:00 selesai sebelum tengah
    malam, jadi pelanggan seterusnya boleh ambil malam berikutnya. (12 jam akan mengunci hari

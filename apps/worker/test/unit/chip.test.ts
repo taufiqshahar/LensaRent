@@ -12,7 +12,7 @@ const checkout: CheckoutInput = {
   reference: "PK-ABCDEF",
   customer: { email: "a@example.com", fullName: "Nur Aisyah", phone: "+60123456789" },
   lines: [
-    { name: "Sewa", priceSen: 6900 },
+    { name: "Sewa", priceSen: 4900 },
     { name: "Deposit", priceSen: 10000 },
   ],
   due: new Date("2026-12-01T00:15:00.000Z"),
@@ -55,7 +55,7 @@ describe("createCheckout", () => {
         timezone: "Asia/Kuala_Lumpur",
         due_strict: true,
         products: [
-          { name: "Sewa", price: 6900 },
+          { name: "Sewa", price: 4900 },
           { name: "Deposit", price: 10000 },
         ],
       },
@@ -129,7 +129,7 @@ describe("verifyAndParseWebhook", () => {
     const tampered = new Request(callback.url, {
       method: "POST",
       headers: callback.headers,
-      body: (await callback.text()).replace('"total":16900', '"total":1'),
+      body: (await callback.text()).replace('"total":14900', '"total":1'),
     });
     await expect(provider().verifyAndParseWebhook(tampered)).rejects.toThrow(PaymentSignatureError);
   });
@@ -171,7 +171,7 @@ describe("fetchPayment and cancel", () => {
     expect(await provider().fetchPayment(providerRef)).toMatchObject({
       status: "created",
       paid: false,
-      totalSen: 16900,
+      totalSen: 14900,
       paidSen: null,
       feeSen: null,
       paidAt: null,
@@ -181,7 +181,7 @@ describe("fetchPayment and cancel", () => {
     const paid = await provider().fetchPayment(providerRef);
     expect(paid).toMatchObject({
       paid: true,
-      paidSen: 16900,
+      paidSen: 14900,
       feeSen: 250,
       currency: "MYR",
       isTest: true,

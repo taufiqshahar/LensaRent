@@ -353,7 +353,45 @@ function photoUploader(
   );
 }
 
-function bookingActions(detail: Detail, refresh: () => void): Child[] {
+interface ReplacementItem {
+  code: string;
+  name: string;
+  valueSen: number;
+  group: string;
+  estimate: boolean;
+}
+
+/**
+ * Contract Schedule 1 (business update v2.1 §8): pick an item and its replacement value is
+ * added to the damage charge. The admin can still type any amount.
+ */
+function replacementPicker(items: readonly ReplacementItem[], damage: HTMLInputElement): Child {
+  if (items.length === 0) return null;
+  const picker = select("replacement", [
+    ["", "Pilih item (nilai ganti)…"],
+    ...items.map((item): [string, string] => [
+      item.code,
+      `${item.name} — ${rm(item.valueSen)}${item.estimate ? " (anggaran)" : ""}`,
+    ]),
+  ]);
+  const add = el(
+    "button",
+    { class: "button button--small button--ghost", type: "button" },
+    "Tambah ke caj kerosakan",
+  );
+  add.addEventListener("click", () => {
+    const item = items.find((candidate) => candidate.code === picker.value);
+    const current = parseRm(damage.value) ?? 0;
+    if (item) damage.value = ((current + item.valueSen) / 100).toFixed(2);
+  });
+  return el("div", {}, field("Nilai ganti (Jadual 1 perjanjian)", picker), add);
+}
+
+function bookingActions(
+  detail: Detail,
+  refresh: () => void,
+  replacementItems: readonly ReplacementItem[] = [],
+): Child[] {
   const { booking } = detail;
   const base = `/api/admin/bookings/${booking.id}`;
   const after = async (
@@ -454,6 +492,7 @@ function bookingActions(detail: Detail, refresh: () => void): Child[] {
 
   if (status === "return_inspection" || status === "disputed") {
     const suggestion = detail.lateFeeSuggestionSen ?? 0;
+    const damageInput = input("damage", { value: "0", inputmode: "decimal" });
     actions.push(
       actionForm(
         `Selesaikan deposit (baki ${rm(detail.depositBalanceSen)})`,
@@ -467,7 +506,8 @@ function bookingActions(detail: Detail, refresh: () => void): Child[] {
             "Caj lewat (RM)",
             input("late", { value: (suggestion / 100).toFixed(2), inputmode: "decimal" }),
           ),
-          field("Caj kerosakan (RM)", input("damage", { value: "0", inputmode: "decimal" })),
+          field("Caj kerosakan (RM)", damageInput),
+          replacementPicker(replacementItems, damageInput),
           field(
             "Kaedah pulangan deposit",
             select("method", [
@@ -640,11 +680,17 @@ function showBooking(id: string, container: HTMLElement): void {
   const refresh = () => {
     showBooking(id, container);
   };
-  void api<Detail>(`/api/admin/bookings/${id}`).then((result) => {
+  void Promise.all([
+    api<Detail>(`/api/admin/bookings/${id}`),
+    api<{ settings: { replacementValues?: { items: ReplacementItem[] } } }>("/api/admin/settings"),
+  ]).then(([result, settingsResult]) => {
     if (!result.ok) {
       container.replaceChildren(el("p", {}, result.error.message));
       return;
     }
+    const replacementItems = settingsResult.ok
+      ? (settingsResult.value.settings.replacementValues?.items ?? [])
+      : [];
     const detail = result.value;
     const b = detail.booking;
     const whatsapp = whatsappUrl(
@@ -703,7 +749,7 @@ function showBooking(id: string, container: HTMLElement): void {
       el(
         "div",
         { class: "ops-actions" },
-        ...bookingActions(detail, refresh).filter((c): c is Node | string => !!c),
+        ...bookingActions(detail, refresh, replacementItems).filter((c): c is Node | string => !!c),
       ),
       el("h3", {}, "Gambar"),
       detail.photos.length === 0
@@ -1040,7 +1086,10 @@ const SETTING_HELP: Readonly<Record<string, string>> = {
   holdMinutes: "Berapa minit tarikh ditahan sementara pelanggan membayar.",
   minLeadHours: "Tempahan minimum berapa jam sebelum ambil.",
   buffer: "Jam kosong selepas pemulangan: normalHours / peakHours.",
-  retention: "Berapa hari gambar serahan disimpan selepas tempahan ditutup.",
+  retention:
+    "photoHours: berapa jam gambar serahan disimpan selepas tempahan ditutup dan deposit selesai. Tempahan dalam pertikaian menyimpannya sehingga selesai.",
+  replacementValues:
+    "Nilai ganti (Jadual 1 perjanjian) dalam sen. group: BASE, VLOG_COMBO atau LENS_FILTER. estimate: true jika anggaran.",
 };
 
 function showSettings(container: HTMLElement): void {

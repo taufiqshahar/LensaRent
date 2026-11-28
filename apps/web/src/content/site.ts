@@ -1,10 +1,10 @@
 import { draft } from "../render/drafts";
 import {
+  addOnPrice,
   addOns,
   brand,
   cancellation,
   deposit,
-  filterBase,
   lateFee,
   listBm,
   locationNames,
@@ -45,12 +45,24 @@ export const specs = draft("Spesifikasi Pocket 4P (sahkan dengan dji.com/my)", [
   },
 ]);
 
-/** TO CONFIRM: what is actually in the rental kit, ideally with photos. */
-export const kit = draft("Senarai kit sewaan", [
-  "Kamera DJI Osmo Pocket 4P",
-  "Kabel pengecas USB-C",
-  "Sarung pelindung",
-]);
+/** v2.1 §1 (confirmed by the owner): the base set, 10 pieces. */
+export const kit = [
+  "DJI Osmo Pocket 4P",
+  'Osmo Pocket 4 Handle (1/4")',
+  "Fill Light",
+  "DJI Wrist Strap",
+  "Kabel USB-C to USB-C PD",
+  "Portable Carrying Pouch",
+  "LionShield Hard Case, bersama Crossbody Strap 70cm, Wrist Strap 18cm dan Retractable Lanyard Hook",
+];
+
+/** What each add-on contains (v2.1 §2). Keyed by add-on code. */
+export const addOnDetails: Readonly<Record<string, string>> = {
+  VLOG_COMBO:
+    "Osmo FrameTap dengan holder strap, DJI Mic Mini 2 Transmitter dan aksesori mic, mini tripod, wrist strap tambahan, kabel FrameTap & mic, carrying bag, dan LionShield 5000mAh Battery Handle (powerbank). 14 keping.",
+  LENS_FILTER:
+    "Pilih CPL, VND 2-32 atau kedua-duanya — harga sama. Magnetic Filter Base disertakan tanpa caj.",
+};
 
 export const optionalKit = addOns.map((item) => item.name);
 
@@ -118,14 +130,14 @@ export const faqs: Faq[] = [
   },
   {
     question: "Bagaimana jika saya lewat memulangkan kamera?",
-    answer: `Ada tempoh ihsan ${lateFee.grace.toString()} minit. Selepas itu, caj ${lateFee.perBlock} dikenakan bagi setiap ${lateFee.blockHours.toString()} jam yang dimulakan, maksimum ${lateFee.cap} bagi setiap 24 jam.`,
+    answer: `Ada tempoh ihsan ${lateFee.grace.toString()} minit. Selepas itu, caj ${lateFee.perBlock} dikenakan bagi setiap ${lateFee.blockHours.toString()} jam yang dimulakan, dihadkan kepada ${lateFee.cap} bagi setiap 24 jam.`,
   },
   {
-    question: "Ada aksesori tambahan?",
+    question: "Ada add-on?",
     answer:
-      optionalKit.length > 0
-        ? `Ada: ${listBm(optionalKit)}. Jika anda memilih mana-mana penapis lensa, ${filterBase} disertakan secara percuma.`
-        : "Tiada aksesori tambahan buat masa ini.",
+      addOns.length > 0
+        ? `Ada, dicaj setiap hari sewa: ${addOns.map((item) => `${item.name} (${addOnPrice(item)})`).join(", ")}. ${addOnDetails.LENS_FILTER ?? ""}`
+        : "Tiada add-on buat masa ini.",
   },
   {
     question: `Adakah ${brand} menghantar kamera?`,

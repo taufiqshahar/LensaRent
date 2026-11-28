@@ -89,7 +89,7 @@ const VALUE_PATTERNS: readonly (readonly [RegExp, string])[] = [
   [/\beyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]*/g, "[JWT]"],
   [/\bBearer\s+[^\s"',]+/gi, "Bearer [TOKEN]"],
   [/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[EMAIL]"],
-  // International (+60174913169), wa.me style (60174913169) and local (017-491 3169) numbers.
+  // International (+60123456789), wa.me style (60123456789) and local (012-345 6789) numbers.
   [/\+\d{8,15}\b/g, "[PHONE]"],
   [/\b60\d{8,10}\b/g, "[PHONE]"],
   [/\b0\d{1,2}[-\s]?\d{3,4}[-\s]?\d{4}\b/g, "[PHONE]"],

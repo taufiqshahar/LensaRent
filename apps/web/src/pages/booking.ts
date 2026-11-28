@@ -1,15 +1,14 @@
 import {
-  addOns,
   brand,
   cancellation,
   deposit,
-  filterBase,
   locations,
   maxDays,
   minLeadHours,
   rm,
   whatsappGeneral,
 } from "../content/facts";
+import { addOnInputs } from "../render/addOnInputs";
 import type { SafeHtml } from "../render/html";
 import { html } from "../render/html";
 import type { BuildContext, Page } from "../render/layout";
@@ -94,16 +93,8 @@ function bookingForm(context: BuildContext): SafeHtml {
       >
         ${leg("pickup", "1. Ambil")} ${leg("return", "2. Pulang")}
         <fieldset class="booking__leg">
-          <legend>3. Tambahan</legend>
-          ${addOns.map(
-            (item) =>
-              html`<label class="check">
-                <input type="checkbox" name="addon" value="${item.code}" />
-                <span>${item.name} (+${rm(item.priceSen)})</span>
-              </label>`,
-          )}
-          <p class="muted small">Penapis lensa disertakan dengan ${filterBase} tanpa caj.</p>
-          ${error("addOns")}
+          <legend>3. Add-on (dicaj setiap hari)</legend>
+          ${addOnInputs({ details: true })} ${error("addOns")}
         </fieldset>
 
         <section class="booking__quote" id="quote" aria-live="polite">

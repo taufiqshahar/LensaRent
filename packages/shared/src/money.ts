@@ -36,7 +36,7 @@ export function multiplySen(unitSen: Sen, quantity: number): Sen {
   return total;
 }
 
-/** Formats sen for display, e.g. 6900 → "RM69.00", -3000 → "-RM30.00", 123456 → "RM1,234.56". */
+/** Formats sen for display, e.g. 4900 → "RM49.00", -3000 → "-RM30.00", 123456 → "RM1,234.56". */
 export function formatRM(sen: Sen): string {
   assertSen(sen);
   const abs = Math.abs(sen);

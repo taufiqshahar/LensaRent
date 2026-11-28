@@ -7,11 +7,11 @@ import { TURNSTILE_VERIFY_URL, createTurnstileVerifier } from "../../src/lib/tur
 describe("hashing", () => {
   it("is stable for the same purpose and value, and differs across purposes and peppers", async () => {
     const hasher = createHasher("pepper-pepper-pepper-pepper-pepper");
-    const a = await hasher.hash("phone", "+60174913169");
-    expect(await hasher.hash("phone", "+60174913169")).toBe(a);
-    expect(await hasher.hash("ip", "+60174913169")).not.toBe(a);
+    const a = await hasher.hash("phone", "+60123456789");
+    expect(await hasher.hash("phone", "+60123456789")).toBe(a);
+    expect(await hasher.hash("ip", "+60123456789")).not.toBe(a);
     expect(
-      await createHasher("another-pepper-another-pepper-xx").hash("phone", "+60174913169"),
+      await createHasher("another-pepper-another-pepper-xx").hash("phone", "+60123456789"),
     ).not.toBe(a);
     expect(a).toMatch(/^[A-Za-z0-9_-]{43}$/);
   });
@@ -87,7 +87,7 @@ describe("CSV", () => {
     expect(csvField("a,b\nc")).toBe('"a,b\nc"');
   });
 
-  it.each(['=HYPERLINK("x")', "+60174913169", "-1", "@SUM(A1)", "\tx", "\rx"])(
+  it.each(['=HYPERLINK("x")', "+60123456789", "-1", "@SUM(A1)", "\tx", "\rx"])(
     "defuses a field that a spreadsheet would run: %s",
     (value) => {
       expect(csvField(value).startsWith(`"'`)).toBe(true);
@@ -98,9 +98,9 @@ describe("CSV", () => {
     expect(
       toCsv([
         ["Nama", "Telefon"],
-        ["Ali", "017-491 3169"],
+        ["Ali", "012-345 6789"],
       ]),
-    ).toBe('﻿"Nama","Telefon"\r\n"Ali","017-491 3169"\r\n');
+    ).toBe('﻿"Nama","Telefon"\r\n"Ali","012-345 6789"\r\n');
   });
 });
 

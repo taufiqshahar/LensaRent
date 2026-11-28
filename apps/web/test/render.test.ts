@@ -117,7 +117,7 @@ describe("pages", () => {
   it("carry the Turnstile site key and the settings' prices", () => {
     const doc = renderDocument(byEntry("index"), staging, () => true);
     expect(doc).toContain('data-sitekey="1x00000000000000000000AA"');
-    expect(doc).toContain("RM69");
+    expect(doc).toContain("RM49");
     expect(doc).toContain("Deposit RM100");
   });
 

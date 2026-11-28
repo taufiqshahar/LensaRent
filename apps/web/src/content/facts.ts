@@ -8,7 +8,7 @@ import { formatMyMobile, whatsappUrl } from "../render/shared.ts";
  */
 export const settings = DEFAULT_SETTINGS;
 
-/** "RM69" for whole ringgit, "RM12.50" otherwise. */
+/** "RM49" for whole ringgit, "RM12.50" otherwise. */
 export function rm(sen: number): string {
   return formatRM(sen).replace(/\.00$/, "");
 }
@@ -31,8 +31,18 @@ export const priceRows = [
   { label: `${longFrom.toString()}–${maxDays.toString()} hari`, price: `${dailyRate} sehari` },
 ];
 
+/** v2.1: what the base price includes. */
+export const basePackage = "Pakej Standard Combo + hard case";
+
+/** v2.1: add-ons are charged per rental day. */
 export const addOns = settings.addOns.items.filter((item) => item.active);
-export const filterBase = settings.addOns.lensFilterBase.name;
+export function addOnPrice(item: { perDaySen: number }): string {
+  return `${rm(item.perDaySen)}/hari`;
+}
+/** Items given free with an add-on, e.g. the magnetic filter base with a lens filter. */
+export const filterBase =
+  addOns.flatMap((item) => item.included).find((item) => item.code === "MAGNETIC_FILTER_BASE")
+    ?.name ?? "";
 
 export const locations = settings.meetupLocations.locations.filter((location) => location.active);
 export const locationNames = locations.map((location) => location.name);
@@ -48,7 +58,8 @@ export const lateFee = {
   grace: settings.lateFee.graceMinutes,
   blockHours: settings.lateFee.blockHours,
   perBlock: rm(settings.lateFee.perBlockSen),
-  cap: rm(settings.lateFee.capPer24hSen),
+  /** v2.1 §4 (TO CONFIRM): capped per 24 hours at the booking's daily rental charge. */
+  cap: `kadar sewa sehari tempahan anda (${rm(settings.pricing.fixedPrices[0]?.priceSen ?? 0)} untuk set asas, ditambah add-on yang dipilih)`,
 };
 
 export const policyVersions = settings.policyVersions;

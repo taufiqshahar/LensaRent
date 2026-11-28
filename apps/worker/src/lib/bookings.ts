@@ -1,5 +1,12 @@
-import type { ActorType, BookingStatus, LedgerEntryType } from "@lensarent/shared";
-import { canTransition, hasLedgerSign } from "@lensarent/shared";
+import type {
+  ActorType,
+  AddOnLine,
+  BookingStatus,
+  IncludedItem,
+  LedgerEntryType,
+  PricingSettings,
+} from "@lensarent/shared";
+import { canTransition, dailyChargeSen, hasLedgerSign } from "@lensarent/shared";
 import { newId } from "./db";
 
 /**
@@ -277,4 +284,31 @@ export function lockedDatesOf(booking: Pick<BookingRow, "locked_dates">): string
   return Array.isArray(parsed)
     ? parsed.filter((date): date is string => typeof date === "string")
     : [];
+}
+
+/** What a booking stored about its add-ons when it was made (prices are snapshots). */
+export interface AddOnSnapshot {
+  lines: AddOnLine[];
+  included: IncludedItem[];
+  /** One-day price + add-ons per day, at booking time: the late-fee cap per 24 hours. */
+  dailyChargeSen?: number | undefined;
+}
+
+export function addOnSnapshotOf(booking: Pick<BookingRow, "add_ons">): AddOnSnapshot {
+  const parsed = JSON.parse(booking.add_ons) as Partial<AddOnSnapshot> | unknown[];
+  if (Array.isArray(parsed)) return { lines: [], included: [] };
+  return {
+    lines: Array.isArray(parsed.lines) ? parsed.lines : [],
+    included: Array.isArray(parsed.included) ? parsed.included : [],
+    dailyChargeSen: typeof parsed.dailyChargeSen === "number" ? parsed.dailyChargeSen : undefined,
+  };
+}
+
+/** The late-fee cap for a booking: its snapshot, or today's prices for older rows. */
+export function lateFeeCapOf(
+  booking: Pick<BookingRow, "add_ons">,
+  pricing: PricingSettings,
+): number {
+  const snapshot = addOnSnapshotOf(booking);
+  return snapshot.dailyChargeSen ?? dailyChargeSen(pricing, snapshot.lines);
 }

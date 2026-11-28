@@ -3,6 +3,7 @@ import { confirmBookingLocksStatement, releaseBookingLocksStatement } from "./av
 import type { Actor, BookingRow, Guard } from "./bookings";
 import {
   StaleBookingError,
+  addOnSnapshotOf,
   getBooking,
   ledgerStatement,
   prepareTransition,
@@ -89,6 +90,29 @@ function alertStatements(
   );
 }
 
+/**
+ * Ledger amounts for a booking's add-ons: one per add-on, e.g. note "LENS_FILTER CPL+VND,
+ * 2 hari". Falls back to one entry for the total if the snapshot does not add up.
+ */
+export function addOnEntries(
+  booking: Pick<BookingRow, "add_ons" | "add_ons_sen">,
+): { amountSen: number; note: string }[] {
+  if (booking.add_ons_sen <= 0) return [];
+  const { lines } = addOnSnapshotOf(booking);
+  const total = lines.reduce((sum, line) => sum + line.totalSen, 0);
+  if (lines.length === 0 || total !== booking.add_ons_sen) {
+    return [{ amountSen: booking.add_ons_sen, note: "" }];
+  }
+  return lines
+    .filter((line) => line.totalSen > 0)
+    .map((line) => ({
+      amountSen: line.totalSen,
+      note: `${line.code}${
+        line.options.length > 0 ? ` ${line.options.map((option) => option.code).join("+")}` : ""
+      }, ${line.days.toString()} hari`,
+    }));
+}
+
 export async function settlePayment(
   context: SettlementContext,
   payment: PaymentRow,
@@ -163,6 +187,7 @@ export async function settlePayment(
         const ledger = (
           type: "RENTAL" | "ADD_ON" | "MEETUP_FEE" | "DISCOUNT" | "DEPOSIT_IN" | "GATEWAY_FEE",
           amountSen: number,
+          note?: string,
         ) =>
           ledgerStatement(db, guard, {
             bookingId: booking.id,
@@ -170,6 +195,7 @@ export async function settlePayment(
             amountSen,
             method: "gateway",
             reference: payment.provider_ref,
+            ...(note === undefined ? {} : { note }),
             createdBy: PAYMENT_ACTOR.id,
             at: now,
           });
@@ -182,7 +208,8 @@ export async function settlePayment(
             )
             .bind(paidSen, state.feeSen, state.status, paidAt, at, payment.id, ...guard.params),
           ledger("RENTAL", booking.rental_sen),
-          ...(booking.add_ons_sen > 0 ? [ledger("ADD_ON", booking.add_ons_sen)] : []),
+          // v2.1: one ADD_ON entry per add-on, naming it and its days (the "meta").
+          ...addOnEntries(booking).map((entry) => ledger("ADD_ON", entry.amountSen, entry.note)),
           ...(booking.meetup_sen > 0 ? [ledger("MEETUP_FEE", booking.meetup_sen)] : []),
           ...(booking.discount_sen > 0 ? [ledger("DISCOUNT", -booking.discount_sen)] : []),
           // The deposit is a liability held for the customer, never revenue.

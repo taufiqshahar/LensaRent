@@ -4,6 +4,7 @@ import { slotsOn } from "@lensarent/shared/slots";
 import { addDays } from "@lensarent/shared/time";
 import type { ApiError } from "./dom";
 import { NETWORK_ERROR, apiError, byId, el } from "./dom";
+import { readAddOns } from "./addOnForm";
 import { rememberBooking } from "./bookingStore";
 import { turnstileWidget } from "./turnstile";
 
@@ -147,10 +148,7 @@ function setup(config: Config): void {
     returnDate: value(form, "returnDate"),
     returnSlotId: value(form, "returnSlotId"),
     returnLocationId: value(form, "returnLocationId"),
-    addOns: new FormData(form)
-      .getAll("addon")
-      .filter((code): code is string => typeof code === "string")
-      .map((code) => ({ code, qty: 1 })),
+    addOns: readAddOns(new FormData(form)),
   });
 
   // Ask the server for the price whenever the period changes; ignore stale answers.

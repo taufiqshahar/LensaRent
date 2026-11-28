@@ -13,15 +13,10 @@ export interface PricingSettings {
   dailyRateSen: Sen;
 }
 
-export interface AddOnDefinition {
+/** A choice inside an add-on, e.g. which lens filter(s). */
+export interface AddOnOption {
   code: string;
   name: string;
-  /** Price per unit, charged once per booking. */
-  priceSen: Sen;
-  maxQty: number;
-  active: boolean;
-  /** Lens filters need the magnetic filter base, which is then included for free. */
-  lensFilter: boolean;
 }
 
 export interface IncludedItem {
@@ -29,10 +24,23 @@ export interface IncludedItem {
   name: string;
 }
 
+export interface AddOnDefinition {
+  code: string;
+  name: string;
+  /** Charged for every rental day (business update v2.1). */
+  perDaySen: Sen;
+  active: boolean;
+  /**
+   * If not empty, the customer must pick at least one option, and the price is the same
+   * whichever (or however many) they pick — e.g. lens filter: CPL, VND or both.
+   */
+  options: readonly AddOnOption[];
+  /** Given free whenever this add-on is chosen, e.g. the magnetic filter base. */
+  included: readonly IncludedItem[];
+}
+
 export interface AddOnsSettings {
   items: readonly AddOnDefinition[];
-  /** Included automatically, at no charge, whenever any lens filter is selected. */
-  lensFilterBase: IncludedItem;
 }
 
 export interface MeetupLocation {
@@ -54,9 +62,15 @@ export interface QuoteSettings {
   maxRentalDays: { days: number };
 }
 
+export interface SelectedAddOn {
+  code: string;
+  /** Option codes, for add-ons that have options. */
+  options?: readonly string[] | undefined;
+}
+
 export interface QuoteInput {
   rentalDays: number;
-  addOns: readonly { code: string; qty: number }[];
+  addOns: readonly SelectedAddOn[];
   pickupLocationId: string;
   returnLocationId: string;
   customerTier: CustomerTier;
@@ -67,8 +81,9 @@ export interface QuoteInput {
 export interface AddOnLine {
   code: string;
   name: string;
-  qty: number;
-  unitPriceSen: Sen;
+  options: AddOnOption[];
+  perDaySen: Sen;
+  days: number;
   totalSen: Sen;
 }
 
@@ -103,12 +118,13 @@ export function rentalPriceSen(days: number, pricing: PricingSettings, maxRental
 function priceAddOns(
   selected: QuoteInput["addOns"],
   settings: AddOnsSettings,
+  days: number,
 ): { lines: AddOnLine[]; includedItems: IncludedItem[] } {
   const seen = new Set<string>();
   const lines: AddOnLine[] = [];
-  let needsFilterBase = false;
+  const includedItems: IncludedItem[] = [];
 
-  for (const { code, qty } of selected) {
+  for (const { code, options = [] } of selected) {
     if (seen.has(code)) {
       throw new DomainError("DUPLICATE_ADD_ON", "an add-on was listed more than once");
     }
@@ -116,24 +132,44 @@ function priceAddOns(
 
     const definition = settings.items.find((item) => item.code === code && item.active);
     if (!definition) throw new DomainError("UNKNOWN_ADD_ON", "add-on is not available");
-    if (!Number.isSafeInteger(qty) || qty < 1) {
-      throw new DomainError("INVALID_ADD_ON_QTY", "add-on quantity must be a positive integer");
-    }
-    if (qty > definition.maxQty) {
-      throw new DomainError("ADD_ON_QTY_EXCEEDED", "add-on quantity is above the allowed maximum");
+
+    const chosen = definition.options.filter((option) => options.includes(option.code));
+    const valid =
+      definition.options.length === 0
+        ? options.length === 0
+        : chosen.length >= 1 &&
+          chosen.length === options.length &&
+          new Set(options).size === options.length;
+    if (!valid) {
+      throw new DomainError("INVALID_ADD_ON_OPTION", "add-on options are missing or not offered");
     }
 
-    needsFilterBase ||= definition.lensFilter;
+    for (const item of definition.included) {
+      if (!includedItems.some((included) => included.code === item.code)) {
+        includedItems.push({ ...item });
+      }
+    }
     lines.push({
       code,
       name: definition.name,
-      qty,
-      unitPriceSen: definition.priceSen,
-      totalSen: multiplySen(definition.priceSen, qty),
+      options: chosen.map((option) => ({ ...option })),
+      perDaySen: definition.perDaySen,
+      days,
+      totalSen: multiplySen(definition.perDaySen, days),
     });
   }
 
-  return { lines, includedItems: needsFilterBase ? [{ ...settings.lensFilterBase }] : [] };
+  return { lines, includedItems };
+}
+
+/**
+ * The most a late return can cost per 24 hours: the one-day rental price plus the per-day
+ * price of the booking's add-ons ("kadar sewa sehari", business update v2.1 §4 — TO CONFIRM).
+ */
+export function dailyChargeSen(pricing: PricingSettings, lines: readonly AddOnLine[]): Sen {
+  const oneDay = pricing.fixedPrices[0]?.priceSen;
+  if (oneDay === undefined) throw new DomainError("INVALID_SETTINGS", "no one-day price");
+  return sumSen([oneDay, ...lines.map((line) => line.perDaySen)]);
 }
 
 function meetupFeeSen(locationId: string, locations: readonly MeetupLocation[]): Sen {
@@ -146,7 +182,7 @@ function meetupFeeSen(locationId: string, locations: readonly MeetupLocation[]):
 export function quote(input: QuoteInput, settings: QuoteSettings): Quote {
   const rentalSen = rentalPriceSen(input.rentalDays, settings.pricing, settings.maxRentalDays.days);
 
-  const { lines, includedItems } = priceAddOns(input.addOns, settings.addOns);
+  const { lines, includedItems } = priceAddOns(input.addOns, settings.addOns, input.rentalDays);
   const addOnsSen = sumSen(lines.map((line) => line.totalSen));
 
   // Pickup and return are separate trips, so each location's fee applies once.

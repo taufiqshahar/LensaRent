@@ -76,14 +76,14 @@ Positif = wang masuk/disimpan perniagaan; negatif = keluar. Pembetulan = entri p
 (`reverses_id`, jenis sama, tanda bertentangan, sekali sahaja). Pangkalan data menolak
 UPDATE/DELETE dan tanda yang salah (CHECK + trigger).
 
-| Peristiwa                     | Entri                                                                                                                        |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Bayaran disahkan              | `RENTAL` +, `ADD_ON` +, `MEETUP_FEE` +, `DISCOUNT` −, `DEPOSIT_IN` +, `GATEWAY_FEE` − (fi CHIP sebenar)                      |
-| Selesai: caj lewat diluluskan | `DEPOSIT_DEDUCTION` −x, `LATE_FEE` +x                                                                                        |
-| Selesai: kerosakan            | `DEPOSIT_DEDUCTION` −y, `DAMAGE_CHARGE` +y                                                                                   |
-| Selesai: baki deposit         | `DEPOSIT_REFUND` −(deposit − x − y)                                                                                          |
-| Pembatalan → bayaran balik    | `DEPOSIT_REFUND` −min(deposit, amaun); jika amaun < deposit: `DEPOSIT_DEDUCTION` + `CANCELLATION_FEE`; selebihnya `REFUND` − |
-| Bayaran tidak sepadan         | Tiada entri (wang itu tidak pernah direkod sebagai pendapatan; rekod di `payments`)                                          |
+| Peristiwa                     | Entri                                                                                                                                                |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bayaran disahkan              | `RENTAL` +, `ADD_ON` + (satu setiap add-on; nota = kod, lens, hari), `MEETUP_FEE` +, `DISCOUNT` −, `DEPOSIT_IN` +, `GATEWAY_FEE` − (fi CHIP sebenar) |
+| Selesai: caj lewat diluluskan | `DEPOSIT_DEDUCTION` −x, `LATE_FEE` +x                                                                                                                |
+| Selesai: kerosakan            | `DEPOSIT_DEDUCTION` −y, `DAMAGE_CHARGE` +y                                                                                                           |
+| Selesai: baki deposit         | `DEPOSIT_REFUND` −(deposit − x − y)                                                                                                                  |
+| Pembatalan → bayaran balik    | `DEPOSIT_REFUND` −min(deposit, amaun); jika amaun < deposit: `DEPOSIT_DEDUCTION` + `CANCELLATION_FEE`; selebihnya `REFUND` −                         |
+| Bayaran tidak sepadan         | Tiada entri (wang itu tidak pernah direkod sebagai pendapatan; rekod di `payments`)                                                                  |
 
 **Deposit ialah liabiliti, bukan hasil**: baki deposit = jumlah entri `DEPOSIT_*`. Status
 `completed` hanya dicapai melalui `/settle`, yang menjadikan baki tepat sifar dalam batch
@@ -119,7 +119,8 @@ tiada apa yang berubah.
 ## 5. Caj lewat
 
 `lateFeeSen` (shared): dikira dari tamat slot pulang; 30 minit tempoh ihsan; RM15 setiap
-blok 6 jam yang bermula; had RM69 setiap 24 jam. Ia **cadangan sahaja** — admin meluluskan
+blok 6 jam yang bermula; had setiap 24 jam = kadar sewa sehari tempahan (harga 1 hari +
+add-on sehari, disnapshot; PERLU SAHKAN, v2.1 §4). Ia **cadangan sahaja** — admin meluluskan
 jumlah semasa `/settle`. Cron menandakan `overdue` selepas tempoh ihsan dan memaklumkan admin.
 
 ## 6. Risiko & perkara terbuka

@@ -7,6 +7,8 @@ import { MS_PER_HOUR, MS_PER_MINUTE, mytDateTime } from "./time";
 const settings: LateFeeSettings = DEFAULT_SETTINGS.lateFee;
 const slotEnd = mytDateTime("2026-12-06", "22:00");
 const late = (ms: number) => new Date(slotEnd.getTime() + ms);
+/** A cap high enough never to apply, to test the blocks on their own. */
+const NO_CAP = 1_000_000;
 
 describe("isOverdue", () => {
   it("only becomes true once the grace period has fully passed", () => {
@@ -30,25 +32,27 @@ describe("lateFeeSen", () => {
     ["24 hours and a minute late", 24 * MS_PER_HOUR + MS_PER_MINUTE, 7500],
     ["48 hours late", 48 * MS_PER_HOUR, 12000],
   ])("%s", (_label, lateMs, expected) => {
-    expect(lateFeeSen(slotEnd, late(lateMs), settings)).toBe(expected);
+    expect(lateFeeSen(slotEnd, late(lateMs), settings, NO_CAP)).toBe(expected);
   });
 
-  it("caps the charge for each 24 hours", () => {
-    const capped: LateFeeSettings = { ...settings, capPer24hSen: 5000 };
-    expect(lateFeeSen(slotEnd, late(18 * MS_PER_HOUR + 1), capped)).toBe(5000);
-    expect(lateFeeSen(slotEnd, late(24 * MS_PER_HOUR), capped)).toBe(5000);
-    expect(lateFeeSen(slotEnd, late(30 * MS_PER_HOUR), capped)).toBe(6500);
+  it("caps each 24 hours at the booking's daily charge (v2.1: RM49 for the base set)", () => {
+    expect(lateFeeSen(slotEnd, late(12 * MS_PER_HOUR), settings, 4900)).toBe(3000);
+    expect(lateFeeSen(slotEnd, late(18 * MS_PER_HOUR + 1), settings, 4900)).toBe(4900);
+    expect(lateFeeSen(slotEnd, late(24 * MS_PER_HOUR), settings, 4900)).toBe(4900);
+    expect(lateFeeSen(slotEnd, late(30 * MS_PER_HOUR), settings, 4900)).toBe(6400);
+    // With Vlog Combo + lens filter the daily charge is RM64, above four blocks (RM60).
+    expect(lateFeeSen(slotEnd, late(24 * MS_PER_HOUR), settings, 6400)).toBe(6000);
   });
 
   it("rejects settings that cannot be charged", () => {
-    expect(() => lateFeeSen(slotEnd, late(MS_PER_HOUR), { ...settings, blockHours: 0 })).toThrow(
-      expect.objectContaining({ code: "INVALID_SETTINGS" }),
+    expect(() =>
+      lateFeeSen(slotEnd, late(MS_PER_HOUR), { ...settings, blockHours: 0 }, NO_CAP),
+    ).toThrow(expect.objectContaining({ code: "INVALID_SETTINGS" }));
+    expect(() =>
+      lateFeeSen(slotEnd, late(MS_PER_HOUR), { ...settings, perBlockSen: 15.5 }, NO_CAP),
+    ).toThrow(expect.objectContaining({ code: "INVALID_AMOUNT" }));
+    expect(() => lateFeeSen(slotEnd, late(MS_PER_HOUR), settings, NaN)).toThrow(
+      expect.objectContaining({ code: "INVALID_AMOUNT" }),
     );
-    expect(() =>
-      lateFeeSen(slotEnd, late(MS_PER_HOUR), { ...settings, perBlockSen: 15.5 }),
-    ).toThrow(expect.objectContaining({ code: "INVALID_AMOUNT" }));
-    expect(() =>
-      lateFeeSen(slotEnd, late(MS_PER_HOUR), { ...settings, capPer24hSen: NaN }),
-    ).toThrow(expect.objectContaining({ code: "INVALID_AMOUNT" }));
   });
 });

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_SETTINGS } from "./defaultSettings";
 import type { QuoteInput, QuoteSettings } from "./pricing";
-import { quote, rentalPriceSen } from "./pricing";
+import { dailyChargeSen, quote, rentalPriceSen } from "./pricing";
 
 const settings: QuoteSettings = DEFAULT_SETTINGS;
 
@@ -15,13 +15,13 @@ const baseInput: QuoteInput = {
 
 describe("rentalPriceSen", () => {
   it.each([
-    [1, 6900],
-    [2, 12000],
-    [3, 17000],
-    [4, 20000],
-    [5, 25000],
-    [6, 30000],
-    [7, 35000],
+    [1, 4900],
+    [2, 8000],
+    [3, 11000],
+    [4, 14000],
+    [5, 17500],
+    [6, 21000],
+    [7, 24500],
   ])("%d day(s) costs %d sen", (days, expected) => {
     expect(rentalPriceSen(days, settings.pricing, 7)).toBe(expected);
   });
@@ -46,100 +46,140 @@ describe("quote", () => {
       addOnLines: [],
       includedItems: [],
       breakdown: {
-        rentalSen: 6900,
+        rentalSen: 4900,
         addOnsSen: 0,
         meetupSen: 0,
         discountSen: 0,
         depositSen: 10000,
-        totalPayableSen: 16900,
+        totalPayableSen: 14900,
       },
     });
   });
 
-  it("adds lens filters and includes the magnetic base once, for free", () => {
-    const result = quote(
+  // Business update v2.1 §10: every length × every add-on combination.
+  const VLOG = { code: "VLOG_COMBO" };
+  const CPL = { code: "LENS_FILTER", options: ["CPL"] };
+  const VND = { code: "LENS_FILTER", options: ["VND"] };
+  const BOTH = { code: "LENS_FILTER", options: ["CPL", "VND"] };
+  const RENTAL: Record<number, number> = {
+    1: 4900,
+    2: 8000,
+    3: 11000,
+    4: 14000,
+    5: 17500,
+    7: 24500,
+  };
+
+  describe.each([1, 2, 3, 4, 5, 7])("%d day(s)", (days) => {
+    const rental = RENTAL[days] ?? 0;
+    it.each([
+      ["no add-on", [], 0],
+      ["Vlog Combo", [VLOG], 1000],
+      ["lens filter CPL", [CPL], 500],
+      ["lens filter VND", [VND], 500],
+      ["lens filter CPL + VND", [BOTH], 500],
+      ["Vlog Combo + lens filter", [VLOG, BOTH], 1500],
+    ])("%s", (_label, addOns, perDay) => {
+      const result = quote({ ...baseInput, rentalDays: days, addOns }, settings);
+      expect(result.breakdown).toMatchObject({
+        rentalSen: rental,
+        addOnsSen: perDay * days,
+        depositSen: 10000,
+        totalPayableSen: rental + perDay * days + 10000,
+      });
+    });
+  });
+
+  it("prices the owner's worked example: 2 days + Vlog Combo + lens = RM110 + deposit", () => {
+    const result = quote({ ...baseInput, rentalDays: 2, addOns: [VLOG, CPL] }, settings);
+    expect(result.breakdown.rentalSen + result.breakdown.addOnsSen).toBe(11000);
+    expect(result.breakdown.totalPayableSen).toBe(21000);
+  });
+
+  it("charges one lens-filter price for both lenses and includes the filter base free", () => {
+    const one = quote({ ...baseInput, rentalDays: 3, addOns: [CPL] }, settings);
+    const both = quote({ ...baseInput, rentalDays: 3, addOns: [BOTH] }, settings);
+    expect(both.breakdown.addOnsSen).toBe(one.breakdown.addOnsSen);
+    expect(both.addOnLines).toEqual([
       {
-        ...baseInput,
-        rentalDays: 3,
-        addOns: [
-          { code: "CPL", qty: 1 },
-          { code: "VND_2_32", qty: 1 },
+        code: "LENS_FILTER",
+        name: "Lens filter",
+        options: [
+          { code: "CPL", name: "CPL" },
+          { code: "VND", name: "VND 2-32" },
         ],
+        perDaySen: 500,
+        days: 3,
+        totalSen: 1500,
       },
-      settings,
-    );
-    expect(result.addOnLines).toEqual([
-      { code: "CPL", name: "Penapis CPL", qty: 1, unitPriceSen: 500, totalSen: 500 },
-      { code: "VND_2_32", name: "Penapis VND 2-32", qty: 1, unitPriceSen: 500, totalSen: 500 },
     ]);
-    expect(result.includedItems).toEqual([
+    expect(both.includedItems).toEqual([
       { code: "MAGNETIC_FILTER_BASE", name: "Magnetic Filter Base" },
     ]);
-    expect(result.breakdown).toMatchObject({
-      rentalSen: 17000,
-      addOnsSen: 1000,
-      depositSen: 10000,
-      totalPayableSen: 28000,
-    });
-  });
-
-  it("returns a copy of the included item, not the settings object", () => {
-    const result = quote({ ...baseInput, addOns: [{ code: "CPL", qty: 1 }] }, settings);
-    expect(result.includedItems[0]).not.toBe(settings.addOns.lensFilterBase);
-  });
-
-  it("does not include the filter base for add-ons that are not lens filters", () => {
-    const custom: QuoteSettings = {
-      ...settings,
-      addOns: {
-        ...settings.addOns,
-        items: [
-          {
-            code: "TRIPOD",
-            name: "Tripod",
-            priceSen: 800,
-            maxQty: 3,
-            active: true,
-            lensFilter: false,
-          },
-        ],
-      },
-    };
-    const result = quote({ ...baseInput, addOns: [{ code: "TRIPOD", qty: 3 }] }, custom);
-    expect(result.includedItems).toEqual([]);
-    expect(result.breakdown.addOnsSen).toBe(2400);
+    expect(quote({ ...baseInput, addOns: [VLOG] }, settings).includedItems).toEqual([]);
   });
 
   it.each([
-    ["an unknown add-on", [{ code: "DRONE", qty: 1 }], "UNKNOWN_ADD_ON"],
-    ["a quantity above the maximum", [{ code: "CPL", qty: 2 }], "ADD_ON_QTY_EXCEEDED"],
-    ["a zero quantity", [{ code: "CPL", qty: 0 }], "INVALID_ADD_ON_QTY"],
-    ["a fractional quantity", [{ code: "CPL", qty: 0.5 }], "INVALID_ADD_ON_QTY"],
+    ["an unknown add-on", [{ code: "DRONE" }], "UNKNOWN_ADD_ON"],
+    ["a lens filter with no lens", [{ code: "LENS_FILTER" }], "INVALID_ADD_ON_OPTION"],
     [
-      "a duplicated add-on",
-      [
-        { code: "CPL", qty: 1 },
-        { code: "CPL", qty: 1 },
-      ],
-      "DUPLICATE_ADD_ON",
+      "a lens that is not offered",
+      [{ code: "LENS_FILTER", options: ["UV"] }],
+      "INVALID_ADD_ON_OPTION",
     ],
+    [
+      "the same lens twice",
+      [{ code: "LENS_FILTER", options: ["CPL", "CPL"] }],
+      "INVALID_ADD_ON_OPTION",
+    ],
+    [
+      "options on an add-on without any",
+      [{ code: "VLOG_COMBO", options: ["CPL"] }],
+      "INVALID_ADD_ON_OPTION",
+    ],
+    ["a duplicated add-on", [VLOG, VLOG], "DUPLICATE_ADD_ON"],
   ])("rejects %s", (_label, addOns, code) => {
     expect(() => quote({ ...baseInput, addOns }, settings)).toThrow(
       expect.objectContaining({ code }),
     );
   });
 
-  it("rejects an inactive add-on", () => {
+  it("lists an included item once even when two add-ons include it", () => {
+    const base = { code: "MAGNETIC_FILTER_BASE", name: "Magnetic Filter Base" };
     const custom: QuoteSettings = {
       ...settings,
       addOns: {
-        ...settings.addOns,
-        items: settings.addOns.items.map((item) => ({ ...item, active: false })),
+        items: settings.addOns.items.map((item) => ({ ...item, included: [base] })),
       },
     };
-    expect(() => quote({ ...baseInput, addOns: [{ code: "CPL", qty: 1 }] }, custom)).toThrow(
+    expect(quote({ ...baseInput, addOns: [VLOG, CPL] }, custom).includedItems).toEqual([base]);
+  });
+
+  it("rejects an inactive add-on", () => {
+    const custom: QuoteSettings = {
+      ...settings,
+      addOns: { items: settings.addOns.items.map((item) => ({ ...item, active: false })) },
+    };
+    expect(() => quote({ ...baseInput, addOns: [VLOG] }, custom)).toThrow(
       expect.objectContaining({ code: "UNKNOWN_ADD_ON" }),
     );
+  });
+
+  describe("dailyChargeSen (late-fee cap)", () => {
+    it("is the one-day price plus the booking's add-ons per day", () => {
+      const lines = quote(
+        { ...baseInput, rentalDays: 2, addOns: [VLOG, BOTH] },
+        settings,
+      ).addOnLines;
+      expect(dailyChargeSen(settings.pricing, [])).toBe(4900);
+      expect(dailyChargeSen(settings.pricing, lines)).toBe(4900 + 1000 + 500);
+    });
+
+    it("needs a one-day price", () => {
+      expect(() => dailyChargeSen({ fixedPrices: [], dailyRateSen: 1 }, [])).toThrow(
+        expect.objectContaining({ code: "INVALID_SETTINGS" }),
+      );
+    });
   });
 
   describe("meetup fees", () => {
@@ -162,7 +202,7 @@ describe("quote", () => {
         withFees,
       );
       expect(both.breakdown.meetupSen).toBe(2000);
-      expect(both.breakdown.totalPayableSen).toBe(6900 + 2000 + 10000);
+      expect(both.breakdown.totalPayableSen).toBe(4900 + 2000 + 10000);
     });
 
     it.each(["nowhere", "closed"])("rejects location %s", (locationId) => {
@@ -179,15 +219,15 @@ describe("quote", () => {
     it("reduces the charges but never the deposit", () => {
       expect(quote({ ...baseInput, discountSen: 1000 }, settings).breakdown).toMatchObject({
         discountSen: 1000,
-        totalPayableSen: 15900,
+        totalPayableSen: 13900,
       });
-      expect(quote({ ...baseInput, discountSen: 6900 }, settings).breakdown.totalPayableSen).toBe(
+      expect(quote({ ...baseInput, discountSen: 4900 }, settings).breakdown.totalPayableSen).toBe(
         10000,
       );
     });
 
     it.each([
-      [6901, "INVALID_DISCOUNT"],
+      [4901, "INVALID_DISCOUNT"],
       [-1, "INVALID_DISCOUNT"],
       [10.5, "INVALID_AMOUNT"],
     ])("rejects a discount of %d", (discountSen, code) => {
@@ -211,7 +251,7 @@ describe("quote", () => {
       };
       expect(quote({ ...baseInput, customerTier: "returning" }, custom).breakdown).toMatchObject({
         depositSen: 5000,
-        totalPayableSen: 11900,
+        totalPayableSen: 9900,
       });
     });
   });

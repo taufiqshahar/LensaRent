@@ -40,6 +40,7 @@ describe("settings keys", () => {
         "policyVersions",
         "businessInfo",
         "retention",
+        "replacementValues",
       ].sort(),
     );
   });
@@ -90,8 +91,8 @@ describe("settings validation", () => {
       "pricing",
       {
         fixedPrices: [
-          { days: 1, priceSen: 6900 },
-          { days: 3, priceSen: 17000 },
+          { days: 1, priceSen: 4900 },
+          { days: 3, priceSen: 11000 },
         ],
         dailyRateSen: 5000,
       },
@@ -104,7 +105,7 @@ describe("settings validation", () => {
     [
       "pricing with a zero daily rate",
       "pricing",
-      { fixedPrices: [{ days: 1, priceSen: 6900 }], dailyRateSen: 0 },
+      { fixedPrices: [{ days: 1, priceSen: 4900 }], dailyRateSen: 0 },
     ],
     ["pricing with no fixed prices", "pricing", { fixedPrices: [], dailyRateSen: 5000 }],
     [
@@ -123,10 +124,42 @@ describe("settings validation", () => {
     [
       "add-ons with a negative price",
       "addOns",
+      { items: [{ ...DEFAULT_SETTINGS.addOns.items[0], perDaySen: -1 }] },
+    ],
+    [
+      "an add-on with repeated options",
+      "addOns",
       {
-        ...DEFAULT_SETTINGS.addOns,
-        items: [{ ...DEFAULT_SETTINGS.addOns.items[0], priceSen: -1 }],
+        items: [
+          {
+            ...DEFAULT_SETTINGS.addOns.items[1],
+            options: [
+              { code: "CPL", name: "CPL" },
+              { code: "CPL", name: "CPL" },
+            ],
+          },
+        ],
       },
+    ],
+    [
+      "repeated add-on codes",
+      "addOns",
+      { items: [DEFAULT_SETTINGS.addOns.items[0], DEFAULT_SETTINGS.addOns.items[0]] },
+    ],
+    [
+      "repeated replacement-value codes",
+      "replacementValues",
+      {
+        items: [
+          DEFAULT_SETTINGS.replacementValues.items[0],
+          DEFAULT_SETTINGS.replacementValues.items[0],
+        ],
+      },
+    ],
+    [
+      "a replacement value in ringgit with decimals",
+      "replacementValues",
+      { items: [{ ...DEFAULT_SETTINGS.replacementValues.items[0], valueSen: 95.9 }] },
     ],
     ["no meetup locations", "meetupLocations", { locations: [] }],
     [
@@ -164,7 +197,7 @@ describe("settings validation", () => {
     [
       "a local-format phone number",
       "businessInfo",
-      { ...DEFAULT_SETTINGS.businessInfo, phoneE164: "0174913169" },
+      { ...DEFAULT_SETTINGS.businessInfo, phoneE164: "0123456789" },
     ],
     [
       "a malformed email",
@@ -232,8 +265,8 @@ describe("primitive schemas", () => {
     expect(() => dateStringSchema.parse("2026-02-30")).toThrow();
     expect(timeOfDaySchema.parse("20:00")).toBe("20:00");
     expect(() => timeOfDaySchema.parse("24:00")).toThrow();
-    expect(phoneE164Schema.parse("+60174913169")).toBe("+60174913169");
-    expect(() => phoneE164Schema.parse("+0174913169")).toThrow();
+    expect(phoneE164Schema.parse("+60123456789")).toBe("+60123456789");
+    expect(() => phoneE164Schema.parse("+0123456789")).toThrow();
   });
 
   it("accept only known enumeration values", () => {

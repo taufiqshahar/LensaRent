@@ -19,6 +19,7 @@ import {
   StaleBookingError,
   depositBalance,
   getBooking,
+  lateFeeCapOf,
   ledgerStatement,
   lockedDatesOf,
   prepareTransition,
@@ -209,6 +210,7 @@ export const bookingDetailHandler: Handler = async (context) => {
           new Date(booking.return_slot_end),
           new Date(booking.returned_at),
           settings.lateFee,
+          lateFeeCapOf(booking, settings.pricing),
         )
       : null,
     cancellationPreview: cancellable
@@ -521,7 +523,12 @@ export const returnHandler: Handler = async (context) => {
     return validationErrorResponse({ returnedAt: "Masa pulang tidak munasabah." });
   }
   const settings = await context.services.settings();
-  const suggestion = lateFeeSen(new Date(booking.return_slot_end), returnedAt, settings.lateFee);
+  const suggestion = lateFeeSen(
+    new Date(booking.return_slot_end),
+    returnedAt,
+    settings.lateFee,
+    lateFeeCapOf(booking, settings.pricing),
+  );
   const { checklist, accessories, note } = body.value;
   return apply(
     context,
