@@ -1,5 +1,6 @@
 import {
   brand,
+  fromPrice,
   listBm,
   locationNames,
   phoneDisplay,
@@ -184,7 +185,7 @@ export function renderDocument(
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${title}</title>
     <meta name="description" content="${page.description}" />
-    <meta name="theme-color" content="#ff6b2c" />
+    <meta name="theme-color" content="#0e0e10" />
     ${noindex ? html`<meta name="robots" content="noindex" />` : null}
     ${canonical ? html`<link rel="canonical" href="${canonical}" />` : null}
     <meta property="og:type" content="website" />
@@ -193,6 +194,14 @@ export function renderDocument(
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${page.description}" />
     ${canonical ? html`<meta property="og:url" content="${canonical}" />` : null}
+    <meta property="og:image" content="${context.siteOrigin ?? ""}/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="${brand}: sewa DJI Osmo Pocket 4P, mula ${fromPrice} sehari"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"

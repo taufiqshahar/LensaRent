@@ -133,3 +133,63 @@ describe("pages", () => {
     );
   });
 });
+
+describe("landing page (redesign)", () => {
+  const landing = () => {
+    const page = pages.find((candidate) => candidate.entry === "index");
+    if (!page) throw new Error("no landing page");
+    return renderDocument(page, staging, () => true);
+  };
+
+  it("has every section of the conversion journey, in order", () => {
+    const doc = landing();
+    const ids = ["pakej", "kit", "cara-sewa", "yakin", "harga", "soalan", "semak"];
+    const positions = ids.map((id) => doc.indexOf(`id="${id}"`));
+    expect(positions.every((position) => position > 0)).toBe(true);
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+    expect(doc).toContain('class="finale"');
+    expect(doc).toContain('id="sticky-cta"');
+  });
+
+  it("labels the price with its package and keeps the deposit out of the hero (v2.1 §3)", () => {
+    const doc = landing();
+    const hero = doc.slice(doc.indexOf('class="hero"'), doc.indexOf('id="pakej"'));
+    expect(hero).toContain("RM49");
+    expect(hero).toContain("Pakej Standard Combo + hard case");
+    expect(hero.toLowerCase()).not.toContain("deposit");
+  });
+
+  it("never invents reviews and says so honestly", () => {
+    const doc = landing();
+    expect(doc).toContain("belum ada ulasan");
+    expect(doc).not.toMatch(/★|bintang 5|5\/5/);
+  });
+
+  it("treats missing product photos as drafts, so production cannot ship without them", () => {
+    landing();
+    expect(collectedDrafts().some((label) => label.startsWith("Foto produk sebenar"))).toBe(true);
+  });
+
+  it("uses no inline style attributes anywhere (the CSP blocks them)", () => {
+    for (const page of pages) {
+      expect(
+        renderDocument(page, staging, () => true),
+        page.entry,
+      ).not.toMatch(/\sstyle="/);
+    }
+  });
+
+  it("gives every image alt text and lazy-loads everything below the hero", () => {
+    const doc = landing();
+    const images = doc.match(/<img[^>]*>/g) ?? [];
+    expect(images.length).toBeGreaterThan(0);
+    for (const image of images) expect(image).toMatch(/\salt="/);
+    const belowFold = images.filter(
+      (image) => !image.includes("hero__mood") && !image.includes('fetchpriority="high"'),
+    );
+    for (const image of belowFold) {
+      if (image.includes('class="hero__mood"')) continue;
+      expect(image).toMatch(/loading="lazy"|aria-hidden="true"/);
+    }
+  });
+});

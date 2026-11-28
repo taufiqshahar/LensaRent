@@ -104,10 +104,10 @@ export function photo(id: PhotoSlotId, options: PhotoOptions): SafeHtml {
     />`;
   }
   draft(`Foto produk sebenar: ${id} — ${slot.brief}`, null);
+  // A class, not a style attribute: the site's CSP allows no inline styles.
   const [w, h] = slot.ratio;
   return html`<div
-    class="${className} photo--pending"
-    style="aspect-ratio: ${w} / ${h}"
+    class="${className} photo--pending ratio-${w}-${h}"
     role="img"
     aria-label="${slot.alt}"
   >

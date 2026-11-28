@@ -41,6 +41,7 @@ Status: ✅ muktamad · ⏳ menunggu kelulusan pemilik · 📌 dicatat, dilaksan
 | 025 | Foto serahan dalam R2 peribadi, dipadam selepas tempoh simpan | ✅           |
 | 026 | Sandaran: Time Travel + eksport malam yang disahkan           | ✅           |
 | 027 | Kemas kini bisnes v2.1 (harga, add-on, jenama, retention)     | ✅ (1 ⏳)    |
+| 028 | Reka bentuk semula editorial + kalendar ketersediaan          | ✅ (foto ⏳) |
 
 ---
 
@@ -612,6 +613,36 @@ ditambah baris `settings` D1 untuk kunci admin-editable (ADR-020).
 | Cap jari       | Tidak dibina.                                                                                                                                                                                                                                           |
 
 Data lama tidak dikira semula: setiap tempahan menyimpan harga dan add-on sendiri.
+
+---
+
+## ADR-028 — Reka bentuk semula editorial + kalendar ketersediaan ✅ (foto ⏳)
+
+Arahan pemilik (28 Nov 2026): laman premium yang membina kepercayaan dan menaikkan tempahan,
+tanpa merosakkan logik tempahan atau bayaran.
+
+**Arah seni.** Editorial: kertas hangat `#F6F2EC` dan dakwat `#0E0E10` berselang, tajuk serif
+besar (Instrument Serif) dengan aksen italik oren, teks Manrope. Kedua-dua fon dihoskan
+sendiri (`public/fonts`, SIL OFL, lesen disertakan, 68 KB) — tiada pakej runtime, tiada
+Google Fonts (CSP `font-src 'self'` kekal). Tiada bentuk hiasan atau ikon generik.
+
+**Foto.** Produk hanya dengan foto sebenar (`docs/PHOTOGRAPHY_BRIEF.md`). Slot yang belum ada
+foto dipaparkan sebagai bingkai berlabel dan didaftar sebagai `draft()`, jadi production
+tidak boleh dilancarkan dengan bingkai kosong. Satu gambar suasana dijana AI (kredit
+ElevenLabs pemilik habis selepas satu gambar), tanpa orang/kamera; huruf rekaan dipotong.
+
+**Kepercayaan.** Hanya fakta operasi sebenar: senarai semak + foto keadaan (diwajibkan oleh
+sistem), deposit DuitNow, MyKad tidak disimpan, CHIP, polisi bertulis, WhatsApp pemilik.
+Tiada ulasan, bintang, jaminan atau insurans rekaan; laman menyatakan belum ada ulasan.
+
+**Tempahan.** Kalendar sendiri (`src/calendar.ts`) menggantikan input tarikh: hanya hari
+dengan slot, ≥ `minLeadHours`, dalam ufuk tempahan, dan tidak penuh boleh dipilih; julat
+pulang dihadkan `maxRentalDays` dan tidak boleh melintasi hari penuh. Butang hari dengan
+label penuh untuk pembaca skrin. Slot tunggal dipilih automatik; `?addon=` mengisi add-on;
+pengawal hantar berganda. Server tetap menyemak semuanya (`planBooking`, kunci D1).
+
+**Tiada gaya sebaris.** CSP `style-src 'self'` menyekat atribut `style`; ujian render gagal
+jika mana-mana halaman menggunakannya.
 
 ---
 

@@ -36,8 +36,9 @@ Locally the admin is `ACCESS_DEV_EMAIL` (wrangler.toml); deployed, it is Cloudfl
 - `packages/shared` — pure domain logic and zod schemas. No I/O. Coverage gate 90%.
 - `apps/worker` — the single Cloudflare Worker: `/api/*`, D1 migrations, later webhook and cron.
 - `apps/web` — Vite + TypeScript, no UI framework. Pages are TypeScript functions in
-  `src/pages` rendered to static HTML at build time; `src/main.ts` / `src/admin.ts` are the
-  only browser scripts.
+  `src/pages` rendered to static HTML at build time; browser scripts are `src/main.ts`
+  (landing), `src/booking.ts` + `src/calendar.ts` (/tempah), `src/status.ts` (/tempahan) and
+  `src/admin.ts` + `src/adminOps.ts` (admin).
 - `docs` — architecture, decisions, schema, logic, security, testing.
 
 ## Rules that must not be broken
@@ -106,6 +107,8 @@ Locally the admin is `ACCESS_DEV_EMAIL` (wrangler.toml); deployed, it is Cloudfl
 - Add-ons are priced per rental day; a request names `{ code, options }` (no quantity).
   `apps/web/test/legacyValues.test.ts` fails if the pre-v2.1 prices or WhatsApp numbers
   come back anywhere in the repo.
+- Product images are REAL photos only (`docs/PHOTOGRAPHY_BRIEF.md`, `src/content/media.ts`);
+  a missing photo is a draft. No inline `style` attributes: the CSP blocks them (a test checks).
 - Test fixtures must not look like real credentials: build PEM blocks with `fakePem()`
   and keep fake tokens short and low-entropy. `.gitleaksignore` is only for findings
   confirmed to be fake.

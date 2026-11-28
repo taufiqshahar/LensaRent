@@ -1,11 +1,12 @@
 import { formatRM } from "@lensarent/shared/money";
 import type { HandoverSlot } from "@lensarent/shared/slots";
 import { slotsOn } from "@lensarent/shared/slots";
-import { addDays } from "@lensarent/shared/time";
+import { addDays, formatMytDate } from "@lensarent/shared/time";
 import type { ApiError } from "./dom";
 import { NETWORK_ERROR, apiError, byId, el } from "./dom";
 import { readAddOns } from "./addOnForm";
 import { rememberBooking } from "./bookingStore";
+import { createCalendar } from "./calendar";
 import { turnstileWidget } from "./turnstile";
 
 /**
@@ -79,6 +80,10 @@ function setup(config: Config): void {
   const quoteLines = byId("quote-lines", HTMLElement);
   if (!form || !status || !container || !quoteStatus || !quoteLines) return;
   form.hidden = false;
+  const note = byId("payment-note", HTMLElement);
+  if (note) {
+    note.textContent = `Selepas anda tekan butang ini, tarikh ditahan selama ${config.holdMinutes.toString()} minit dan anda dibawa ke halaman bayaran CHIP (FPX, kad atau e-dompet). Jika bayaran tidak selesai, tarikh dilepaskan secara automatik.`;
+  }
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
 
   const setStatus = (message: string, kind: "ok" | "error" | "") => {
@@ -102,44 +107,87 @@ function setup(config: Config): void {
     first?.focus();
   };
 
-  // Dates: from today to the booking horizon.
-  const last = addDays(config.today, config.maxDaysAhead);
-  for (const kind of ["pickup", "return"] as const) {
-    const date = byId(`${kind}Date`, HTMLInputElement);
-    if (date) {
-      date.min = config.today;
-      date.max = kind === "pickup" ? last : addDays(last, config.maxRentalDays);
-    }
-  }
-
-  // Slots depend on the day of the week; refill the list whenever a date changes.
-  const fillSlots = (kind: "pickup" | "return") => {
-    const date = byId(`${kind}Date`, HTMLInputElement);
+  // Slots depend on the day of the week; refill the list whenever a date changes. With a
+  // single slot that day (the usual case) it is chosen for the customer.
+  const fillSlots = (kind: "pickup" | "return", date: string) => {
     const select = byId(`${kind}SlotId`, HTMLSelectElement);
-    if (!date || !select) return;
+    if (!select) return;
     const previous = select.value;
-    const offered = /^\d{4}-\d{2}-\d{2}$/.test(date.value)
-      ? slotsOn(config.slots, date.value, kind)
-      : [];
+    const offered = date === "" ? [] : slotsOn(config.slots, date, kind);
+    const only = offered.length === 1 ? offered[0]?.id : undefined;
     select.replaceChildren(
       el(
         "option",
         { value: "" },
-        date.value === ""
-          ? "Pilih tarikh dahulu"
-          : offered.length === 0
-            ? "Tiada slot pada hari ini"
-            : "Pilih slot",
+        date === "" ? "Pilih tarikh dahulu" : offered.length === 0 ? "Tiada slot" : "Pilih masa",
       ),
       ...offered.map((slot) =>
         el(
           "option",
-          { value: slot.id, selected: slot.id === previous },
+          { value: slot.id, selected: slot.id === previous || slot.id === only },
           `${slot.label} (${slot.startTime}–${slot.endTime})`,
         ),
       ),
     );
   };
+
+  const summary = (name: string, text: string) => {
+    const node = form.querySelector<HTMLElement>(`[data-out="${name}"]`);
+    if (node) node.textContent = text;
+  };
+  const hint = byId("calendar-hint", HTMLElement);
+  const pickupInput = byId("pickupDate", HTMLInputElement);
+  const returnInput = byId("returnDate", HTMLInputElement);
+
+  const calendarHost = byId("calendar", HTMLElement);
+  const calendar = calendarHost
+    ? createCalendar({
+        today: config.today,
+        lastPickup: addDays(config.today, config.maxDaysAhead),
+        maxRentalDays: config.maxRentalDays,
+        minLeadHours: config.minLeadHours,
+        pickupStart: (date) => slotsOn(config.slots, date, "pickup")[0]?.startTime ?? null,
+        returnOffered: (date) => slotsOn(config.slots, date, "return").length > 0,
+        loadUnavailable: async (from, to) => {
+          try {
+            const response = await fetch(`/api/availability?from=${from}&to=${to}`);
+            if (!response.ok) return [];
+            const body = (await response.json()) as { unavailable: string[] };
+            return body.unavailable;
+          } catch {
+            return [];
+          }
+        },
+        onChange: ({ pickup, ret }) => {
+          if (pickupInput) pickupInput.value = pickup ?? "";
+          if (returnInput) returnInput.value = ret ?? "";
+          fillSlots("pickup", pickup ?? "");
+          fillSlots("return", ret ?? "");
+          summary("pickup", pickup ? formatMytDate(pickup) : "—");
+          summary("return", ret ? formatMytDate(ret) : "—");
+          if (hint) {
+            hint.textContent = !pickup
+              ? "Pilih tarikh ambil, kemudian tarikh pulang. Tarikh yang penuh dikelabukan."
+              : !ret
+                ? `Ambil ${formatMytDate(pickup)}. Sekarang pilih tarikh pulang (sehingga ${config.maxRentalDays.toString()} hari).`
+                : `Ambil ${formatMytDate(pickup)}, pulang ${formatMytDate(ret)}. Tekan tarikh lain untuk menukar.`;
+          }
+          refreshQuote();
+        },
+      })
+    : null;
+  if (calendarHost && calendar) calendarHost.replaceChildren(calendar.element);
+
+  // Arriving from a package on the landing page: ?addon=VLOG_COMBO or ?addon=LENS_FILTER.
+  const wanted = new URLSearchParams(window.location.search).get("addon");
+  if (wanted) {
+    const box = form.querySelector<HTMLInputElement>(
+      `input[name="addon"][value="${CSS.escape(wanted)}"]`,
+    );
+    if (box) box.checked = true;
+    const group = form.querySelector<HTMLElement>(`.addon__group[aria-label]`);
+    if (!box && group && wanted === "LENS_FILTER") group.classList.add("is-wanted");
+  }
 
   const period = () => ({
     pickupDate: value(form, "pickupDate"),
@@ -157,7 +205,7 @@ function setup(config: Config): void {
     const current = period();
     if (!current.pickupSlotId || !current.returnSlotId) {
       quoteLines.hidden = true;
-      quoteStatus.textContent = "Pilih tarikh dan slot untuk melihat harga.";
+      quoteStatus.textContent = "Pilih tarikh untuk melihat harga.";
       return;
     }
     const seq = ++quoteSeq;
@@ -177,6 +225,7 @@ function setup(config: Config): void {
         if (node) node.textContent = rm(sen);
       };
       set("rental", quote.breakdown.rentalSen);
+      summary("days", `(${quote.rentalDays.toString()} hari)`);
       set("addons", quote.breakdown.addOnsSen);
       set("meetup", quote.breakdown.meetupSen);
       set("deposit", quote.breakdown.depositSen);
@@ -184,22 +233,16 @@ function setup(config: Config): void {
       quoteLines.hidden = false;
       quoteStatus.textContent = quote.available
         ? `${quote.rentalDays.toString()} hari sewaan. Tarikh ini masih kosong.`
-        : "Maaf, tarikh ini sudah penuh. Sila pilih tarikh atau slot lain.";
+        : "Maaf, tarikh ini baru sahaja penuh. Sila pilih tarikh lain.";
+      if (!quote.available) calendar?.refresh();
       quoteStatus.dataset.kind = quote.available ? "ok" : "error";
     });
   };
 
   form.addEventListener("change", (event) => {
     const target = event.target;
-    if (target instanceof HTMLInputElement && target.id === "pickupDate") {
-      fillSlots("pickup");
-      const ret = byId("returnDate", HTMLInputElement);
-      if (ret && (ret.value === "" || ret.value < target.value)) {
-        ret.value = addDays(target.value, 1);
-        fillSlots("return");
-      }
-    }
-    if (target instanceof HTMLInputElement && target.id === "returnDate") fillSlots("return");
+    // Dates come from the calendar; everything else (slot, location, add-ons) re-prices.
+    if (target instanceof HTMLInputElement && target.type === "hidden") return;
     refreshQuote();
   });
 
@@ -214,8 +257,15 @@ function setup(config: Config): void {
     { once: true },
   );
 
+  let submitting = false;
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (submitting) return;
+    if (!value(form, "pickupDate") || !value(form, "returnDate")) {
+      showErrors({ pickupDate: "Sila pilih tarikh ambil dan tarikh pulang dalam kalendar." });
+      byId("calendar", HTMLElement)?.scrollIntoView({ block: "center" });
+      return;
+    }
     turnstile.start();
     const token = turnstile.token();
     if (!token) {
@@ -231,6 +281,7 @@ function setup(config: Config): void {
       consent: { terms: consent, privacy: consent },
       turnstileToken: token,
     };
+    submitting = true;
     if (submit) submit.disabled = true;
     setStatus("Menahan tarikh anda…", "");
     void postJson("/api/bookings/hold", body).then(async (response) => {
@@ -246,11 +297,15 @@ function setup(config: Config): void {
         window.location.assign(hold.checkoutUrl);
         return;
       }
+      submitting = false;
       if (submit) submit.disabled = false;
       const error: ApiError = response ? await apiError(response) : NETWORK_ERROR;
       showErrors(error.fields ?? {});
       setStatus(error.message, "error");
-      if (error.code === "SLOT_UNAVAILABLE") refreshQuote();
+      if (error.code === "SLOT_UNAVAILABLE") {
+        calendar?.refresh();
+        refreshQuote();
+      }
     });
   });
 }

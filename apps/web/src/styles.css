@@ -1102,7 +1102,7 @@ body.bare {
 
 .hero h1 {
   margin: 0 0 var(--space-6);
-  font-size: clamp(3.25rem, 11vw, 7.25rem);
+  font-size: clamp(3.25rem, min(11vw, 11vh), 6.5rem);
   line-height: 0.92;
   letter-spacing: -0.025em;
 }
@@ -1628,7 +1628,7 @@ body.bare {
   border-radius: var(--radius);
 }
 
-.addon-rate__price {
+.addon-rate .addon-rate__price {
   margin: 0 0 var(--space-2);
   font-family: var(--font-display);
   font-size: 1.75rem;
@@ -1857,4 +1857,225 @@ body.has-sticky-cta {
 
 .addon__detail {
   margin: 0 0 var(--space-2) 1.75rem;
+}
+
+/* ── Booking page (/tempah) ── */
+.booking-page h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 0.98;
+}
+
+.booking-layout {
+  display: grid;
+  gap: var(--space-8);
+}
+
+@media (min-width: 60rem) {
+  .booking-layout {
+    grid-template-columns: 7fr 4fr;
+    align-items: start;
+  }
+}
+
+.booking__step {
+  margin: 0 0 var(--space-6);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.booking__step legend {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: 0 var(--space-2);
+  font-weight: 800;
+}
+
+.booking__step-index {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: var(--color-accent-dark);
+}
+
+.booking__pair {
+  display: grid;
+  gap: 0 var(--space-6);
+}
+
+@media (min-width: 40rem) {
+  .booking__pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.booking-summary {
+  position: sticky;
+  top: 5.5rem;
+}
+
+.booking-summary h2 {
+  margin-bottom: var(--space-2);
+  font-size: 2rem;
+}
+
+.booking-summary__package {
+  margin-bottom: var(--space-4);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.booking-summary__dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.booking-summary__dates div {
+  padding: var(--space-3);
+  background: var(--color-bg);
+  border-radius: 0.5rem;
+}
+
+.booking-summary__dates dt {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.booking-summary__dates dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+#quote-status[data-kind="ok"] {
+  color: var(--color-ok);
+}
+
+#quote-status[data-kind="error"] {
+  color: var(--color-error);
+}
+
+.addon__group.is-wanted {
+  padding: var(--space-3);
+  border: 2px solid var(--color-accent);
+  border-radius: 0.5rem;
+}
+
+/* ── Calendar ── */
+.calendar {
+  max-width: 26rem;
+}
+
+.calendar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.calendar__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+}
+
+.calendar__nav {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.calendar__nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.calendar__weekdays,
+.calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+}
+
+.calendar__weekdays span {
+  padding: var(--space-1) 0;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.calendar__day {
+  aspect-ratio: 1;
+  min-height: 2.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.calendar__day:hover:not(:disabled) {
+  border-color: var(--color-accent);
+}
+
+.calendar__day:disabled {
+  background: transparent;
+  color: #a39d95;
+  font-weight: 400;
+  cursor: not-allowed;
+}
+
+.calendar__day.is-full:disabled {
+  text-decoration: line-through;
+}
+
+.calendar__day.is-range {
+  background: var(--color-accent-soft);
+}
+
+.calendar__day[aria-pressed="true"] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Frames for photos not yet supplied (no inline styles: CSP). */
+.ratio-4-5 {
+  aspect-ratio: 4 / 5;
+}
+
+.ratio-3-2 {
+  aspect-ratio: 3 / 2;
+}
+
+.ratio-1-1 {
+  aspect-ratio: 1 / 1;
+}
+
+/* Phones: step numbers sit beside their text instead of above it. */
+@media (max-width: 59.99rem) {
+  .timeline li {
+    display: grid;
+    grid-template-columns: 3.25rem 1fr;
+    column-gap: var(--space-3);
+  }
+
+  .timeline li::before {
+    grid-row: span 2;
+    margin: 0;
+    font-size: 3rem;
+  }
 }

@@ -1,0 +1,46 @@
+# Panduan foto produk
+
+Laman web direka untuk **foto sebenar kit LensaRent**. Selagi foto belum dimasukkan, laman
+staging memaparkan bingkai "Foto sebenar akan datang", dan **build production ditolak**
+(setiap slot dikira draf). Ini disengajakan: gambar ialah janji tentang apa yang pelanggan
+terima, jadi kami tidak menggunakan gambar rekaan atau gambar jenama lain untuk produk.
+
+## Enam foto yang diperlukan
+
+| Nama fail (slot)        | Apa yang dirakam                                              | Bentuk         |
+| ----------------------- | ------------------------------------------------------------- | -------------- |
+| `hero-pocket4p.jpg`     | Kamera Pocket 4P sebenar, latar gelap, cahaya sisi lembut     | Potret 4:5     |
+| `kit-standard.jpg`      | Flat lay kesemua 10 keping set asas di atas permukaan neutral | Landskap 3:2   |
+| `addon-vlog-combo.jpg`  | Flat lay 14 keping Vlog Combo                                 | Segi empat 1:1 |
+| `addon-lens-filter.jpg` | Penapis CPL, VND 2-32 dan Magnetic Filter Base, dekat         | Segi empat 1:1 |
+| `detail-gimbal.jpg`     | Close-up gimbal dan skrin unit sebenar                        | Potret 4:5     |
+| `detail-hardcase.jpg`   | Hard case terbuka, kamera di dalam, strap kelihatan           | Potret 4:5     |
+
+## Tip merakam dengan telefon
+
+- Cahaya tingkap pada waktu siang, tanpa flash. Elakkan cahaya kuning lampu bilik.
+- Latar ringkas: kain gelap, kayu atau kertas besar. Tiada barang lain dalam bingkai.
+- Lap kamera dan lensa dahulu; habuk jelas dalam gambar dekat.
+- Rakam lebih besar daripada perlu; kami boleh memotong (crop).
+- Jangan sertakan MyKad, wajah pelanggan, atau maklumat peribadi dalam mana-mana gambar.
+
+## Cara memasukkan
+
+Hantar foto asal (resolusi penuh) kepada pembangun, atau jalankan sendiri:
+
+```sh
+python3 apps/web/scripts/optimize-photos.py <folder-foto-asal>
+```
+
+Skrip ini menghasilkan WebP dalam 3 saiz di `apps/web/public/images/` dan **membuang data
+EXIF/GPS** (lokasi tempat gambar diambil). Kemudian deploy seperti biasa.
+
+## Gambar lain di laman
+
+- `mood-night-*.webp` — gambar suasana malam **dijana AI** (tiada orang, tiada kamera; huruf
+  rekaan yang dijana telah dipotong). Hiasan sahaja, `alt=""`. Ganti dengan foto sebenar
+  kawasan serahan jika ada.
+- `images/screens/*.webp` — tangkapan skrin sebenar halaman `/tempah` dan `/tempahan` dengan
+  data contoh. Ambil semula jika reka bentuk borang berubah.
+- `og.jpg` — imej perkongsian pautan (1200×630) dengan harga semasa. Jana semula jika harga
+  berubah.

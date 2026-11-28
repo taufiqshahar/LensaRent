@@ -183,5 +183,27 @@ function setupLeadForm(): void {
   });
 }
 
+// ── Phone booking bar ────────────────────────────────────────────────────────────────────
+// Shown once the hero's own buttons have scrolled away; hidden again over the final call to
+// action and the interest form, where it would only cover what the visitor is reading.
+
+function setupStickyCta(): void {
+  const bar = byId("sticky-cta", HTMLElement);
+  const hero = document.querySelector(".hero");
+  if (!bar || !hero || !("IntersectionObserver" in window)) return;
+  const covering = new Set<Element>();
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) covering.add(entry.target);
+      else covering.delete(entry.target);
+    }
+    bar.dataset.hidden = covering.size > 0 ? "true" : "false";
+  });
+  for (const element of [hero, document.querySelector(".finale"), byId("semak", HTMLElement)]) {
+    if (element) observer.observe(element);
+  }
+}
+
 setupCalculator();
 setupLeadForm();
+setupStickyCta();
