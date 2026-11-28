@@ -88,10 +88,9 @@ simple = { limit = 20, period = 60 }
 [env.staging.vars]
 ENVIRONMENT = "staging"
 SITE_ORIGIN = "https://lensarent-staging.taufiqshaharuddin98.workers.dev"
-# TODO(owner): Zero Trust team domain and the Access application's AUD tag (not secret).
-# Until Access is set up these placeholders keep the API running; /api/admin answers 401.
-ACCESS_TEAM_DOMAIN = "lensarent.cloudflareaccess.com"
-ACCESS_AUD = "0000000000000000000000000000000000000000000000000000000000000000"
+# Access application "LensaRent staging admin" (protects /admin and /api/admin). Not secret.
+ACCESS_TEAM_DOMAIN = "taufiqshaharuddin98.cloudflareaccess.com"
+ACCESS_AUD = "0315a1141f3712816365529f3cb2c7752a546b42698e3c7a33bb5fc3d04cc531"
 # ADMIN_EMAILS is a Worker secret on staging (`wrangler secret put ADMIN_EMAILS`), so
 # personal emails stay out of the repository.
 
