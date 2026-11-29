@@ -106,10 +106,13 @@ export const privacyPage: Page = {
   description: `Bagaimana ${brand} mengumpul dan menggunakan data peribadi anda.`,
   body: () =>
     draft(
-      "Notis privasi (perlu disemak peguam; PDPA s.7(3) memerlukan versi BM dan Inggeris)",
+      "Notis privasi (perlu disemak peguam)",
       article(
         "Notis privasi",
-        html`<p>
+        html`<p class="muted">
+            <a href="#english" hreflang="en" lang="en">Privacy notice in English</a>
+          </p>
+          <p>
             Notis ini menerangkan bagaimana ${brand} memproses data peribadi anda menurut Akta
             Perlindungan Data Peribadi 2010.
           </p>
@@ -182,7 +185,84 @@ export const privacyPage: Page = {
             Dengan menandakan kotak persetujuan pada borang, anda bersetuju data anda diproses
             seperti dalam notis ini. Versi notis yang anda setujui direkodkan bersama penyerahan
             anda.
-          </p>`,
+          </p>
+          <section class="notice-translation" id="english" lang="en" aria-labelledby="privacy-en">
+            <h2 id="privacy-en">Privacy notice (English)</h2>
+            <p>
+              This notice explains how ${brand} processes your personal data under the Personal Data
+              Protection Act 2010. It is the English version of the notice above; both versions have
+              the same meaning.
+            </p>
+            <h3>Data we collect</h3>
+            <ul>
+              <li>
+                Interest form: name, mobile number, preferred date, intended use and how you heard
+                about us.
+              </li>
+              <li>
+                Online booking: name, mobile number, email address, dates, handover slots and
+                locations, add-ons chosen, amounts paid and payment records.
+              </li>
+              <li>
+                At handover (a condition of rental): photos of your MyKad, front and back, marked
+                “SALINAN UNTUK SEWAAN KAMERA ${brand} SAHAJA — [DATE]” (copy for ${brand} camera
+                rental only); a photo of you holding the equipment; and the last four digits of your
+                MyKad number, who checked it and when.
+                <strong>Your original MyKad is never held</strong>: we only look at it and
+                photograph it in front of you.
+              </li>
+              <li>
+                For security: your IP address and phone number are stored as a hash (unreadable) to
+                prevent misuse of our forms.
+              </li>
+              <li>
+                Photos and videos of the equipment's condition at handover and return, as evidence
+                for deposit matters.
+              </li>
+            </ul>
+            <h3>Purposes</h3>
+            <p>
+              To answer your enquiries, manage bookings and rentals, verify identity and prevent
+              fraud, record evidence of handover and return, refund deposits, handle claims or
+              disputes, report to the authorities where necessary, and protect our systems from
+              misuse. We do not sell your data or share it for marketing.
+            </p>
+            <h3>Disclosure and where data is kept</h3>
+            <p>
+              Data is stored and processed using Cloudflare (Cloudflare D1 database, in data centres
+              in the Asia-Pacific region); handover photos are stored in Cloudflare R2 storage that
+              is not public. Form security checks use Cloudflare Turnstile. Payments are processed
+              by CHIP (your name, email, phone number and the amount are shared for that purpose;
+              your card or bank details never reach us). Confirmation and reminder emails are sent
+              through Resend. These providers process data on our behalf only.
+            </p>
+            <p>
+              Photos of your MyKad and of you are kept securely by the owner of ${brand} only,
+              separately from the online booking system, and are disclosed only to the police, a
+              tribunal, a court or lawyers where necessary for the purposes above.
+            </p>
+            <h3>How long we keep data</h3>
+            <p>
+              We keep data only as long as needed for the purposes above and for accounting records
+              required by law. Handover photos are deleted automatically
+              ${settings.retention.photoHours} hours after the deposit is refunded without dispute;
+              if there is a dispute, they are kept until it is resolved. Photos of your MyKad and of
+              you are destroyed as soon as the deposit is refunded without dispute; if there is a
+              dispute, they are kept until it is resolved. Records of sent emails are deleted after
+              90 days.
+            </p>
+            <h3>Your rights</h3>
+            <p>
+              You may ask to access or correct your personal data, or withdraw your consent at any
+              time, by contacting us via ${contact}.
+            </p>
+            <h3>Consent</h3>
+            <p>
+              By ticking the consent box on a form, you agree to your data being processed as
+              described in this notice. The version of the notice you agreed to is recorded with
+              your submission.
+            </p>
+          </section>`,
         { legal: policyVersions.privacy },
       ),
     ),

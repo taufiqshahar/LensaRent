@@ -103,7 +103,7 @@ tiada PII yang ditanam sampai ke output.
 - ✅ IP tidak pernah disimpan mentah; telefon disimpan untuk dihubungi, dengan hash untuk
   had kadar.
 - ✅ Data di Cloudflare D1, rantau Asia Pasifik; notis privasi menyatakannya.
-- ⚠️ PDPA s.7(3): notis privasi perlu dalam BM **dan Inggeris**. Draf semasa BM sahaja.
+- ✅ PDPA s.7(3): notis privasi dalam BM **dan Inggeris** (`/privasi#english`, 29 Nov 2026). Masih perlu disemak peguam.
 - ⚠️ Tempoh simpanan rekod kewangan: **perlu disahkan dengan akauntan**.
 - Audit log merekod nama medan yang berubah, bukan nilainya.
 - ✅ Fasa 2: MyKad — 4 digit terakhir sahaja, dengan pengesah dan masa (CHECK dalam D1);

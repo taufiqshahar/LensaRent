@@ -2698,3 +2698,14 @@ body.has-sticky-cta {
   bottom: 0.25rem;
   font-size: 0.625rem;
 }
+
+/* The English version of a notice, below the Malay one (PDPA s.7(3)). */
+.notice-translation {
+  margin-top: var(--space-12);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+}
+
+.notice-translation h3 {
+  margin-top: var(--space-6);
+}
