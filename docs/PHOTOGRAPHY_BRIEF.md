@@ -3,7 +3,12 @@
 Laman web direka untuk **foto sebenar kit LensaRent**. Selagi foto belum dimasukkan, laman
 staging memaparkan bingkai "Foto sebenar akan datang", dan **build production ditolak**
 (setiap slot dikira draf). Ini disengajakan: gambar ialah janji tentang apa yang pelanggan
-terima, jadi kami tidak menggunakan gambar rekaan atau gambar jenama lain untuk produk.
+terima, jadi kami tidak menggunakan gambar rekaan (AI) untuk produk.
+
+**Status (29 Nov 2026, ADR-029):** pemilik memilih gambar rasmi DJI untuk slot yang isinya
+sama dengan kit: `hero-pocket4p`, `detail-gimbal`, `addon-vlog-combo`. Gambar ini dilabel
+"Gambar: DJI" di laman. **Masih perlu foto sendiri:** `kit-standard`, `detail-hardcase`,
+`addon-lens-filter` (tiada gambar rasmi yang sepadan dengan hard case LionShield dan penapis).
 
 ## Enam foto yang diperlukan
 
@@ -32,7 +37,8 @@ Hantar foto asal (resolusi penuh) kepada pembangun, atau jalankan sendiri:
 python3 apps/web/scripts/optimize-photos.py <folder-foto-asal>
 ```
 
-Skrip ini menghasilkan WebP dalam 3 saiz di `apps/web/public/images/` dan **membuang data
+Untuk gambar pengeluar, tambah `--credit DJI` supaya laman melabelkannya. Skrip ini
+menghasilkan WebP dalam 3 saiz di `apps/web/public/images/` dan **membuang data
 EXIF/GPS** (lokasi tempat gambar diambil). Kemudian deploy seperti biasa.
 
 ## Gambar lain di laman

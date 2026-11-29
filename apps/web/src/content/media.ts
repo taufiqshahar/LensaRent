@@ -5,14 +5,17 @@ import type { SafeHtml } from "../render/html";
 import { html } from "../render/html";
 
 /**
- * Photography. Product images must be REAL photos of LensaRent's own kit: a picture is a
- * promise about what the customer receives. Each slot below says what to shoot. Until the
- * owner supplies a slot's photo, the page shows a labelled frame and the slot counts as a
- * draft, so a production build is refused (see render/drafts.ts).
+ * Photography. Product images are REAL photos, never generated: a picture is a promise
+ * about what the customer receives. A slot holds either the owner's own photo of the kit or,
+ * by the owner's decision (ADR-029), DJI's official image of the same model and accessories;
+ * DJI's images carry a visible "Gambar: DJI" label and the copy never calls them our own kit.
+ * Until a slot has a photo, the page shows a labelled frame and the slot counts as a draft,
+ * so a production build is refused (see render/drafts.ts).
  *
  * To add photos: name the originals after their slot (e.g. `hero-pocket4p.jpg`), then run
- * `python3 scripts/optimize-photos.py <folder>`. It writes resized WebP files without
- * EXIF/GPS metadata into public/images and records their sizes in manifest.json.
+ * `python3 scripts/optimize-photos.py <folder>` (add `--credit DJI` for DJI's images). It
+ * writes resized WebP files without EXIF/GPS metadata into public/images and records their
+ * sizes (and credit) in manifest.json.
  */
 export interface PhotoSlot {
   /** Alt text in Bahasa Melayu: what the photo shows. */
@@ -25,7 +28,7 @@ export interface PhotoSlot {
 
 export const PHOTO_SLOTS = {
   "hero-pocket4p": {
-    alt: "DJI Osmo Pocket 4P milik LensaRent, berdiri di atas permukaan gelap",
+    alt: "DJI Osmo Pocket 4P dari hadapan: dua kamera pada gimbal, skrin dan butang kawalan",
     brief: "Kamera Pocket 4P sebenar, latar gelap, cahaya sisi lembut (potret).",
     ratio: [4, 5],
   },
@@ -35,7 +38,7 @@ export const PHOTO_SLOTS = {
     ratio: [3, 2],
   },
   "addon-vlog-combo": {
-    alt: "Isi add-on Vlog Combo: Osmo FrameTap, DJI Mic Mini 2, mini tripod dan battery handle",
+    alt: "Set Vlog Combo disusun rata: kamera, Osmo FrameTap, DJI Mic Mini 2, mini tripod, strap, kabel dan beg",
     brief: "Flat lay 14 keping Vlog Combo (segi empat sama).",
     ratio: [1, 1],
   },
@@ -45,7 +48,7 @@ export const PHOTO_SLOTS = {
     ratio: [1, 1],
   },
   "detail-gimbal": {
-    alt: "Pandangan dekat gimbal dan skrin DJI Osmo Pocket 4P",
+    alt: "Pandangan dekat gimbal DJI Osmo Pocket 4P dengan kamera 1 inci dan kamera 3x",
     brief: "Close-up gimbal/skrin unit sebenar (potret).",
     ratio: [4, 5],
   },
@@ -61,6 +64,8 @@ export type PhotoSlotId = keyof typeof PHOTO_SLOTS;
 interface ManifestEntry {
   widths: number[];
   ratio: [number, number];
+  /** Whose image this is when it is not the owner's own photo (e.g. "DJI"). */
+  credit?: string;
 }
 
 const IMAGES = resolve(process.cwd(), "public/images");
@@ -90,7 +95,7 @@ export function photo(id: PhotoSlotId, options: PhotoOptions): SafeHtml {
     const srcset = entry.widths
       .map((width) => `/images/${id}-${width.toString()}.webp ${width.toString()}w`)
       .join(", ");
-    return html`<img
+    const image = html`<img
       class="${className}"
       src="/images/${id}-${largest.toString()}.webp"
       srcset="${srcset}"
@@ -102,6 +107,11 @@ export function photo(id: PhotoSlotId, options: PhotoOptions): SafeHtml {
       decoding="async"
       ${options.eager ? html`fetchpriority="high"` : null}
     />`;
+    if (!entry.credit) return image;
+    // Someone else's image: say so on the picture itself, not only in small print.
+    return html`<div class="photo-credited">
+      ${image}<span class="photo__credit">Gambar: ${entry.credit}</span>
+    </div>`;
   }
   draft(`Foto produk sebenar: ${id} — ${slot.brief}`, null);
   // A class, not a style attribute: the site's CSP allows no inline styles.
@@ -114,6 +124,14 @@ export function photo(id: PhotoSlotId, options: PhotoOptions): SafeHtml {
     <span class="photo__label">Foto sebenar akan datang</span>
     <span class="photo__brief">${slot.brief}</span>
   </div>`;
+}
+
+/** Names of the image owners credited on the page (e.g. ["DJI"]); empty if all are ours. */
+export function photoCredits(): string[] {
+  const credits = Object.keys(PHOTO_SLOTS)
+    .map((id) => manifest()[id]?.credit)
+    .filter((credit): credit is string => Boolean(credit));
+  return [...new Set(credits)];
 }
 
 /**

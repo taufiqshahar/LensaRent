@@ -2079,3 +2079,20 @@ body.has-sticky-cta {
     font-size: 3rem;
   }
 }
+
+/* Someone else's image (ADR-029): the credit sits on the picture itself. */
+.photo-credited {
+  position: relative;
+}
+
+.photo__credit {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: rgb(14 14 16 / 72%);
+  color: #fff;
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+}

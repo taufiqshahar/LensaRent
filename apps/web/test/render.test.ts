@@ -170,6 +170,13 @@ describe("landing page (redesign)", () => {
     expect(collectedDrafts().some((label) => label.startsWith("Foto produk sebenar"))).toBe(true);
   });
 
+  it("labels other people's images and never calls them our own kit (ADR-029)", () => {
+    const doc = landing();
+    const credited = doc.match(/<div class="photo-credited">[\s\S]*?<\/div>/g) ?? [];
+    for (const block of credited) expect(block).toMatch(/Gambar: \S+/);
+    if (credited.length > 0) expect(doc).not.toContain("ialah kit sebenar kami");
+  });
+
   it("uses no inline style attributes anywhere (the CSP blocks them)", () => {
     for (const page of pages) {
       expect(

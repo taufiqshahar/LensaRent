@@ -107,8 +107,9 @@ Locally the admin is `ACCESS_DEV_EMAIL` (wrangler.toml); deployed, it is Cloudfl
 - Add-ons are priced per rental day; a request names `{ code, options }` (no quantity).
   `apps/web/test/legacyValues.test.ts` fails if the pre-v2.1 prices or WhatsApp numbers
   come back anywhere in the repo.
-- Product images are REAL photos only (`docs/PHOTOGRAPHY_BRIEF.md`, `src/content/media.ts`);
-  a missing photo is a draft. No inline `style` attributes: the CSP blocks them (a test checks).
+- Product images are REAL photos only, never generated (`docs/PHOTOGRAPHY_BRIEF.md`,
+  `src/content/media.ts`): the owner's own, or DJI's official image of the same item,
+  processed with `--credit DJI` so it is labelled (ADR-029). A missing photo is a draft. No inline `style` attributes: the CSP blocks them (a test checks).
 - Test fixtures must not look like real credentials: build PEM blocks with `fakePem()`
   and keep fake tokens short and low-entropy. `.gitleaksignore` is only for findings
   confirmed to be fake.

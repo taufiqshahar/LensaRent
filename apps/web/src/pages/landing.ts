@@ -22,7 +22,7 @@ import {
   priceRows,
   whatsappGeneral,
 } from "../content/facts";
-import { moodImage, photo, screenshots } from "../content/media";
+import { moodImage, photo, photoCredits, screenshots } from "../content/media";
 import {
   addOnDetails,
   areaLine,
@@ -212,6 +212,13 @@ function reasonsSection(): SafeHtml {
 function inTheBoxSection(): SafeHtml {
   const vlog = addOns.find((item) => item.code === "VLOG_COMBO");
   const lens = addOns.find((item) => item.code === "LENS_FILTER");
+  // Honest about whose pictures these are (ADR-029): DJI's images show the same model and
+  // accessories, not our own units.
+  const credits = photoCredits();
+  const photoNote =
+    credits.length === 0
+      ? "Gambar di bawah ialah kit sebenar kami."
+      : `Gambar bertanda “Gambar: ${credits.join(", ")}” ialah gambar rasmi pengeluar bagi model dan aksesori yang sama; senarai di bawah ialah isi sebenar kit kami.`;
   return html`<section class="section" aria-labelledby="kit-title" id="kit">
     <div class="container">
       <div class="section-head">
@@ -221,10 +228,7 @@ function inTheBoxSection(): SafeHtml {
             Tahu tepat <span class="display-italic">apa yang anda terima.</span>
           </h2>
         </div>
-        <p>
-          Setiap item disemak bersama anda semasa serahan dan pemulangan. Gambar di bawah ialah kit
-          sebenar kami.
-        </p>
+        <p>Setiap item disemak bersama anda semasa serahan dan pemulangan. ${photoNote}</p>
       </div>
       <div class="gallery">
         <figure>
@@ -237,7 +241,9 @@ function inTheBoxSection(): SafeHtml {
         </figure>
         <figure>
           ${photo("addon-vlog-combo", { sizes: "(min-width: 48rem) 28rem, 92vw" })}
-          <figcaption>Add-on Vlog Combo + Powerbank.</figcaption>
+          <figcaption>
+            Add-on Vlog Combo. Powerbank LionShield turut disertakan (tiada dalam gambar).
+          </figcaption>
         </figure>
         <figure>
           ${photo("addon-lens-filter", { sizes: "(min-width: 48rem) 28rem, 92vw" })}
