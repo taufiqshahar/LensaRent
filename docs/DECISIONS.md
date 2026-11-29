@@ -606,7 +606,7 @@ ditambah baris `settings` D1 untuk kunci admin-editable (ADR-020).
 | Add-on         | Model baharu `perDaySen` × `rentalDays`; `options` (pilih ≥ 1, harga sama) dan `included` (percuma). Permintaan: `{ code, options }`, tiada `qty`. Lejar: satu `ADD_ON` setiap add-on, `note` = kod, lens dan hari (ganti `meta.addOnKey`/`meta.days`). |
 | Caj lewat      | Had 24 jam = `dailyChargeSen` (harga 1 hari + add-on sehari), disnapshot dalam `bookings.add_ons` semasa hold. **PERLU SAHKAN DENGAN TAUFIQ.**                                                                                                          |
 | WhatsApp       | +60 11-1302 4833; nombor lama dibuang (ujian `legacyValues.test.ts` menghalangnya kembali).                                                                                                                                                             |
-| Jenama         | Oren `#FF6B2C`, hijau WhatsApp `#25D366`. Kedua-duanya terlalu cerah untuk teks putih (2.8:1, 2:1), jadi butang guna teks gelap; teks oren guna `#B3420F` (5.7:1).                                                                                      |
+| Jenama         | _(Digantikan oleh ADR-031: hijau lumut.)_ Oren `#FF6B2C`, hijau WhatsApp `#25D366`. Kedua-duanya terlalu cerah untuk teks putih (2.8:1, 2:1), jadi butang guna teks gelap; teks oren guna `#B3420F` (5.7:1).                                            |
 | Retention foto | `retention.photoHours` = 24: dipadam 24 jam selepas tempahan ditutup (deposit selesai). Tempahan `disputed` menyimpannya sehingga selesai — kemudian dipadam 24 jam selepas ditutup (mengikut kontrak "sehingga selesai").                              |
 | Nilai ganti    | `settings.replacementValues` (admin-editable); senarai pilihan dalam borang selesai deposit. Haus dan lusuh boleh dicaj.                                                                                                                                |
 | Landing        | Hero "Mula RM49/hari · Pakej Standard Combo + hard case", tiada deposit di hero/jadual harga; kad add-on "setiap hari"; kalkulator dengan deposit berasingan. Tiada gambar produk lagi, jadi nota "*Gambar termasuk item add-on" belum diperlukan.      |
@@ -687,6 +687,40 @@ penapis menjadi "WIO5.32" dan panel belakang dilukis semula. Pemilik menerima pe
 bukan lagi gambar mereka); alt bermula dengan "Ilustrasi"; pengenalan bahagian "Isi kotak"
 menyatakan butiran kecil mungkin berbeza. Hanya slot `addon-lens-filter`. Gantikan dengan foto
 sendiri apabila ada (jalankan skrip tanpa `--credit`).
+
+## ADR-031 — Identiti hijau lumut (moss green) ✅
+
+Arahan pemilik (29 Nov 2026): buang sepenuhnya identiti oren; laman perlu kelihatan premium,
+canggih dan dipercayai, dengan palet hijau lumut yang diilhamkan oleh bahasa reka bentuk peranti
+premium (inspirasi sahaja, tiada jenama atau reka bentuk ditiru). Ini menggantikan warna jenama
+v2.1 §8 (oren `#FF6B2C`, hijau WhatsApp `#25D366`).
+
+**Palet** (`apps/web/src/styles.css`, token `:root`): moss `#53634B` (butang utama, teks aksen
+di latar terang), deep forest `#303B32` (seksyen gelap), warm ivory `#F2F0E7` (latar), soft
+beige `#E6E2D5` (seksyen kedua, panel gambar), champagne gold `#C4AD7B` (aksen di latar gelap
+dan garis halus sahaja), graphite `#292D29` (teks), muted sage `#A6B09B` (teks sekunder di latar
+gelap), off-white `#FAF9F5` (kad). Kontras disemak (WCAG AA): teks off-white di atas moss 6.1:1;
+moss di atas ivory 5.7:1; sage di atas forest 5.2:1; gold di atas forest 5.4:1. Gold tidak
+mencapai 3:1 di atas moss, jadi seksyen akhir guna `--gold-light #E6D7B4` (4.5:1). Butang
+WhatsApp tidak lagi hijau WhatsApp: butang kedua (outline) dalam warna jenama.
+
+**Arah seni.** Hero gelap seperti kempen produk: kamera DJI tanpa latar (`scripts/cutout.py`
+membuang latar putih sahaja; produk tidak diubah, label "Gambar: DJI" kekal) berdiri dalam
+cahaya studio hijau hutan dengan butiran filem halus, dan tiga nota spesifikasi yang disahkan
+(1″, 3×, 4K/240). Di telefon, kamera yang ramping duduk di sebelah tajuk supaya produk kelihatan
+tanpa skrol. Gambar berlatar putih lain diletakkan pada panel beige (`mix-blend-mode: multiply`)
+supaya semuanya sekata. Setiap seksyen mempunyai komposisi sendiri: pakej sebagai kad produk
+bergambar (kad asas gelap dengan garis emas), "Kenapa" sebagai pernyataan besar di sebelah senarai
+bernombor, langkah sebagai satu garis perjalanan, kepercayaan di atas forest, seruan akhir sebagai
+halaman kempen moss. Fon kekal Instrument Serif + Manrope (dihoskan sendiri, sudah editorial);
+sudut butang dan kad dikecilkan (2–4 px), label butang huruf besar berjarak.
+
+**Dibuang.** Gambar suasana malam AI (cahayanya oren, bertembung dengan palet); token oren dan
+WhatsApp. Tangkapan skrin tempahan dan `og.jpg` dijana semula dalam palet baharu. Ujian render
+gagal jika warna lama kembali dalam CSS, favicon atau mana-mana halaman.
+
+**Tidak berubah.** Logik tempahan, harga, API, pangkalan data dan laluan. Disahkan dengan ujian
+penuh dan semakan pelayar (kalendar, prefill add-on, sebut harga, hantar tahanan, kalkulator).
 
 ---
 

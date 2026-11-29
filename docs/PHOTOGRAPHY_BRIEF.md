@@ -43,12 +43,29 @@ Untuk gambar pengeluar, tambah `--credit DJI` (atau `--credit LionShield`) supay
 menghasilkan WebP dalam 3 saiz di `apps/web/public/images/` dan **membuang data
 EXIF/GPS** (lokasi tempat gambar diambil). Kemudian deploy seperti biasa.
 
+## Gambar tanpa latar (cut-out)
+
+Hero dan seruan akhir berlatar hijau gelap, jadi kamera dipaparkan **tanpa latar putih**.
+`apps/web/scripts/cutout.py` hanya membuang latar putih yang bersambung dengan tepi gambar
+(skrin terang dan bahagian putih produk kekal), kemudian `optimize-photos.py` menyimpan
+ketelusan dalam WebP:
+
+```sh
+python3 apps/web/scripts/cutout.py <gambar-latar-putih> <folder>/hero-pocket4p.png --crop x0,y0,x1,y1
+python3 apps/web/scripts/optimize-photos.py <folder> --credit DJI
+```
+
+Untuk foto sendiri: ambil kamera berdiri di atas kertas putih, cahaya rata, tiada bayang
+gelap di sekeliling — kemudian jalankan arahan yang sama tanpa `--credit`.
+
+Gambar berlatar putih yang lain diletakkan pada panel beige; CSS `mix-blend-mode: multiply`
+menjadikan putihnya sewarna panel, jadi gambar DJI dan LionShield kelihatan satu set.
+
 ## Gambar lain di laman
 
-- `mood-night-*.webp` — gambar suasana malam **dijana AI** (tiada orang, tiada kamera; huruf
-  rekaan yang dijana telah dipotong). Hiasan sahaja, `alt=""`. Ganti dengan foto sebenar
-  kawasan serahan jika ada.
 - `images/screens/*.webp` — tangkapan skrin sebenar halaman `/tempah` dan `/tempahan` dengan
-  data contoh. Ambil semula jika reka bentuk borang berubah.
-- `og.jpg` — imej perkongsian pautan (1200×630) dengan harga semasa. Jana semula jika harga
-  berubah.
+  data contoh (API dipalsukan dalam pelayar, tiada data sebenar). Ambil semula jika reka bentuk
+  borang berubah.
+- `og.jpg` — imej perkongsian pautan (1200×630): kamera cut-out, harga semasa, warna jenama.
+  Jana semula jika harga atau jenama berubah.
+- Gambar suasana malam (AI) telah dibuang dalam penukaran ke identiti hijau lumut (ADR-031).

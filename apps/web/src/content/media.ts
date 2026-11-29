@@ -30,8 +30,9 @@ export interface PhotoSlot {
 export const PHOTO_SLOTS = {
   "hero-pocket4p": {
     alt: "DJI Osmo Pocket 4P dari hadapan: dua kamera pada gimbal, skrin dan butang kawalan",
-    brief: "Kamera Pocket 4P sebenar, latar gelap, cahaya sisi lembut (potret).",
-    ratio: [4, 5],
+    brief:
+      "Kamera Pocket 4P berdiri, dari hadapan, latar putih kosong (dipotong dengan cutout.py).",
+    ratio: [1, 3],
   },
   "kit-standard": {
     alt: "Set Standard Combo DJI Osmo Pocket 4P disusun rata: kamera, fill light, handle, kabel USB-C, wrist strap dan pouch",
@@ -88,6 +89,8 @@ export interface PhotoOptions {
   /** Above the fold: load immediately. Everything else is lazy. */
   eager?: boolean;
   className?: string;
+  /** A cut-out on a coloured section: no white card behind it, even if it is small. */
+  bare?: boolean;
 }
 
 /** A real photo if the owner has supplied it; otherwise a labelled frame (a draft). */
@@ -117,8 +120,9 @@ export function photo(id: PhotoSlotId, options: PhotoOptions): SafeHtml {
     // Someone else's image: say so on the picture itself, not only in small print. Makers'
     // images taken from listings can be small; those sit on a white card instead of being
     // stretched (and blurred) to the full column width.
-    const small = largest < 800 ? " photo-credited--small" : "";
-    return html`<div class="photo-credited${small}">
+    const small = largest < 800 && !options.bare ? " photo-credited--small" : "";
+    const bare = options.bare ? " photo-credited--bare" : "";
+    return html`<div class="photo-credited${small}${bare}">
       ${image}<span class="photo__credit">Gambar: ${entry.credit}</span>
     </div>`;
   }
@@ -141,25 +145,6 @@ export function photoCredits(): string[] {
     .map((id) => manifest()[id]?.credit)
     .filter((credit): credit is string => Boolean(credit));
   return [...new Set(credits)];
-}
-
-/**
- * Atmosphere, not product: a generated night-street image (no people, no camera, no
- * text — the generated lettering was cropped out). It sets the evening mood of the
- * 9–10 pm handover and is decorative, so it has empty alt text.
- */
-export function moodImage(className = "hero__mood"): SafeHtml {
-  return html`<img
-    class="${className}"
-    src="/images/mood-night-1100.webp"
-    srcset="/images/mood-night-640.webp 640w, /images/mood-night-1100.webp 1100w"
-    sizes="(min-width: 60rem) 58vw, 100vw"
-    width="1100"
-    height="1104"
-    alt=""
-    aria-hidden="true"
-    decoding="async"
-  />`;
 }
 
 /**

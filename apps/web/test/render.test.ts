@@ -189,6 +189,23 @@ describe("landing page (redesign)", () => {
     if (credited.length > 0) expect(doc).not.toContain("ialah kit sebenar kami");
   });
 
+  it("carries the moss identity: no retired orange or WhatsApp green anywhere (ADR-031)", () => {
+    const retired = /#(ff6b2c|e85a1e|b3420f|fff1ea|25d366|1ebe5a)\b/i;
+    const files = ["src/styles.css", "public/favicon.svg"].map((file) =>
+      readFileSync(resolve(process.cwd(), file), "utf8"),
+    );
+    for (const text of files) expect(text).not.toMatch(retired);
+    for (const page of pages) {
+      expect(
+        renderDocument(page, staging, () => true),
+        page.entry,
+      ).not.toMatch(retired);
+    }
+    expect(readFileSync(resolve(process.cwd(), "src/styles.css"), "utf8")).toContain(
+      "--moss: #53634b",
+    );
+  });
+
   it("uses no inline style attributes anywhere (the CSP blocks them)", () => {
     for (const page of pages) {
       expect(

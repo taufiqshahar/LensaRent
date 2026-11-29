@@ -22,11 +22,12 @@ import {
   priceRows,
   whatsappGeneral,
 } from "../content/facts";
-import { moodImage, photo, photoCredits, screenshots } from "../content/media";
+import { photo, photoCredits, screenshots } from "../content/media";
 import {
   addOnDetails,
   areaLine,
   faqs,
+  highlights,
   kit,
   kitPieces,
   meetupNote,
@@ -43,8 +44,8 @@ import { html } from "../render/html";
 import type { BuildContext, Page } from "../render/layout";
 
 /**
- * The landing page (redesign, Nov 2026). Editorial art direction: ink and paper, oversized
- * serif type, real photography slots. Every claim on it is something the business does;
+ * The landing page (moss green visual overhaul, ADR-031). Editorial art direction: deep
+ * forest and warm ivory, oversized serif type, real product photography. Every claim on it is something the business does;
  * every number comes from the settings through content/facts.ts.
  */
 
@@ -67,36 +68,53 @@ function kicker(index: string, label: string): SafeHtml {
 }
 
 function hero(): SafeHtml {
-  // v2.1 §3/§9: price labelled with its package; no deposit in the hero.
+  // v2.1 §3/§9: price labelled with its package; no deposit in the hero. The camera is
+  // DJI's own image with its white studio background removed (scripts/cutout.py), so it
+  // can stand in the forest-green light; it stays labelled "Gambar: DJI".
+  const callouts = highlights.slice(0, 3);
   return html`<section class="hero" aria-labelledby="hero-title">
-    ${moodImage()}
-    <div class="hero__mood-veil" aria-hidden="true"></div>
-    <div class="container">
-      <div class="hero__grid">
-        <div>
-          ${kicker("", `Sewa kamera · ${areaLine}`)}
-          <h1 id="hero-title">
-            Abadikan setiap momen.
-            <span class="display-italic">Tanpa beli kamera mahal.</span>
-          </h1>
-          <p class="hero__lead">
-            Sewa DJI Osmo Pocket 4P — kamera gimbal poket yang stabil untuk vlog, percutian dan
-            majlis. Set lengkap dengan hard case, harga dikira terus, tempah dalam talian.
-          </p>
-          <div class="hero__price">
-            <span class="price-from">Mula</span>
-            <span class="price-figure">${fromPrice}<small>/hari</small></span>
-            <span class="package-tag">${basePackage}</span>
-          </div>
-          <div class="hero__actions">
-            <a class="button button--large" href="/tempah">Tempah sekarang</a>
-            <a class="button button--large button--light" href="#pakej">Lihat pakej</a>
-          </div>
+    <div class="hero__light" aria-hidden="true"></div>
+    <div class="container hero__grid">
+      <div class="hero__head">
+        ${kicker("", `Sewa kamera · ${areaLine}`)}
+        <h1 id="hero-title">
+          Abadikan setiap momen.
+          <span class="display-italic">Tanpa beli kamera mahal.</span>
+        </h1>
+      </div>
+      <figure class="hero__product">
+        ${photo("hero-pocket4p", {
+          sizes: "(min-width: 60rem) 15rem, 34vw",
+          eager: true,
+          bare: true,
+          className: "hero__camera",
+        })}
+        <ul class="callouts" aria-label="Sorotan DJI Osmo Pocket 4P">
+          ${callouts.map(
+            (item, index) =>
+              html`<li class="callout callout--${(index + 1).toString()}">
+                <strong>${item.figure}</strong><span>${item.label}</span>
+              </li>`,
+          )}
+        </ul>
+      </figure>
+      <div class="hero__body">
+        <p class="hero__lead">
+          Sewa DJI Osmo Pocket 4P — kamera gimbal poket yang stabil untuk vlog, percutian dan
+          majlis. Set lengkap dengan hard case, harga dikira terus, tempah dalam talian.
+        </p>
+        <div class="hero__price">
+          <span class="price-from">Mula</span>
+          <span class="price-figure">${fromPrice}<small>/hari</small></span>
+          <span class="package-tag">${basePackage}</span>
         </div>
-        <div class="hero__visual">
-          ${photo("hero-pocket4p", { sizes: "(min-width: 60rem) 30rem, 90vw", eager: true })}
+        <div class="hero__actions">
+          <a class="button button--large" href="/tempah">Tempah sekarang</a>
+          <a class="button button--large button--light" href="#pakej">Lihat pakej</a>
         </div>
       </div>
+    </div>
+    <div class="container">
       <ul class="facts" aria-label="Ringkasan">
         <li><strong>${kitPieces} item</strong><span>set asas lengkap</span></li>
         <li>
@@ -113,7 +131,7 @@ function hero(): SafeHtml {
 function packagesSection(): SafeHtml {
   const vlog = addOns.find((item) => item.code === "VLOG_COMBO");
   const lens = addOns.find((item) => item.code === "LENS_FILTER");
-  return html`<section class="section" aria-labelledby="pakej-title" id="pakej">
+  return html`<section class="section showcase" aria-labelledby="pakej-title" id="pakej">
     <div class="container">
       <div class="section-head">
         <div>
@@ -129,14 +147,26 @@ function packagesSection(): SafeHtml {
       </div>
 
       <div class="product">
-        ${photo("kit-standard", { sizes: "(min-width: 60rem) 42rem, 92vw" })}
-        <div>
+        <div class="product__visual">
+          ${photo("kit-standard", { sizes: "(min-width: 60rem) 44rem, 92vw", className: "on-panel" })}
+          <p class="product__caption">${basePackage} · ${kitPieces.toString()} item</p>
+        </div>
+        <div class="product__body">
           <p class="kicker">Kamera yang disewa</p>
           <h3 class="product__name">DJI Osmo Pocket 4P</h3>
           <p class="muted">
             Kamera poket dengan gimbal tiga paksi. Rakaman kekal stabil walaupun anda berjalan atau
             bercakap sambil memegangnya — sesuai untuk yang mahu hasil kemas tanpa peralatan besar.
           </p>
+          <dl class="figures">
+            ${highlights.map(
+              (item) =>
+                html`<div>
+                  <dt>${item.label}</dt>
+                  <dd>${item.figure}</dd>
+                </div>`,
+            )}
+          </dl>
           <ul class="spec-list">
             ${specs.map((spec) => html`<li><strong>${spec.title}</strong>${spec.text}</li>`)}
           </ul>
@@ -145,7 +175,7 @@ function packagesSection(): SafeHtml {
 
       <ul class="packages">
         <li class="package package--base">
-          <p class="package__type">Pakej asas</p>
+          <p class="package__type">Pakej asas · ${kitPieces.toString()} item</p>
           <h3>${basePackage}</h3>
           <p class="package__price">${fromPrice}<small> / hari, mula</small></p>
           <ul class="package__list">
@@ -155,7 +185,17 @@ function packagesSection(): SafeHtml {
         </li>
         ${
           vlog
-            ? html`<li class="package">
+            ? html`<li class="package package--addon">
+                <div class="package__media duo">
+                  ${photo("addon-vlog-combo", {
+                    sizes: "(min-width: 60rem) 15rem, 60vw",
+                    className: "on-panel",
+                  })}
+                  ${photo("addon-powerbank", {
+                    sizes: "(min-width: 60rem) 7rem, 30vw",
+                    className: "on-panel",
+                  })}
+                </div>
                 <p class="package__type">Add-on · ${vlogComboPieces} item</p>
                 <h3>${vlog.name}</h3>
                 <p class="package__price">+${addOnPrice(vlog)}</p>
@@ -168,7 +208,13 @@ function packagesSection(): SafeHtml {
         }
         ${
           lens
-            ? html`<li class="package">
+            ? html`<li class="package package--addon">
+                <div class="package__media">
+                  ${photo("addon-lens-filter", {
+                    sizes: "(min-width: 60rem) 22rem, 92vw",
+                    className: "on-panel",
+                  })}
+                </div>
                 <p class="package__type">Add-on</p>
                 <h3>${lens.name}</h3>
                 <p class="package__price">+${addOnPrice(lens)}</p>
@@ -185,16 +231,14 @@ function packagesSection(): SafeHtml {
 }
 
 function reasonsSection(): SafeHtml {
-  return html`<section class="section section--paper-2" aria-labelledby="kenapa-title">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          ${kicker("02", `Kenapa ${brand}`)}
-          <h2 id="kenapa-title">
-            Rakam lebih, <span class="display-italic">bimbang kurang.</span>
-          </h2>
-        </div>
-        <p>Perkara yang kami buat untuk memudahkan anda, dari tempahan hingga pemulangan.</p>
+  return html`<section class="section section--paper-2 story" aria-labelledby="kenapa-title">
+    <div class="container story__grid">
+      <div class="story__lead">
+        ${kicker("02", `Kenapa ${brand}`)}
+        <h2 id="kenapa-title">Rakam lebih, <span class="display-italic">bimbang kurang.</span></h2>
+        <p class="muted">
+          Perkara yang kami buat untuk memudahkan anda, dari tempahan hingga pemulangan.
+        </p>
       </div>
       <ol class="reasons">
         ${reasons.map(
@@ -219,10 +263,10 @@ function inTheBoxSection(): SafeHtml {
   const illustrated = makers.length < credits.length;
   const photoNote =
     credits.length === 0
-      ? "Gambar di bawah ialah kit sebenar kami."
+      ? "Gambar di laman ini ialah kit sebenar kami."
       : `${
           makers.length > 0
-            ? `Gambar bertanda “Gambar: …” ialah gambar rasmi pengeluar (${makers.join(", ")}) bagi model dan aksesori yang sama. `
+            ? `Gambar di laman ini yang bertanda “Gambar: …” ialah gambar rasmi pengeluar (${makers.join(", ")}) bagi model dan aksesori yang sama. `
             : ""
         }${
           illustrated
@@ -241,30 +285,19 @@ function inTheBoxSection(): SafeHtml {
         <p>Setiap item disemak bersama anda semasa serahan dan pemulangan. ${photoNote}</p>
       </div>
       <div class="gallery">
-        <figure>
-          ${photo("detail-gimbal", { sizes: "(min-width: 48rem) 40rem, 92vw" })}
+        <figure class="gallery__wide">
+          ${photo("detail-gimbal", {
+            sizes: "(min-width: 48rem) 40rem, 92vw",
+            className: "on-panel",
+          })}
           <figcaption>Gimbal tiga paksi dengan kamera 1 inci dan kamera 3x.</figcaption>
         </figure>
         <figure>
-          ${photo("detail-hardcase", { sizes: "(min-width: 48rem) 28rem, 92vw" })}
+          ${photo("detail-hardcase", {
+            sizes: "(min-width: 48rem) 28rem, 92vw",
+            className: "on-panel",
+          })}
           <figcaption>LionShield Hard Case — kamera dibawa dengan selamat.</figcaption>
-        </figure>
-        <figure>
-          <div class="duo">
-            ${photo("addon-vlog-combo", { sizes: "(min-width: 48rem) 19rem, 62vw" })}
-            ${photo("addon-powerbank", { sizes: "(min-width: 48rem) 9rem, 30vw" })}
-          </div>
-          <figcaption>
-            Add-on Vlog Combo + Powerbank: set Vlog Combo (kiri) dan LionShield Battery Handle
-            5000mAh (kanan).
-          </figcaption>
-        </figure>
-        <figure>
-          ${photo("addon-lens-filter", { sizes: "(min-width: 48rem) 28rem, 92vw" })}
-          <figcaption>
-            Add-on lens filter: VND 2-32 (dalam gambar) atau CPL, dipasang pada magnetic base yang
-            disertakan.
-          </figcaption>
         </figure>
       </div>
       <div class="kit-columns">
@@ -574,20 +607,28 @@ function faqSection(): SafeHtml {
 
 function finale(): SafeHtml {
   return html`<section class="finale" aria-labelledby="finale-title">
-    ${moodImage()}
-    <div class="hero__mood-veil" aria-hidden="true"></div>
-    <div class="container finale__inner">
-      ${kicker("09", "Sedia?")}
-      <h2 id="finale-title">Sedia untuk cipta <span class="display-italic">momen anda?</span></h2>
-      <p>
-        Pilih tarikh anda sekarang — harga dikira serta-merta, dan tarikh ditahan sementara anda
-        membayar. Tempah sekurang-kurangnya ${minLeadHours.toString()} jam lebih awal.
-      </p>
-      <div class="hero__actions">
-        <a class="button button--large" href="/tempah">Tempah sekarang</a>
-        <a class="button button--large button--whatsapp" href="${whatsappGeneral}" rel="noopener"
-          >WhatsApp kami</a
-        >
+    <div class="container finale__grid">
+      <div class="finale__copy">
+        ${kicker("09", "Sedia?")}
+        <h2 id="finale-title">Sedia untuk cipta <span class="display-italic">momen anda?</span></h2>
+        <p>
+          Pilih tarikh anda sekarang — harga dikira serta-merta, dan tarikh ditahan sementara anda
+          membayar. Tempah sekurang-kurangnya ${minLeadHours.toString()} jam lebih awal.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--large button--ivory" href="/tempah">Tempah sekarang</a>
+          <a class="button button--large button--whatsapp" href="${whatsappGeneral}" rel="noopener"
+            >WhatsApp kami</a
+          >
+        </div>
+      </div>
+      <div class="finale__visual" aria-hidden="true">
+        <p class="finale__price"><small>Mula</small>${fromPrice}<small>/hari</small></p>
+        ${photo("hero-pocket4p", {
+          sizes: "(min-width: 60rem) 13rem, 30vw",
+          bare: true,
+          className: "finale__camera",
+        })}
       </div>
     </div>
   </section>`;

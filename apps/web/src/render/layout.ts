@@ -185,7 +185,7 @@ export function renderDocument(
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${title}</title>
     <meta name="description" content="${page.description}" />
-    <meta name="theme-color" content="#0e0e10" />
+    <meta name="theme-color" content="#303b32" />
     ${noindex ? html`<meta name="robots" content="noindex" />` : null}
     ${canonical ? html`<link rel="canonical" href="${canonical}" />` : null}
     <meta property="og:type" content="website" />

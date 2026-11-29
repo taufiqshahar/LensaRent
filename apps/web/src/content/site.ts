@@ -47,6 +47,18 @@ export const specs = [
   },
 ];
 
+/**
+ * Headline figures for the hero call-outs and the product panel. Same source as `specs`
+ * (DJI's official sheet, checked 29 Nov 2026): 1-inch main sensor, 3x optical tele,
+ * 4K/240fps slow motion on the wide lens, D-Log 2 up to 17 stops.
+ */
+export const highlights = [
+  { figure: "1″", label: "sensor kamera utama" },
+  { figure: "3×", label: "zum optik, kamera tele" },
+  { figure: "4K/240", label: "gerak perlahan" },
+  { figure: "17 stop", label: "julat dinamik, D-Log 2" },
+] as const;
+
 /** v2.1 §1 (confirmed by the owner): the base set is 10 pieces. */
 export const kitPieces = 10;
 

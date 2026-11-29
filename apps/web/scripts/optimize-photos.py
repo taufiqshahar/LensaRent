@@ -45,8 +45,10 @@ def main() -> int:
             continue
         slot = original.stem
         with Image.open(original) as image:
-            # Respect the camera's orientation flag, then forget all metadata.
-            image = ImageOps.exif_transpose(image).convert("RGB")
+            # Respect the camera's orientation flag, then forget all metadata. A cut-out
+            # (PNG with transparency, see cutout.py) keeps its alpha channel.
+            mode = "RGBA" if "A" in image.getbands() else "RGB"
+            image = ImageOps.exif_transpose(image).convert(mode)
             widths = []
             for width in WIDTHS:
                 # Never upscale; a smaller original gets its own width as the largest size.
@@ -55,7 +57,7 @@ def main() -> int:
                     break
                 height = round(image.height * target / image.width)
                 resized = image.resize((target, height), Image.LANCZOS)
-                clean = Image.new("RGB", resized.size)
+                clean = Image.new(mode, resized.size)
                 clean.paste(resized)
                 clean.save(out / f"{slot}-{target}.webp", "WEBP", quality=QUALITY, method=6)
                 widths.append(target)

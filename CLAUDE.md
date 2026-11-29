@@ -112,6 +112,10 @@ Locally the admin is `ACCESS_DEV_EMAIL` (wrangler.toml); deployed, it is Cloudfl
   with `--credit <maker>` so it is labelled (ADR-029). The only exception is the lens filter
   slot, an AI-retouched image labelled `--credit "ilustrasi AI"` (ADR-030); never add another
   generated product image without the owner's decision. A missing photo is a draft. No inline `style` attributes: the CSP blocks them (a test checks).
+- Brand: moss green identity (ADR-031). Use the tokens in `styles.css` (`--moss`, `--forest`,
+  `--ivory`, `--beige`, `--gold`, …), never a raw colour; gold is for dark sections and
+  hairlines only. Orange and WhatsApp green are retired (a render test fails if they return).
+  Cut-outs for dark sections come from `scripts/cutout.py`.
 - Test fixtures must not look like real credentials: build PEM blocks with `fakePem()`
   and keep fake tokens short and low-entropy. `.gitleaksignore` is only for findings
   confirmed to be fake.

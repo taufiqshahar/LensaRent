@@ -26,8 +26,8 @@
   },
   "hero-pocket4p": {
     "credit": "DJI",
-    "ratio": [1280, 1600],
-    "widths": [480, 960, 1280]
+    "ratio": [502, 1499],
+    "widths": [480, 502]
   },
   "kit-standard": {
     "credit": "DJI",
