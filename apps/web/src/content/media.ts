@@ -33,7 +33,7 @@ export const PHOTO_SLOTS = {
     ratio: [4, 5],
   },
   "kit-standard": {
-    alt: "Set asas Standard Combo LensaRent disusun rata: kamera, handle, fill light, strap, kabel, pouch dan hard case",
+    alt: "Set Standard Combo DJI Osmo Pocket 4P disusun rata: kamera, fill light, handle, kabel USB-C, wrist strap dan pouch",
     brief: "Flat lay kesemua 10 keping set asas di atas permukaan neutral (landskap).",
     ratio: [3, 2],
   },
@@ -43,7 +43,7 @@ export const PHOTO_SLOTS = {
     ratio: [1, 1],
   },
   "addon-lens-filter": {
-    alt: "Penapis CPL dan VND 2-32 bersama Magnetic Filter Base",
+    alt: "Penapis CPL dipegang sebelum dipasang pada kamera DJI Osmo Pocket 4P",
     brief: "Dua penapis lens dan magnetic base, dekat (segi empat sama).",
     ratio: [1, 1],
   },

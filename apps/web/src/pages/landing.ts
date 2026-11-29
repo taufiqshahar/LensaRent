@@ -233,7 +233,7 @@ function inTheBoxSection(): SafeHtml {
       <div class="gallery">
         <figure>
           ${photo("detail-gimbal", { sizes: "(min-width: 48rem) 40rem, 92vw" })}
-          <figcaption>Gimbal tiga paksi dan skrin.</figcaption>
+          <figcaption>Gimbal tiga paksi dengan kamera 1 inci dan kamera 3x.</figcaption>
         </figure>
         <figure>
           ${photo("detail-hardcase", { sizes: "(min-width: 48rem) 28rem, 92vw" })}
@@ -247,7 +247,9 @@ function inTheBoxSection(): SafeHtml {
         </figure>
         <figure>
           ${photo("addon-lens-filter", { sizes: "(min-width: 48rem) 28rem, 92vw" })}
-          <figcaption>Add-on lens filter: CPL dan VND 2-32.</figcaption>
+          <figcaption>
+            Add-on lens filter: CPL (dalam gambar) atau VND 2-32, dipasang melalui magnetic base.
+          </figcaption>
         </figure>
       </div>
       <div class="kit-columns">

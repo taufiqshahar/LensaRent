@@ -1,4 +1,7 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { PHOTO_SLOTS } from "../src/content/media.ts";
 import { pages } from "../src/pages/index.ts";
 import { collectedDrafts } from "../src/render/drafts.ts";
 import { escapeHtml, html, trusted } from "../src/render/html.ts";
@@ -166,8 +169,18 @@ describe("landing page (redesign)", () => {
   });
 
   it("treats missing product photos as drafts, so production cannot ship without them", () => {
+    const manifestPath = resolve(process.cwd(), "public/images/manifest.json");
+    const supplied = existsSync(manifestPath)
+      ? Object.keys(JSON.parse(readFileSync(manifestPath, "utf8")) as object)
+      : [];
     landing();
-    expect(collectedDrafts().some((label) => label.startsWith("Foto produk sebenar"))).toBe(true);
+    const photoDrafts = collectedDrafts().filter((label) =>
+      label.startsWith("Foto produk sebenar"),
+    );
+    for (const slot of Object.keys(PHOTO_SLOTS)) {
+      const isDraft = photoDrafts.some((label) => label.includes(slot));
+      expect(isDraft, slot).toBe(!supplied.includes(slot));
+    }
   });
 
   it("labels other people's images and never calls them our own kit (ADR-029)", () => {

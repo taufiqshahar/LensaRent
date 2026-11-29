@@ -644,7 +644,7 @@ pengawal hantar berganda. Server tetap menyemak semuanya (`planBooking`, kunci D
 **Tiada gaya sebaris.** CSP `style-src 'self'` menyekat atribut `style`; ujian render gagal
 jika mana-mana halaman menggunakannya.
 
-## ADR-029 — Gambar rasmi pengeluar (DJI, LionShield) untuk slot yang sepadan ✅ (2 foto sendiri ⏳)
+## ADR-029 — Gambar rasmi pengeluar (DJI, LionShield) untuk slot yang sepadan ✅
 
 Keputusan pemilik (29 Nov 2026): guna gambar rasmi DJI bagi slot yang menunjukkan model dan
 aksesori yang **sama** dengan kit LensaRent, kerana unit itu dibeli dan disewakan, bukan
@@ -662,9 +662,12 @@ lain.
 kapsyen menyatakannya). Pemilik kemudian menghantar gambar Shopee LionShield (29 Nov):
 `detail-hardcase` = gambar case terbuka LionShield, dilabel "Gambar: LionShield"; garisan
 anotasi merah penjual dibuang (produk tidak diubah; cincin merah butang rakam kamera
-dikekalkan). Gambar penapis daripada penjual itu terlalu kecil dan ditindih anak panah, jadi
-`addon-lens-filter` dan `kit-standard` (10 keping termasuk hard case) kekal draf sehingga
-pemilik mengambil gambar sendiri.
+dikekalkan). Kemudian (29 Nov): `kit-standard` = flat lay rasmi DJI Standard Combo 4P (hard
+case LionShield tiada dalam gambar; senarai kit menyatakannya) dan `addon-lens-filter` =
+penapis CPL LionShield dipegang di depan kamera (dipotong daripada banner; teks iklan
+dibuang dengan memotong, bukan menyunting). Gambar Osmo Pocket **4** (satu lensa, dengan
+gimbal clamp) ditolak kerana itu model lain; banner enam penapis ditolak kerana memaparkan
+penapis yang tidak disewakan (UV, ND, Mist, Diffusion). Kesemua enam slot kini ada gambar.
 
 **Kemudian.** Gantikan dengan foto kit sendiri apabila ada: lebih dipercayai pelanggan dan
 menghapuskan risiko hak cipta. Jalankan skrip tanpa `--credit` dan label hilang sendiri.
