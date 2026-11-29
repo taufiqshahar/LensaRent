@@ -163,13 +163,14 @@ function priceAddOns(
 }
 
 /**
- * The most a late return can cost per 24 hours: the one-day rental price plus the per-day
- * price of the booking's add-ons ("kadar sewa sehari", business update v2.1 §4 — TO CONFIRM).
+ * The most a late return can cost per 24 hours: the one-day rental price of the base set
+ * ("kadar sewa sehari", business update v2.1 §4). Confirmed by the owner on 29 Nov 2026:
+ * RM49 only — add-ons are not added to the cap (ADR-032).
  */
-export function dailyChargeSen(pricing: PricingSettings, lines: readonly AddOnLine[]): Sen {
+export function lateFeeCapSen(pricing: PricingSettings): Sen {
   const oneDay = pricing.fixedPrices[0]?.priceSen;
   if (oneDay === undefined) throw new DomainError("INVALID_SETTINGS", "no one-day price");
-  return sumSen([oneDay, ...lines.map((line) => line.perDaySen)]);
+  return oneDay;
 }
 
 function meetupFeeSen(locationId: string, locations: readonly MeetupLocation[]): Sen {

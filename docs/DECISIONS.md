@@ -594,7 +594,7 @@ peraturan lifecycle R2 (cadangan: padam selepas 90 hari). Prosedur: `RUNBOOK_MAN
 
 ---
 
-## ADR-027 — Kemas kini bisnes v2.1 ✅ (caj lewat ⏳)
+## ADR-027 — Kemas kini bisnes v2.1 ✅
 
 Sumber: `docs/BUSINESS_UPDATE_v2.1.md` (28 Nov 2026), mengatasi master prompt jika bercanggah.
 Dokumen itu menyebut Firestore; di sini `settings/*` bermaksud `DEFAULT_SETTINGS` dalam kod
@@ -604,7 +604,7 @@ ditambah baris `settings` D1 untuk kunci admin-editable (ADR-020).
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Harga          | 4900 / 8000 / 11000, kemudian 3500 × hari (Standard Combo + hard case)                                                                                                                                                                                  |
 | Add-on         | Model baharu `perDaySen` × `rentalDays`; `options` (pilih ≥ 1, harga sama) dan `included` (percuma). Permintaan: `{ code, options }`, tiada `qty`. Lejar: satu `ADD_ON` setiap add-on, `note` = kod, lens dan hari (ganti `meta.addOnKey`/`meta.days`). |
-| Caj lewat      | Had 24 jam = `dailyChargeSen` (harga 1 hari + add-on sehari), disnapshot dalam `bookings.add_ons` semasa hold. **PERLU SAHKAN DENGAN TAUFIQ.**                                                                                                          |
+| Caj lewat      | _(Dipinda oleh ADR-032.)_ Had 24 jam = `lateFeeCapSen` (harga 1 hari set asas sahaja, RM49), disnapshot dalam `bookings.add_ons` semasa hold.                                                                                                           |
 | WhatsApp       | +60 11-1302 4833; nombor lama dibuang (ujian `legacyValues.test.ts` menghalangnya kembali).                                                                                                                                                             |
 | Jenama         | _(Digantikan oleh ADR-031: hijau lumut.)_ Oren `#FF6B2C`, hijau WhatsApp `#25D366`. Kedua-duanya terlalu cerah untuk teks putih (2.8:1, 2:1), jadi butang guna teks gelap; teks oren guna `#B3420F` (5.7:1).                                            |
 | Retention foto | `retention.photoHours` = 24: dipadam 24 jam selepas tempahan ditutup (deposit selesai). Tempahan `disputed` menyimpannya sehingga selesai — kemudian dipadam 24 jam selepas ditutup (mengikut kontrak "sehingga selesai").                              |
@@ -632,7 +632,7 @@ tidak boleh dilancarkan dengan bingkai kosong. Satu gambar suasana dijana AI (kr
 ElevenLabs pemilik habis selepas satu gambar), tanpa orang/kamera; huruf rekaan dipotong.
 
 **Kepercayaan.** Hanya fakta operasi sebenar: senarai semak + foto keadaan (diwajibkan oleh
-sistem), deposit DuitNow, MyKad tidak disimpan, CHIP, polisi bertulis, WhatsApp pemilik.
+sistem), deposit DuitNow, MyKad tidak disimpan (dipinda ADR-032), CHIP, polisi bertulis, WhatsApp pemilik.
 Tiada ulasan, bintang, jaminan atau insurans rekaan; laman menyatakan belum ada ulasan.
 
 **Tempahan.** Kalendar sendiri (`src/calendar.ts`) menggantikan input tarikh: hanya hari
@@ -722,6 +722,31 @@ gagal jika warna lama kembali dalam CSS, favicon atau mana-mana halaman.
 **Tidak berubah.** Logik tempahan, harga, API, pangkalan data dan laluan. Disahkan dengan ujian
 penuh dan semakan pelayar (kalendar, prefill add-on, sebut harga, hantar tahanan, kalkulator).
 
+## ADR-032 — Selaras dengan Perjanjian Sewaan pemilik (MyKad, caj lewat, perlindungan) ✅
+
+Pemilik menghantar Perjanjian Sewaan (Terma dan Syarat, muka surat 3–5) pada 29 Nov 2026.
+Jadual 1 sama dengan sistem: set asas 10 item, Vlog Combo 14 item, dan kesemua 16 nilai ganti
+sepadan dengan `settings/replacementValues`. Tiga keputusan pemilik:
+
+1. **MyKad — gambar diambil (pilihan B).** Gambar MyKad depan dan belakang (bertanda
+   "SALINAN UNTUK SEWAAN KAMERA LensaRent SAHAJA — [TARIKH]") dan gambar penyewa memegang
+   peralatan ialah syarat wajib sewaan. MyKad asal tidak ditahan. Gambar ini diambil dan
+   disimpan **oleh pemilik, di luar sistem**, dan dimusnahkan sejurus deposit dipulangkan
+   tanpa pertikaian. Sistem kekal: hanya 4 digit terakhir, pengesah dan masa; tiada muat naik
+   MyKad (peraturan 12). Laman (langkah, kepercayaan, FAQ, panduan, terma §2, notis privasi)
+   dan emel pengesahan kini menyatakan amalan sebenar; janji lama "tiada salinan atau gambar
+   MyKad" dibuang. Risiko: tanggungjawab PDPA lebih berat (keselamatan dan pemusnahan salinan
+   adalah tanggungjawab pemilik); runbook menetapkan cara menyimpannya.
+2. **Had caj lewat = RM49 sahaja** (kadar sewa sehari set asas), add-on tidak ditambah.
+   `dailyChargeSen` diganti `lateFeeCapSen(pricing)`; snapshot tempahan baharu menyimpan
+   `lateFeeCapSen`. Tempahan lama (data ujian staging sahaja) jatuh kepada harga 1 hari semasa.
+3. **Tiada DJI Care / pelan perlindungan pengeluar.** Laman tidak pernah menyebutnya; frasa itu
+   perlu dibuang daripada klausa B5 PDF pemilik.
+
+Pindaan yang dicadangkan kepada PDF pemilik (bukan dalam repo): B5 buang "yuran penggantian di
+bawah pelan perlindungan pengeluar"; B7 tambah tempoh ihsan 30 minit dan nyatakan had "RM49";
+notis privasi versi Inggeris (PDPA s.7(3)); warna tajuk ikut jenama hijau lumut (ADR-031).
+
 ---
 
 ## Dependency & justifikasi
@@ -777,9 +802,9 @@ Semua ini nilai dalam `settings/*` (boleh diubah tanpa deploy), ditanda `TO CONF
 1. ✅ **Jadual slot serahan** — disahkan 28 Nov 2026: setiap hari 21:00–22:00, semua lokasi, ambil & pulang.
 2. ✅ **Add-on** — v2.1: dicaj setiap hari; lens filter satu harga untuk CPL/VND/kedua-dua.
 3. **`holdMinutes`** — 15 minit (tiada nilai dalam master prompt).
-4. **Had caj lewat 24 jam** — **PERLU SAHKAN DENGAN TAUFIQ** (v2.1 §4): had = harga 1 hari +
-   add-on sehari yang dipilih (set asas = RM49). Dengan RM15 × 4 blok = RM60, had ini
-   **terpakai** untuk set asas sahaja (24 jam lewat = RM49, bukan RM60).
+4. ✅ **Had caj lewat 24 jam** — disahkan 29 Nov 2026 (ADR-032): had = harga 1 hari set asas
+   **sahaja** (RM49), add-on tidak ditambah. Dengan RM15 × 4 blok = RM60, had ini terpakai
+   (24 jam lewat = RM49, bukan RM60).
 5. **Buffer peak** — 24 jam terpakai apabila _tarikh pemulangan_ jatuh dalam `peakPeriods`.
    ✅ Buffer biasa disahkan **2 jam** (28 Nov 2026): pulangan 22:00 selesai sebelum tengah
    malam, jadi pelanggan seterusnya boleh ambil malam berikutnya. (12 jam akan mengunci hari

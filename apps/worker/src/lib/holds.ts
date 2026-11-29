@@ -1,5 +1,5 @@
 import type { AllSettings, BookingPlan, CustomerTier, HoldRequest } from "@lensarent/shared";
-import { REF_CODE_ALPHABET, addMinutes, dailyChargeSen, formatRM } from "@lensarent/shared";
+import { REF_CODE_ALPHABET, addMinutes, formatRM, lateFeeCapSen } from "@lensarent/shared";
 import { acquireDayLocks, releaseBookingLocksStatement } from "./availabilityLocks";
 import type { Actor, BookingRow } from "./bookings";
 import { prepareTransition, runTransition } from "./bookings";
@@ -152,7 +152,7 @@ export async function createHold(
           JSON.stringify({
             lines: plan.quote.addOnLines,
             included: plan.quote.includedItems,
-            dailyChargeSen: dailyChargeSen(settings.pricing, plan.quote.addOnLines),
+            lateFeeCapSen: lateFeeCapSen(settings.pricing),
           }),
           breakdown.rentalSen,
           breakdown.addOnsSen,

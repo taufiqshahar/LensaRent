@@ -67,8 +67,9 @@ Locally the admin is `ACCESS_DEV_EMAIL` (wrangler.toml); deployed, it is Cloudfl
    hard-code a price, deposit, slot or policy. Do not guess a business decision — ask.
 10. **No PII in logs.** Log `bookingId` / `refCode` only, through `createLogger`.
 11. **No `innerHTML`** (or `outerHTML` / `insertAdjacentHTML`) in `apps/web`.
-12. **Never store a MyKad image or full IC number.** Only the last 4 digits, who verified,
-    and when.
+12. **The system never stores a MyKad image or full IC number.** Only the last 4 digits, who
+    verified, and when. (The owner photographs the MyKad at handover outside the system and
+    destroys it after the deposit is returned — ADR-032; never add an upload for it.)
 13. **Secrets** live in Worker secrets / GitHub Secrets only. Nothing sensitive in the
     repo, in the database, or in the frontend bundle.
 14. **A batch is one transaction, but an UPDATE/DELETE matching no rows is not a failure.**

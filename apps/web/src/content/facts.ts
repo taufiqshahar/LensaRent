@@ -58,8 +58,8 @@ export const lateFee = {
   grace: settings.lateFee.graceMinutes,
   blockHours: settings.lateFee.blockHours,
   perBlock: rm(settings.lateFee.perBlockSen),
-  /** v2.1 §4 (TO CONFIRM): capped per 24 hours at the booking's daily rental charge. */
-  cap: `kadar sewa sehari tempahan anda (${rm(settings.pricing.fixedPrices[0]?.priceSen ?? 0)} untuk set asas, ditambah add-on yang dipilih)`,
+  /** v2.1 §4, confirmed (ADR-032): capped per 24 hours at the one-day base price only. */
+  cap: `${rm(settings.pricing.fixedPrices[0]?.priceSen ?? 0)} (kadar sewa sehari set asas)`,
 };
 
 export const policyVersions = settings.policyVersions;

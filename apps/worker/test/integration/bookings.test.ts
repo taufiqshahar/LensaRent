@@ -444,8 +444,9 @@ describe("POST /api/webhooks/chip", () => {
       "Lens filter (CPL + VND 2-32), 2 hari",
       "Deposit keselamatan RM100.00 (dipulangkan)",
     ]);
-    const snapshot = JSON.parse(String(row.add_ons)) as { dailyChargeSen: number };
-    expect(snapshot.dailyChargeSen).toBe(4900 + 1000 + 500);
+    // ADR-032: the late-fee cap is the one-day base price only, add-ons not included.
+    const snapshot = JSON.parse(String(row.add_ons)) as { lateFeeCapSen: number };
+    expect(snapshot.lateFeeCapSen).toBe(4900);
 
     chip.pay(purchase.id);
     await deliver(purchase.id);

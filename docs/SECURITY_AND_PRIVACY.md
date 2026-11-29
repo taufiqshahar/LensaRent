@@ -95,7 +95,10 @@ tiada PII yang ditanam sampai ke output.
 
 ## Privasi (PDPA)
 
-- **Tiada salinan atau foto MyKad, dan tiada nombor IC penuh.** Hanya 4 digit akhir (Fasa 2).
+- **Sistem tidak menyimpan salinan atau foto MyKad, atau nombor IC penuh.** Hanya 4 digit
+  akhir (Fasa 2). Keputusan pemilik (ADR-032): pemilik mengambil gambar MyKad (bertanda) dan
+  gambar penyewa semasa serahan, **di luar sistem**, dan memusnahkannya selepas deposit
+  dipulangkan; notis privasi menyatakannya. Runbook menetapkan cara menyimpannya.
 - ✅ Persetujuan borang direkod dengan versi notis privasi dan masa (dari pelayan).
 - ✅ IP tidak pernah disimpan mentah; telefon disimpan untuk dihubungi, dengan hash untuk
   had kadar.
@@ -104,7 +107,7 @@ tiada PII yang ditanam sampai ke output.
 - ⚠️ Tempoh simpanan rekod kewangan: **perlu disahkan dengan akauntan**.
 - Audit log merekod nama medan yang berubah, bukan nilainya.
 - ✅ Fasa 2: MyKad — 4 digit terakhir sahaja, dengan pengesah dan masa (CHECK dalam D1);
-  tiada salinan atau foto. Foto serahan ialah foto kamera, dalam R2 peribadi, dipadam
+  tiada salinan atau foto dalam sistem. Foto serahan dalam sistem ialah foto kamera, dalam R2 peribadi, dipadam
   `retention.photoDays` selepas tempahan ditutup (ADR-025).
 - ✅ Token status tempahan tidak disimpan; hanya SHA-256 (ADR-023). Paparan status tidak
   mengandungi nama, telefon atau emel.

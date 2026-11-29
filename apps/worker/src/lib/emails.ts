@@ -114,7 +114,7 @@ async function bookingContent(
           ]
             .filter((line) => line !== "")
             .join("\n"),
-          "Semasa serahan, sila bawa MyKad untuk pengesahan. Kami hanya mencatat 4 digit terakhir; tiada salinan atau gambar MyKad disimpan.",
+          "Semasa serahan, sila bawa MyKad. Kami mengambil gambarnya (bertanda untuk sewaan ini sahaja) dan gambar anda memegang kamera; MyKad asal tidak ditahan, dan gambar dimusnahkan sebaik deposit dipulangkan.",
         ],
         link: await statusLink(context, booking),
       };

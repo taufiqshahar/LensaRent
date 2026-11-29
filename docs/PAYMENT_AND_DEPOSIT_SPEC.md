@@ -119,8 +119,8 @@ tiada apa yang berubah.
 ## 5. Caj lewat
 
 `lateFeeSen` (shared): dikira dari tamat slot pulang; 30 minit tempoh ihsan; RM15 setiap
-blok 6 jam yang bermula; had setiap 24 jam = kadar sewa sehari tempahan (harga 1 hari +
-add-on sehari, disnapshot; PERLU SAHKAN, v2.1 §4). Ia **cadangan sahaja** — admin meluluskan
+blok 6 jam yang bermula; had setiap 24 jam = kadar sewa sehari set asas (RM49, tanpa add-on,
+disnapshot; disahkan ADR-032). Ia **cadangan sahaja** — admin meluluskan
 jumlah semasa `/settle`. Cron menandakan `overdue` selepas tempoh ihsan dan memaklumkan admin.
 
 ## 6. Risiko & perkara terbuka

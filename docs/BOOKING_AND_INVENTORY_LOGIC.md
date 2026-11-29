@@ -183,9 +183,9 @@ Contoh lewat pulang RM15 ditolak daripada deposit:
 
 - Tiada caj dalam grace 30 minit selepas `returnSlotEnd`. Selepas itu status → `overdue`.
 - Kelewatan dikira dari `returnSlotEnd` ⚠️. RM15 bagi setiap blok 6 jam yang dimulakan,
-  dihadkan kepada **kadar sewa sehari tempahan itu** bagi setiap 24 jam: harga 1 hari +
-  add-on sehari yang dipilih (`dailyChargeSen`, disnapshot semasa tempahan). Contoh: set
-  asas sahaja = RM49. **PERLU SAHKAN DENGAN TAUFIQ** (v2.1 §4).
+  dihadkan kepada **kadar sewa sehari set asas** bagi setiap 24 jam: harga 1 hari sahaja
+  (RM49), **tanpa** add-on (`lateFeeCapSen`, disnapshot semasa tempahan). ✅ Disahkan pemilik
+  29 Nov 2026 (ADR-032).
 - `lateFeeSen` hanya **cadangan**; admin mesti meluluskan sebelum ia menjadi entri
   `LATE_FEE`.
 

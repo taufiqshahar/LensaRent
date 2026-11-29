@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_SETTINGS } from "./defaultSettings";
 import type { QuoteInput, QuoteSettings } from "./pricing";
-import { dailyChargeSen, quote, rentalPriceSen } from "./pricing";
+import { lateFeeCapSen, quote, rentalPriceSen } from "./pricing";
 
 const settings: QuoteSettings = DEFAULT_SETTINGS;
 
@@ -165,18 +165,13 @@ describe("quote", () => {
     );
   });
 
-  describe("dailyChargeSen (late-fee cap)", () => {
-    it("is the one-day price plus the booking's add-ons per day", () => {
-      const lines = quote(
-        { ...baseInput, rentalDays: 2, addOns: [VLOG, BOTH] },
-        settings,
-      ).addOnLines;
-      expect(dailyChargeSen(settings.pricing, [])).toBe(4900);
-      expect(dailyChargeSen(settings.pricing, lines)).toBe(4900 + 1000 + 500);
+  describe("lateFeeCapSen (late-fee cap, ADR-032)", () => {
+    it("is the one-day price of the base set, whatever add-ons were booked", () => {
+      expect(lateFeeCapSen(settings.pricing)).toBe(4900);
     });
 
     it("needs a one-day price", () => {
-      expect(() => dailyChargeSen({ fixedPrices: [], dailyRateSen: 1 }, [])).toThrow(
+      expect(() => lateFeeCapSen({ fixedPrices: [], dailyRateSen: 1 })).toThrow(
         expect.objectContaining({ code: "INVALID_SETTINGS" }),
       );
     });

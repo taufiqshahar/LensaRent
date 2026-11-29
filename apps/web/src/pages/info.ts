@@ -55,7 +55,9 @@ export const termsPage: Page = {
           <h2>2. Kelayakan penyewa</h2>
           <p>
             Penyewa mesti berumur 18 tahun ke atas dan menunjukkan MyKad yang sah semasa serahan.
-            Kami berhak menolak sewaan tanpa memberi sebab.
+            Gambar MyKad (depan dan belakang) dan gambar penyewa memegang peralatan diambil semasa
+            serahan sebagai syarat sewaan; MyKad asal tidak ditahan (lihat
+            <a href="/privasi">notis privasi</a>). Kami berhak menolak sewaan tanpa memberi sebab.
           </p>
           <h2>3. Tempahan dan bayaran</h2>
           <p>
@@ -122,22 +124,28 @@ export const privacyPage: Page = {
               lokasi serahan, tambahan yang dipilih, jumlah bayaran dan rekod bayaran.
             </li>
             <li>
-              Semasa sewaan: empat digit terakhir nombor MyKad, siapa yang mengesahkannya dan bila.
-              Kami <strong>tidak</strong> menyimpan salinan atau foto MyKad dalam sistem digital.
+              Semasa serahan (syarat wajib sewaan): gambar MyKad anda, depan dan belakang, dengan
+              tanda “SALINAN UNTUK SEWAAN KAMERA ${brand} SAHAJA — [TARIKH]” pada gambar; gambar
+              anda memegang peralatan; dan empat digit terakhir nombor MyKad, siapa yang
+              mengesahkannya dan bila. <strong>MyKad asal tidak ditahan</strong>: kami hanya
+              melihatnya dan mengambil gambarnya di hadapan anda.
             </li>
             <li>
               Untuk keselamatan: alamat IP dan nombor telefon anda disimpan dalam bentuk hash (tidak
               boleh dibaca) untuk menghalang penyalahgunaan borang.
             </li>
             <li>
-              Gambar keadaan kamera semasa serahan dan pemulangan (bukan gambar anda atau MyKad
-              anda), sebagai bukti untuk urusan deposit.
+              Gambar dan video keadaan peralatan semasa serahan dan pemulangan, sebagai bukti untuk
+              urusan deposit.
             </li>
           </ul>
           <h2>Tujuan</h2>
           <p>
-            Untuk menjawab pertanyaan anda, mengurus tempahan dan sewaan, memulangkan deposit, dan
-            melindungi sistem kami daripada penyalahgunaan. Kami tidak menjual data anda.
+            Untuk menjawab pertanyaan anda, mengurus tempahan dan sewaan, mengesahkan identiti dan
+            mencegah penipuan, merekod bukti serahan dan pemulangan, memulangkan deposit,
+            menguruskan tuntutan atau pertikaian, membuat laporan kepada pihak berkuasa jika perlu,
+            dan melindungi sistem kami daripada penyalahgunaan. Kami tidak menjual data anda atau
+            berkongsinya untuk pemasaran.
           </p>
           <h2>Pendedahan dan lokasi data</h2>
           <p>
@@ -149,13 +157,20 @@ export const privacyPage: Page = {
             dan peringatan dihantar melalui Resend. Penyedia ini memproses data bagi pihak kami
             sahaja.
           </p>
+          <p>
+            Gambar MyKad dan gambar anda disimpan dengan selamat oleh pemilik ${brand} sahaja,
+            berasingan daripada sistem tempahan dalam talian, dan hanya didedahkan kepada polis,
+            tribunal, mahkamah atau peguam apabila perlu bagi tujuan di atas.
+          </p>
           <h2>Tempoh simpanan</h2>
           <p>
             Kami menyimpan data hanya selama perlu untuk tujuan di atas dan untuk rekod perakaunan
             yang dikehendaki undang-undang. Gambar serahan dipadam secara automatik
             ${settings.retention.photoHours} jam selepas deposit dipulangkan tanpa pertikaian; jika
-            ada pertikaian, gambar disimpan sehingga ia selesai. Rekod emel yang telah dihantar
-            dipadam selepas 90 hari.
+            ada pertikaian, gambar disimpan sehingga ia selesai. Gambar MyKad dan gambar anda
+            dimusnahkan sejurus deposit dipulangkan tanpa pertikaian; jika ada pertikaian, ia
+            disimpan sehingga pertikaian selesai. Rekod emel yang telah dihantar dipadam selepas 90
+            hari.
           </p>
           <h2>Hak anda</h2>
           <p>
@@ -256,7 +271,10 @@ export const guidePage: Page = {
       html`<h2>Sebelum hari ambil</h2>
         <ul>
           <li>Pastikan tempahan anda telah disahkan melalui WhatsApp.</li>
-          <li>Sediakan MyKad yang sah untuk pengesahan identiti.</li>
+          <li>
+            Sediakan MyKad yang sah. Semasa serahan kami mengambil gambarnya dan gambar anda
+            memegang kamera; MyKad asal tidak ditahan.
+          </li>
           <li>Bawa kad memori atau telefon untuk menyimpan rakaman jika perlu.</li>
         </ul>
         <h2>Semasa serahan</h2>

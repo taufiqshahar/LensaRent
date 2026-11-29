@@ -14,7 +14,12 @@ kemudian.
 | Semasa pulang | Muat naik ≥1 gambar; **Terima & periksa**; semak cadangan caj lewat; **Selesai & pulangkan deposit** (DuitNow), masukkan rujukan. |
 | 18:00         | Pelanggan esok menerima emel peringatan secara automatik.                                                                         |
 
-Jangan sekali-kali ambil gambar atau salinan MyKad. Hanya 4 digit terakhir.
+MyKad (ADR-032): ambil gambar MyKad depan dan belakang dengan tanda "SALINAN UNTUK SEWAAN
+KAMERA LensaRent SAHAJA — [TARIKH]", dan gambar penyewa memegang kamera, **di hadapan
+penyewa**; pulangkan MyKad asal serta-merta. Gambar ini **tidak** dimuat naik ke sistem
+(sistem hanya menyimpan 4 digit terakhir). Simpan dalam folder terkunci yang **tidak** disandar
+ke Google Photos/iCloud dan jangan hantar melalui WhatsApp. Padam sejurus deposit dipulangkan
+tanpa pertikaian; jika ada pertikaian, simpan sehingga selesai.
 
 ## Insiden
 

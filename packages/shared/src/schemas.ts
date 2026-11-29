@@ -162,7 +162,7 @@ const peakPeriodsSchema = z.object({
   ),
 });
 
-/** The cap per 24 hours is the booking's daily charge (`dailyChargeSen`), not a setting. */
+/** The cap per 24 hours is the one-day base price (`lateFeeCapSen`), not a setting. */
 const lateFeeSchema = z.object({
   graceMinutes: z.int().min(0).max(1440),
   blockHours: z.int().min(1).max(24),

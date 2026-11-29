@@ -75,8 +75,8 @@ export const DEFAULT_SETTINGS: AllSettings = {
   holdMinutes: { minutes: 15 },
   minLeadHours: { hours: 24 },
   maxRentalDays: { days: 7 },
-  // TO CONFIRM (v2.1 §4): RM15 per started 6 hours, capped per 24 hours at the booking's
-  // daily charge (one-day price + its add-ons per day) — see dailyChargeSen.
+  // v2.1 §4, confirmed 29 Nov 2026: RM15 per started 6 hours, capped per 24 hours at the
+  // one-day price of the base set (RM49), add-ons not included — see lateFeeCapSen.
   lateFee: { graceMinutes: 30, blockHours: 6, perBlockSen: 1500 },
   cancellation: { fullRefundAboveHours: 72, feeWindowFromHours: 24, feeSen: 3000 },
   policyVersions: { terms: "draf-0", privacy: "draf-0", rentalPolicy: "draf-0" },

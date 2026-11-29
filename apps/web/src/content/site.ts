@@ -101,7 +101,7 @@ export const steps = [
   },
   {
     title: "Ambil kamera",
-    text: `Jumpa kami di ${areaLine}. Bawa MyKad; kami catat 4 digit terakhir sahaja. Kita semak kit bersama-sama.`,
+    text: `Jumpa kami di ${areaLine}. Bawa MyKad: kami ambil gambarnya di hadapan anda dan terus memulangkannya. Kita semak kit bersama-sama.`,
   },
   {
     title: "Pulangkan",
@@ -148,8 +148,8 @@ export const trustPoints = [
     text: `Deposit ${deposit} dipegang sepanjang sewaan dan dipulangkan melalui DuitNow selepas pemeriksaan. Potongan hanya untuk caj lewat, kerosakan atau kehilangan, mengikut polisi bertulis.`,
   },
   {
-    title: "MyKad tidak disimpan",
-    text: "Kami menyemak MyKad secara bersemuka dan hanya merekod 4 digit terakhir. Tiada salinan atau gambar MyKad disimpan.",
+    title: "MyKad asal tidak ditahan",
+    text: "Kami hanya melihat MyKad dan mengambil gambarnya di hadapan anda, bertanda “untuk sewaan LensaRent sahaja”. Gambar itu dimusnahkan sebaik deposit dipulangkan.",
   },
   {
     title: "Bayaran melalui CHIP",
@@ -211,7 +211,7 @@ export const faqs: Faq[] = [
   {
     question: "Apakah dokumen yang perlu dibawa?",
     answer:
-      "MyKad yang sah untuk pengesahan identiti. Kami hanya merekod empat digit terakhir nombor IC; kami tidak menyimpan salinan MyKad.",
+      "MyKad yang sah. Semasa serahan kami mengambil gambar MyKad (depan dan belakang, bertanda untuk sewaan ini sahaja) dan gambar anda memegang kamera. MyKad asal tidak ditahan, dan gambar itu dimusnahkan sebaik deposit dipulangkan tanpa pertikaian.",
   },
   {
     question: "Bagaimana jika kamera rosak atau item hilang?",
