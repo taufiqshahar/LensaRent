@@ -9,6 +9,11 @@
     "ratio": [540, 675],
     "widths": [480, 540]
   },
+  "detail-hardcase": {
+    "credit": "LionShield",
+    "ratio": [672, 852],
+    "widths": [480, 672]
+  },
   "hero-pocket4p": {
     "credit": "DJI",
     "ratio": [1280, 1600],

@@ -644,14 +644,14 @@ pengawal hantar berganda. Server tetap menyemak semuanya (`planBooking`, kunci D
 **Tiada gaya sebaris.** CSP `style-src 'self'` menyekat atribut `style`; ujian render gagal
 jika mana-mana halaman menggunakannya.
 
-## ADR-029 — Gambar rasmi DJI untuk slot yang sepadan ✅ (3 foto sendiri ⏳)
+## ADR-029 — Gambar rasmi pengeluar (DJI, LionShield) untuk slot yang sepadan ✅ (2 foto sendiri ⏳)
 
 Keputusan pemilik (29 Nov 2026): guna gambar rasmi DJI bagi slot yang menunjukkan model dan
 aksesori yang **sama** dengan kit LensaRent, kerana unit itu dibeli dan disewakan, bukan
 ditiru. Risiko hak cipta telah diterangkan dan diterima oleh pemilik; kebenaran DJI belum
 diminta.
 
-**Syarat.** Gambar orang lain dilabel "Gambar: DJI" pada gambar itu sendiri; teks tidak lagi
+**Syarat.** Gambar orang lain dilabel "Gambar: <pengeluar>" pada gambar itu sendiri; teks tidak lagi
 menyebut "kit sebenar kami" (ujian render menyemaknya); alt menerangkan apa yang kelihatan,
 bukan pemilikan; tiada gambar dijana AI untuk produk; tiada gambar penjual lain (banner
 Shopee LionShield dengan logo kedai, "FAST DELIVERY", bendera) dan tiada gambar case jenama
@@ -659,9 +659,12 @@ lain.
 
 **Slot.** `hero-pocket4p` dan `detail-gimbal` dipotong daripada gambar kamera DJI;
 `addon-vlog-combo` = flat lay rasmi Vlog Combo (powerbank LionShield tiada dalam gambar, dan
-kapsyen menyatakannya). `kit-standard` (10 keping termasuk hard case LionShield),
-`detail-hardcase` dan `addon-lens-filter` tiada gambar rasmi yang sepadan, jadi kekal draf
-sehingga pemilik mengambil gambar sendiri (atau mendapat kebenaran LionShield).
+kapsyen menyatakannya). Pemilik kemudian menghantar gambar Shopee LionShield (29 Nov):
+`detail-hardcase` = gambar case terbuka LionShield, dilabel "Gambar: LionShield"; garisan
+anotasi merah penjual dibuang (produk tidak diubah; cincin merah butang rakam kamera
+dikekalkan). Gambar penapis daripada penjual itu terlalu kecil dan ditindih anak panah, jadi
+`addon-lens-filter` dan `kit-standard` (10 keping termasuk hard case) kekal draf sehingga
+pemilik mengambil gambar sendiri.
 
 **Kemudian.** Gantikan dengan foto kit sendiri apabila ada: lebih dipercayai pelanggan dan
 menghapuskan risiko hak cipta. Jalankan skrip tanpa `--credit` dan label hilang sendiri.

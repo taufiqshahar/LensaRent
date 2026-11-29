@@ -218,7 +218,7 @@ function inTheBoxSection(): SafeHtml {
   const photoNote =
     credits.length === 0
       ? "Gambar di bawah ialah kit sebenar kami."
-      : `Gambar bertanda “Gambar: ${credits.join(", ")}” ialah gambar rasmi pengeluar bagi model dan aksesori yang sama; senarai di bawah ialah isi sebenar kit kami.`;
+      : `Gambar bertanda “Gambar: …” ialah gambar rasmi pengeluar (${credits.join(", ")}) bagi model dan aksesori yang sama; senarai di bawah ialah isi sebenar kit kami.`;
   return html`<section class="section" aria-labelledby="kit-title" id="kit">
     <div class="container">
       <div class="section-head">

@@ -5,10 +5,10 @@ staging memaparkan bingkai "Foto sebenar akan datang", dan **build production di
 (setiap slot dikira draf). Ini disengajakan: gambar ialah janji tentang apa yang pelanggan
 terima, jadi kami tidak menggunakan gambar rekaan (AI) untuk produk.
 
-**Status (29 Nov 2026, ADR-029):** pemilik memilih gambar rasmi DJI untuk slot yang isinya
-sama dengan kit: `hero-pocket4p`, `detail-gimbal`, `addon-vlog-combo`. Gambar ini dilabel
-"Gambar: DJI" di laman. **Masih perlu foto sendiri:** `kit-standard`, `detail-hardcase`,
-`addon-lens-filter` (tiada gambar rasmi yang sepadan dengan hard case LionShield dan penapis).
+**Status (29 Nov 2026, ADR-029):** pemilik memilih gambar rasmi pengeluar untuk slot yang
+isinya sama dengan kit: `hero-pocket4p`, `detail-gimbal`, `addon-vlog-combo` (DJI) dan
+`detail-hardcase` (LionShield). Gambar ini dilabel "Gambar: DJI" / "Gambar: LionShield" di
+laman. **Masih perlu foto sendiri:** `kit-standard` dan `addon-lens-filter`.
 
 ## Enam foto yang diperlukan
 
@@ -37,7 +37,7 @@ Hantar foto asal (resolusi penuh) kepada pembangun, atau jalankan sendiri:
 python3 apps/web/scripts/optimize-photos.py <folder-foto-asal>
 ```
 
-Untuk gambar pengeluar, tambah `--credit DJI` supaya laman melabelkannya. Skrip ini
+Untuk gambar pengeluar, tambah `--credit DJI` (atau `--credit LionShield`) supaya laman melabelkannya. Skrip ini
 menghasilkan WebP dalam 3 saiz di `apps/web/public/images/` dan **membuang data
 EXIF/GPS** (lokasi tempat gambar diambil). Kemudian deploy seperti biasa.
 

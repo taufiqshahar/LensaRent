@@ -7,8 +7,8 @@ import { html } from "../render/html";
 /**
  * Photography. Product images are REAL photos, never generated: a picture is a promise
  * about what the customer receives. A slot holds either the owner's own photo of the kit or,
- * by the owner's decision (ADR-029), DJI's official image of the same model and accessories;
- * DJI's images carry a visible "Gambar: DJI" label and the copy never calls them our own kit.
+ * by the owner's decision (ADR-029), the maker's official image (DJI, LionShield) of the same
+ * item; those carry a visible "Gambar: <maker>" label and the copy never calls them our own kit.
  * Until a slot has a photo, the page shows a labelled frame and the slot counts as a draft,
  * so a production build is refused (see render/drafts.ts).
  *
@@ -53,7 +53,7 @@ export const PHOTO_SLOTS = {
     ratio: [4, 5],
   },
   "detail-hardcase": {
-    alt: "Hard case LionShield terbuka dengan kamera di dalamnya",
+    alt: "Hard case LionShield terbuka di tangan, dengan kamera dan dua slot kad SD di dalamnya",
     brief: "Hard case terbuka, kamera di dalam, strap kelihatan (potret).",
     ratio: [4, 5],
   },
