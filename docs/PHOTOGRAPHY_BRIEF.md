@@ -7,8 +7,9 @@ terima, jadi kami tidak menggunakan gambar rekaan (AI) untuk produk.
 
 **Status (29 Nov 2026, ADR-029):** pemilik memilih gambar rasmi pengeluar untuk slot yang
 isinya sama dengan kit: `hero-pocket4p`, `detail-gimbal`, `addon-vlog-combo`, `kit-standard`
-(DJI) dan `detail-hardcase`, `addon-lens-filter` (LionShield). Gambar ini dilabel "Gambar: DJI"
-/ "Gambar: LionShield" di laman. Gantikan dengan foto kit sendiri bila ada (lebih dipercayai,
+(DJI) dan `detail-hardcase` (LionShield). Gambar ini dilabel "Gambar: DJI" / "Gambar:
+LionShield" di laman. `addon-lens-filter` ialah ilustrasi AI berdasarkan gambar LionShield,
+dilabel "Gambar: ilustrasi AI" (ADR-030). Gantikan dengan foto kit sendiri bila ada (lebih dipercayai,
 tiada risiko hak cipta): jalankan skrip tanpa `--credit`.
 
 ## Enam foto yang diperlukan

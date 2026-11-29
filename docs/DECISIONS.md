@@ -674,6 +674,18 @@ penapis yang tidak disewakan (UV, ND, Mist, Diffusion). Kesemua enam slot kini a
 **Kemudian.** Gantikan dengan foto kit sendiri apabila ada: lebih dipercayai pelanggan dan
 menghapuskan risiko hak cipta. Jalankan skrip tanpa `--credit` dan label hilang sendiri.
 
+## ADR-030 — Ilustrasi AI untuk slot lens filter ✅
+
+Keputusan pemilik (29 Nov 2026): gunakan versi gambar penapis LionShield yang dibersihkan AI
+(ElevenLabs, model `bytedance-seedream-5.5`), kerana "pelanggan kisah fungsi, bukan butiran
+lens". Pembangun menolak hasil itu dahulu kerana AI mengubah produk: tulisan "VND2-32" pada
+penapis menjadi "WIO5.32" dan panel belakang dilukis semula. Pemilik menerima perbezaan itu.
+
+**Syarat.** Gambar dilabel "Gambar: ilustrasi AI" (bukan "LionShield", kerana gambar itu
+bukan lagi gambar mereka); alt bermula dengan "Ilustrasi"; pengenalan bahagian "Isi kotak"
+menyatakan butiran kecil mungkin berbeza. Hanya slot `addon-lens-filter`. Gantikan dengan foto
+sendiri apabila ada (jalankan skrip tanpa `--credit`).
+
 ---
 
 ## Dependency & justifikasi

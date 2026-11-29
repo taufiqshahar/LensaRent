@@ -215,10 +215,20 @@ function inTheBoxSection(): SafeHtml {
   // Honest about whose pictures these are (ADR-029): DJI's images show the same model and
   // accessories, not our own units.
   const credits = photoCredits();
+  const makers = credits.filter((credit) => !credit.startsWith("ilustrasi"));
+  const illustrated = makers.length < credits.length;
   const photoNote =
     credits.length === 0
       ? "Gambar di bawah ialah kit sebenar kami."
-      : `Gambar bertanda “Gambar: …” ialah gambar rasmi pengeluar (${credits.join(", ")}) bagi model dan aksesori yang sama; senarai di bawah ialah isi sebenar kit kami.`;
+      : `${
+          makers.length > 0
+            ? `Gambar bertanda “Gambar: …” ialah gambar rasmi pengeluar (${makers.join(", ")}) bagi model dan aksesori yang sama. `
+            : ""
+        }${
+          illustrated
+            ? "Gambar bertanda “ilustrasi AI” ialah ilustrasi; butiran kecil seperti tulisan pada aksesori mungkin berbeza. "
+            : ""
+        }Senarai di bawah ialah isi sebenar kit kami.`;
   return html`<section class="section" aria-labelledby="kit-title" id="kit">
     <div class="container">
       <div class="section-head">

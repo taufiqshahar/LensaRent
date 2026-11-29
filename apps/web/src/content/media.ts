@@ -5,10 +5,11 @@ import type { SafeHtml } from "../render/html";
 import { html } from "../render/html";
 
 /**
- * Photography. Product images are REAL photos, never generated: a picture is a promise
- * about what the customer receives. A slot holds either the owner's own photo of the kit or,
- * by the owner's decision (ADR-029), the maker's official image (DJI, LionShield) of the same
- * item; those carry a visible "Gambar: <maker>" label and the copy never calls them our own kit.
+ * Photography. A picture is a promise about what the customer receives. A slot holds the
+ * owner's own photo of the kit or, by the owner's decision (ADR-029), the maker's official
+ * image (DJI, LionShield) of the same item; those carry a visible "Gambar: <maker>" label and
+ * the copy never calls them our own kit. One slot (addon-lens-filter) is an AI-retouched
+ * image, labelled "Gambar: ilustrasi AI", by the owner's decision (ADR-030).
  * Until a slot has a photo, the page shows a labelled frame and the slot counts as a draft,
  * so a production build is refused (see render/drafts.ts).
  *
@@ -43,7 +44,7 @@ export const PHOTO_SLOTS = {
     ratio: [1, 1],
   },
   "addon-lens-filter": {
-    alt: "Penapis VND 2-32 dipasang pada kamera DJI Osmo Pocket 4P, dengan magnetic filter base di sebelahnya",
+    alt: "Ilustrasi penapis VND dipasang pada kamera DJI Osmo Pocket 4P, dengan magnetic filter base di sebelahnya",
     brief: "Dua penapis lens dan magnetic base, dekat (segi empat sama).",
     ratio: [1, 1],
   },
