@@ -1,4 +1,3 @@
-import { draft } from "../render/drafts";
 import {
   addOnPrice,
   addOns,
@@ -23,11 +22,13 @@ import {
 export const areaLine = listBm(locationNames);
 
 /**
- * Specifications from launch coverage (Newsshooter, RedShark News, T3), not yet checked
- * against DJI's official sheet. TO CONFIRM against https://www.dji.com/my/osmo-pocket-4p/specs
- * and the actual unit before launch.
+ * Checked on 29 Nov 2026 against DJI's official spec sheet and FAQ
+ * (https://www.dji.com/uk/osmo-pocket-4p/specs and /faq; the /my pages redirect away):
+ * wide 1-inch CMOS, 20 mm, f/2.0; med-tele 1/1.28-inch CMOS, 60 mm, f/1.8 (1x/3x optical);
+ * slow motion 4K@240fps on the wide lens (200fps on the tele); pan/tilt/roll gimbal;
+ * D-Log 2 up to 17 stops of dynamic range (10-bit D-Log 2 at 1x only).
  */
-export const specs = draft("Spesifikasi Pocket 4P (sahkan dengan dji.com/my)", [
+export const specs = [
   {
     title: "Dua kamera",
     text: "Kamera utama sensor 1 inci (20 mm, f/2.0) dan kamera tele 1/1.28 inci (60 mm, f/1.8) dengan zum optik 3x.",
@@ -42,9 +43,9 @@ export const specs = draft("Spesifikasi Pocket 4P (sahkan dengan dji.com/my)", [
   },
   {
     title: "Warna untuk editing",
-    text: "Mod D-Log 2 dengan julat dinamik yang luas, sesuai jika anda mahu mewarna semula video.",
+    text: "Profil warna D-Log 2 dengan julat dinamik sehingga 17 stop, sesuai jika anda mahu mewarna semula video.",
   },
-]);
+];
 
 /** v2.1 §1 (confirmed by the owner): the base set is 10 pieces. */
 export const kitPieces = 10;

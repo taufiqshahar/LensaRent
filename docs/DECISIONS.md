@@ -697,21 +697,22 @@ had; jika perlu dikecilkan kemudian, `zod/mini` ialah pilihan.
 
 ## Sumber yang disahkan
 
-| Perkara                                                                        | Sumber                                                                                                     |
-| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| Semantik `commit` / `Precondition` / `batchWrite` / `exportDocuments`          | Dokumen discovery rasmi: `https://firestore.googleapis.com/$discovery/rest?version=v1`                     |
-| Konfigurasi static assets, `run_worker_first`, `ratelimits`, `triggers`        | `node_modules/wrangler/config-schema.json` (wrangler 4.160.0)                                              |
-| Sokongan fail `_headers`                                                       | Diuji di `wrangler dev`                                                                                    |
-| Keserasian `firebase-admin`                                                    | Percubaan langsung (ADR-001)                                                                               |
-| Atomicity dan tingkah laku perlumbaan                                          | Ujian emulator (ADR-002)                                                                                   |
-| `signInWithPassword`, `accounts:lookup`, `accounts:update`, `customAttributes` | Dokumen discovery rasmi: `https://identitytoolkit.googleapis.com/$discovery/rest?version=v1`               |
-| JWKS ID token Firebase                                                         | `https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com` (diambil, 200) |
-| Polisi TTL dalam `fieldOverrides`                                              | Validator `firebase-tools` sendiri (`FirestoreApi.validateSpec`)                                           |
-| Kunci ujian Turnstile (`1x00000000000000000000AA` dsb.)                        | Kunci ujian yang didokumenkan Cloudflare; **siteverify tidak dapat dicapai dari sesi ini**                 |
-| CHIP: purchases, `due_strict`, callback, `X-Signature`, `/public_key/`, cancel | `docs.chip-in.asia` + spesifikasi OpenAPI (dibaca 18 Nov 2026)                                             |
-| D1 `batch` = satu transaksi; Time Travel; `d1 export`                          | `developers.cloudflare.com/d1` (dibaca 18 Nov 2026); eksport/pulih diuji tempatan                          |
-| Resend `POST /emails`, `Idempotency-Key`                                       | `resend.com/docs/api-reference` (dibaca 18 Nov 2026)                                                       |
-| D1 menolak `PRAGMA integrity_check` (`SQLITE_AUTH`), membenarkan `quick_check` | Percubaan langsung                                                                                         |
+| Perkara                                                                            | Sumber                                                                                                     |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Semantik `commit` / `Precondition` / `batchWrite` / `exportDocuments`              | Dokumen discovery rasmi: `https://firestore.googleapis.com/$discovery/rest?version=v1`                     |
+| Konfigurasi static assets, `run_worker_first`, `ratelimits`, `triggers`            | `node_modules/wrangler/config-schema.json` (wrangler 4.160.0)                                              |
+| Sokongan fail `_headers`                                                           | Diuji di `wrangler dev`                                                                                    |
+| Keserasian `firebase-admin`                                                        | Percubaan langsung (ADR-001)                                                                               |
+| Atomicity dan tingkah laku perlumbaan                                              | Ujian emulator (ADR-002)                                                                                   |
+| `signInWithPassword`, `accounts:lookup`, `accounts:update`, `customAttributes`     | Dokumen discovery rasmi: `https://identitytoolkit.googleapis.com/$discovery/rest?version=v1`               |
+| JWKS ID token Firebase                                                             | `https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com` (diambil, 200) |
+| Polisi TTL dalam `fieldOverrides`                                                  | Validator `firebase-tools` sendiri (`FirestoreApi.validateSpec`)                                           |
+| Kunci ujian Turnstile (`1x00000000000000000000AA` dsb.)                            | Kunci ujian yang didokumenkan Cloudflare; **siteverify tidak dapat dicapai dari sesi ini**                 |
+| CHIP: purchases, `due_strict`, callback, `X-Signature`, `/public_key/`, cancel     | `docs.chip-in.asia` + spesifikasi OpenAPI (dibaca 18 Nov 2026)                                             |
+| D1 `batch` = satu transaksi; Time Travel; `d1 export`                              | `developers.cloudflare.com/d1` (dibaca 18 Nov 2026); eksport/pulih diuji tempatan                          |
+| Resend `POST /emails`, `Idempotency-Key`                                           | `resend.com/docs/api-reference` (dibaca 18 Nov 2026)                                                       |
+| D1 menolak `PRAGMA integrity_check` (`SQLITE_AUTH`), membenarkan `quick_check`     | Percubaan langsung                                                                                         |
+| Spesifikasi Pocket 4P di laman (sensor, lensa, 4K/240fps, gimbal, D-Log 2 17 stop) | `www.dji.com/uk/osmo-pocket-4p/specs` dan `/faq` (dibaca 29 Nov 2026; halaman `/my` dialih ke 404)         |
 
 Fasa 2: hos `docs.chip-in.asia`, `developers.cloudflare.com` dan `resend.com` dibenarkan
 dalam environment sesi, dan dokumentasi dibaca terus.

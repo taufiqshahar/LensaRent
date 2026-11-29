@@ -128,7 +128,6 @@ describe("pages", () => {
     for (const page of pages) renderDocument(page, staging, () => true);
     expect(collectedDrafts()).toEqual(
       expect.arrayContaining([
-        expect.stringContaining("Spesifikasi"),
         expect.stringContaining("Maklumat perniagaan"),
         expect.stringContaining("Notis privasi"),
         expect.stringContaining("Terma"),
