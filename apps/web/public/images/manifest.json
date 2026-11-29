@@ -1,8 +1,8 @@
 {
   "addon-lens-filter": {
     "credit": "LionShield",
-    "ratio": [462, 444],
-    "widths": [462]
+    "ratio": [600, 600],
+    "widths": [480, 600]
   },
   "addon-vlog-combo": {
     "credit": "DJI",

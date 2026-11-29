@@ -664,8 +664,10 @@ kapsyen menyatakannya). Pemilik kemudian menghantar gambar Shopee LionShield (29
 anotasi merah penjual dibuang (produk tidak diubah; cincin merah butang rakam kamera
 dikekalkan). Kemudian (29 Nov): `kit-standard` = flat lay rasmi DJI Standard Combo 4P (hard
 case LionShield tiada dalam gambar; senarai kit menyatakannya) dan `addon-lens-filter` =
-penapis CPL LionShield dipegang di depan kamera (dipotong daripada banner; teks iklan
-dibuang dengan memotong, bukan menyunting). Gambar Osmo Pocket **4** (satu lensa, dengan
+penapis VND 2-32 LionShield pada kamera bersama magnetic base, dari banner penjual (dipotong;
+kapsyen merah "Magnetic Base" di atas latar putih dicat putih; produk tidak diubah). Gambar
+CPL dipegang tangan yang digunakan dahulu terlalu kabur dan berkesan gerakan, jadi diganti.
+Gambar kecil (< 800 px) dipaparkan dalam kad putih, tidak diregang selebar lajur. Gambar Osmo Pocket **4** (satu lensa, dengan
 gimbal clamp) ditolak kerana itu model lain; banner enam penapis ditolak kerana memaparkan
 penapis yang tidak disewakan (UV, ND, Mist, Diffusion). Kesemua enam slot kini ada gambar.
 

@@ -2096,3 +2096,15 @@ body.has-sticky-cta {
   font-size: 0.6875rem;
   letter-spacing: 0.02em;
 }
+
+.photo-credited--small {
+  padding: var(--space-4);
+  border-radius: 0.25rem;
+  background: #fff;
+}
+
+.photo-credited--small .photo {
+  max-width: 26rem;
+  margin-inline: auto;
+  background: #fff;
+}

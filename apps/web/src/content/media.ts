@@ -43,7 +43,7 @@ export const PHOTO_SLOTS = {
     ratio: [1, 1],
   },
   "addon-lens-filter": {
-    alt: "Penapis CPL dipegang sebelum dipasang pada kamera DJI Osmo Pocket 4P",
+    alt: "Penapis VND 2-32 dipasang pada kamera DJI Osmo Pocket 4P, dengan magnetic filter base di sebelahnya",
     brief: "Dua penapis lens dan magnetic base, dekat (segi empat sama).",
     ratio: [1, 1],
   },
@@ -108,8 +108,11 @@ export function photo(id: PhotoSlotId, options: PhotoOptions): SafeHtml {
       ${options.eager ? html`fetchpriority="high"` : null}
     />`;
     if (!entry.credit) return image;
-    // Someone else's image: say so on the picture itself, not only in small print.
-    return html`<div class="photo-credited">
+    // Someone else's image: say so on the picture itself, not only in small print. Makers'
+    // images taken from listings can be small; those sit on a white card instead of being
+    // stretched (and blurred) to the full column width.
+    const small = largest < 800 ? " photo-credited--small" : "";
+    return html`<div class="photo-credited${small}">
       ${image}<span class="photo__credit">Gambar: ${entry.credit}</span>
     </div>`;
   }

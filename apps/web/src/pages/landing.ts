@@ -248,7 +248,8 @@ function inTheBoxSection(): SafeHtml {
         <figure>
           ${photo("addon-lens-filter", { sizes: "(min-width: 48rem) 28rem, 92vw" })}
           <figcaption>
-            Add-on lens filter: CPL (dalam gambar) atau VND 2-32, dipasang melalui magnetic base.
+            Add-on lens filter: VND 2-32 (dalam gambar) atau CPL, dipasang pada magnetic base yang
+            disertakan.
           </figcaption>
         </figure>
       </div>
