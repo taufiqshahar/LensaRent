@@ -250,9 +250,13 @@ function inTheBoxSection(): SafeHtml {
           <figcaption>LionShield Hard Case — kamera dibawa dengan selamat.</figcaption>
         </figure>
         <figure>
-          ${photo("addon-vlog-combo", { sizes: "(min-width: 48rem) 28rem, 92vw" })}
+          <div class="duo">
+            ${photo("addon-vlog-combo", { sizes: "(min-width: 48rem) 19rem, 62vw" })}
+            ${photo("addon-powerbank", { sizes: "(min-width: 48rem) 9rem, 30vw" })}
+          </div>
           <figcaption>
-            Add-on Vlog Combo. Powerbank LionShield turut disertakan (tiada dalam gambar).
+            Add-on Vlog Combo + Powerbank: set Vlog Combo (kiri) dan LionShield Battery Handle
+            5000mAh (kanan).
           </figcaption>
         </figure>
         <figure>

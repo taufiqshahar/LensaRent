@@ -43,6 +43,11 @@ export const PHOTO_SLOTS = {
     brief: "Flat lay 14 keping Vlog Combo (segi empat sama).",
     ratio: [1, 1],
   },
+  "addon-powerbank": {
+    alt: "LionShield Portable Battery Handle 5000mAh (powerbank) untuk Osmo Pocket 4P",
+    brief: "Powerbank LionShield 5000mAh, latar kosong (potret).",
+    ratio: [2, 5],
+  },
   "addon-lens-filter": {
     alt: "Ilustrasi penapis VND dipasang pada kamera DJI Osmo Pocket 4P, dengan magnetic filter base di sebelahnya",
     brief: "Dua penapis lens dan magnetic base, dekat (segi empat sama).",

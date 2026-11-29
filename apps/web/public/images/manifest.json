@@ -4,6 +4,11 @@
     "ratio": [1200, 1200],
     "widths": [480, 960, 1200]
   },
+  "addon-powerbank": {
+    "credit": "LionShield",
+    "ratio": [240, 569],
+    "widths": [240]
+  },
   "addon-vlog-combo": {
     "credit": "DJI",
     "ratio": [1280, 1280],

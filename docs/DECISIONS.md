@@ -669,7 +669,9 @@ kapsyen merah "Magnetic Base" di atas latar putih dicat putih; produk tidak diub
 CPL dipegang tangan yang digunakan dahulu terlalu kabur dan berkesan gerakan, jadi diganti.
 Gambar kecil (< 800 px) dipaparkan dalam kad putih, tidak diregang selebar lajur. Gambar Osmo Pocket **4** (satu lensa, dengan
 gimbal clamp) ditolak kerana itu model lain; banner enam penapis ditolak kerana memaparkan
-penapis yang tidak disewakan (UV, ND, Mist, Diffusion). Kesemua enam slot kini ada gambar.
+penapis yang tidak disewakan (UV, ND, Mist, Diffusion). Kesemua enam slot kini ada gambar. Slot ketujuh `addon-powerbank` (29 Nov): LionShield Battery
+Handle 5000mAh, dipotong daripada banner Shopee mereka (produk sahaja, tanpa teks), dipaparkan
+di sebelah gambar Vlog Combo kerana add-on itu ialah "Vlog Combo + Powerbank".
 
 **Kemudian.** Gantikan dengan foto kit sendiri apabila ada: lebih dipercayai pelanggan dan
 menghapuskan risiko hak cipta. Jalankan skrip tanpa `--credit` dan label hilang sendiri.

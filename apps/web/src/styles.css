@@ -2108,3 +2108,28 @@ body.has-sticky-cta {
   margin-inline: auto;
   background: #fff;
 }
+
+/* Two pictures of one add-on, side by side (Vlog Combo + powerbank). */
+.duo {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-2);
+  align-items: stretch;
+}
+
+.duo > .photo-credited {
+  display: flex;
+  align-items: center;
+  border-radius: 0.25rem;
+  background: #fff;
+}
+
+.duo > .photo-credited--small {
+  padding: var(--space-2);
+}
+
+.duo .photo__credit {
+  right: 0.25rem;
+  bottom: 0.25rem;
+  font-size: 0.625rem;
+}
