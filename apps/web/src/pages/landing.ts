@@ -98,7 +98,7 @@ function hero(): SafeHtml {
         </div>
       </div>
       <ul class="facts" aria-label="Ringkasan">
-        <li><strong>${kitPieces} keping</strong><span>set asas lengkap</span></li>
+        <li><strong>${kitPieces} item</strong><span>set asas lengkap</span></li>
         <li>
           <strong>${handoverWindow}</strong
           ><span>${handoverEveryDay ? "serahan setiap hari" : "waktu serahan"}</span>
@@ -156,7 +156,7 @@ function packagesSection(): SafeHtml {
         ${
           vlog
             ? html`<li class="package">
-                <p class="package__type">Add-on · ${vlogComboPieces} keping</p>
+                <p class="package__type">Add-on · ${vlogComboPieces} item</p>
                 <h3>${vlog.name}</h3>
                 <p class="package__price">+${addOnPrice(vlog)}</p>
                 <p class="package__list">${addOnDetails[vlog.code] ?? ""}</p>
@@ -269,7 +269,7 @@ function inTheBoxSection(): SafeHtml {
       </div>
       <div class="kit-columns">
         <div>
-          <h3>Set asas · ${kitPieces} keping</h3>
+          <h3>Set asas · ${kitPieces} item</h3>
           <ul class="kit-list">
             ${kit.map((item) => html`<li>${item}</li>`)}
           </ul>
@@ -277,7 +277,7 @@ function inTheBoxSection(): SafeHtml {
         ${
           vlog
             ? html`<div>
-                <h3>${vlog.name} · ${vlogComboPieces} keping</h3>
+                <h3>${vlog.name} · ${vlogComboPieces} item</h3>
                 <p class="muted">${addOnDetails[vlog.code] ?? ""}</p>
               </div>`
             : null

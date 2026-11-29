@@ -66,8 +66,7 @@ export const kit = [
 
 /** What each add-on contains (v2.1 §2). Keyed by add-on code. */
 export const addOnDetails: Readonly<Record<string, string>> = {
-  VLOG_COMBO:
-    "Osmo FrameTap dengan holder strap, DJI Mic Mini 2 Transmitter dan aksesori mic, mini tripod, wrist strap tambahan, kabel FrameTap & mic, carrying bag, dan LionShield 5000mAh Battery Handle (powerbank). 14 keping.",
+  VLOG_COMBO: `Osmo FrameTap dengan holder strap, DJI Mic Mini 2 Transmitter dan aksesori mic, mini tripod, wrist strap tambahan, kabel FrameTap & mic, carrying bag, dan LionShield 5000mAh Battery Handle (powerbank). ${vlogComboPieces.toString()} item.`,
   LENS_FILTER:
     "Pilih CPL, VND 2-32 atau kedua-duanya — harga sama. Magnetic Filter Base disertakan tanpa caj.",
 };
@@ -106,7 +105,7 @@ export const reasons = [
   },
   {
     title: "Set lengkap, sedia guna",
-    text: "Set asas 10 keping termasuk hard case. Tambah Vlog Combo atau lens filter hanya bila perlu.",
+    text: `Set asas ${kitPieces.toString()} item termasuk hard case. Tambah Vlog Combo atau lens filter hanya bila perlu.`,
   },
   {
     title: "Harga telus",
@@ -174,7 +173,7 @@ export const faqs: Faq[] = [
   },
   {
     question: "Apa yang termasuk dalam setiap pakej?",
-    answer: `Set asas (Standard Combo + hard case) ada ${kitPieces.toString()} keping: ${kit.join(", ")}. ${addOns.map((item) => `${item.name} (${addOnPrice(item)}): ${addOnDetails[item.code] ?? ""}`).join(" ")}`,
+    answer: `Set asas (Standard Combo + hard case) ada ${kitPieces.toString()} item: ${kit.join(", ")}. ${addOns.map((item) => `${item.name} (${addOnPrice(item)}): ${addOnDetails[item.code] ?? ""}`).join(" ")}`,
   },
   {
     question: "Berapakah harga sewa?",

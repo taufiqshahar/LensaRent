@@ -35,12 +35,12 @@ export const PHOTO_SLOTS = {
   },
   "kit-standard": {
     alt: "Set Standard Combo DJI Osmo Pocket 4P disusun rata: kamera, fill light, handle, kabel USB-C, wrist strap dan pouch",
-    brief: "Flat lay kesemua 10 keping set asas di atas permukaan neutral (landskap).",
+    brief: "Flat lay kesemua 10 item set asas di atas permukaan neutral (landskap).",
     ratio: [3, 2],
   },
   "addon-vlog-combo": {
     alt: "Set Vlog Combo disusun rata: kamera, Osmo FrameTap, DJI Mic Mini 2, mini tripod, strap, kabel dan beg",
-    brief: "Flat lay 14 keping Vlog Combo (segi empat sama).",
+    brief: "Flat lay 14 item Vlog Combo (segi empat sama).",
     ratio: [1, 1],
   },
   "addon-powerbank": {

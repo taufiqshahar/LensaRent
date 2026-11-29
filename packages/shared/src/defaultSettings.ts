@@ -152,7 +152,7 @@ export const DEFAULT_SETTINGS: AllSettings = {
       },
       {
         code: "MIC_ACCESSORIES",
-        name: "Aksesori mic (5 keping)",
+        name: "Aksesori mic (5 item)",
         valueSen: 3000,
         group: "VLOG_COMBO",
         estimate: true,

@@ -14,14 +14,14 @@ tiada risiko hak cipta): jalankan skrip tanpa `--credit`.
 
 ## Enam foto yang diperlukan
 
-| Nama fail (slot)        | Apa yang dirakam                                              | Bentuk         |
-| ----------------------- | ------------------------------------------------------------- | -------------- |
-| `hero-pocket4p.jpg`     | Kamera Pocket 4P sebenar, latar gelap, cahaya sisi lembut     | Potret 4:5     |
-| `kit-standard.jpg`      | Flat lay kesemua 10 keping set asas di atas permukaan neutral | Landskap 3:2   |
-| `addon-vlog-combo.jpg`  | Flat lay 14 keping Vlog Combo                                 | Segi empat 1:1 |
-| `addon-lens-filter.jpg` | Penapis CPL, VND 2-32 dan Magnetic Filter Base, dekat         | Segi empat 1:1 |
-| `detail-gimbal.jpg`     | Close-up gimbal dan skrin unit sebenar                        | Potret 4:5     |
-| `detail-hardcase.jpg`   | Hard case terbuka, kamera di dalam, strap kelihatan           | Potret 4:5     |
+| Nama fail (slot)        | Apa yang dirakam                                            | Bentuk         |
+| ----------------------- | ----------------------------------------------------------- | -------------- |
+| `hero-pocket4p.jpg`     | Kamera Pocket 4P sebenar, latar gelap, cahaya sisi lembut   | Potret 4:5     |
+| `kit-standard.jpg`      | Flat lay kesemua 10 item set asas di atas permukaan neutral | Landskap 3:2   |
+| `addon-vlog-combo.jpg`  | Flat lay 14 item Vlog Combo                                 | Segi empat 1:1 |
+| `addon-lens-filter.jpg` | Penapis CPL, VND 2-32 dan Magnetic Filter Base, dekat       | Segi empat 1:1 |
+| `detail-gimbal.jpg`     | Close-up gimbal dan skrin unit sebenar                      | Potret 4:5     |
+| `detail-hardcase.jpg`   | Hard case terbuka, kamera di dalam, strap kelihatan         | Potret 4:5     |
 
 ## Tip merakam dengan telefon
 
