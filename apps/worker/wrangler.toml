@@ -61,8 +61,9 @@ simple = { limit = 20, period = 60 }
 # ── Staging ─────────────────────────────────────────────────────────────────────────────
 [env.staging]
 name = "lensarent-staging"
-# TODO(owner): route staging to a hostname on the real domain (e.g. staging.<domain>) and
-# put it behind Cloudflare Access; then set workers_dev = false.
+# Staging lives on the owner's domain (lensarent.com, a Cloudflare zone since 30 Nov 2026).
+# The workers.dev address stays reachable for now; some networks block *.workers.dev.
+routes = [{ pattern = "staging.lensarent.com", custom_domain = true }]
 
 # TODO(owner): the account has used the Workers Free limit of 5 cron triggers (other
 # projects). Staging runs WITHOUT the cron until the account is on Workers Paid: expired
@@ -91,7 +92,7 @@ simple = { limit = 20, period = 60 }
 
 [env.staging.vars]
 ENVIRONMENT = "staging"
-SITE_ORIGIN = "https://lensarent-staging.taufiqshaharuddin98.workers.dev"
+SITE_ORIGIN = "https://staging.lensarent.com"
 # Access application "LensaRent staging admin" (protects /admin and /api/admin). Not secret.
 ACCESS_TEAM_DOMAIN = "taufiqshaharuddin98.cloudflareaccess.com"
 ACCESS_AUD = "0315a1141f3712816365529f3cb2c7752a546b42698e3c7a33bb5fc3d04cc531"

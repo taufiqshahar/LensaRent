@@ -74,7 +74,7 @@ jobs:
       - name: Smoke test
         run: |
           if [ "$TARGET" = staging ]; then
-            url="https://lensarent-staging.taufiqshaharuddin98.workers.dev"
+            url="https://staging.lensarent.com"
             sleep 5
             curl -fsS "$url/api/health"
             curl -fsS -o /dev/null "$url/"
