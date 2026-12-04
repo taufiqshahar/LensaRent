@@ -76,12 +76,10 @@ database_name = "lensarent-staging"
 database_id = "7c3ced1e-3f4d-47d6-97fd-91c486be60e2"
 migrations_dir = "migrations"
 
-# TODO(owner): R2 is not enabled on the account yet. Until it is, staging runs without
-# photo storage (uploads answer PHOTOS_UNAVAILABLE). Then create the bucket and uncomment:
-#   wrangler r2 bucket create lensarent-photos-staging
-# [[env.staging.r2_buckets]]
-# binding = "PHOTOS"
-# bucket_name = "lensarent-photos-staging"
+# Handover photos: a private R2 bucket (created 4 Dec 2026, location hint APAC).
+[[env.staging.r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "lensarent-photos-staging"
 
 [[env.staging.ratelimits]]
 name = "RL_BURST"
