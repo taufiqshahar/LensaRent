@@ -65,12 +65,10 @@ name = "lensarent-staging"
 # The workers.dev address stays reachable for now; some networks block *.workers.dev.
 routes = [{ pattern = "staging.lensarent.com", custom_domain = true }]
 
-# TODO(owner): the account has used the Workers Free limit of 5 cron triggers (other
-# projects). Staging runs WITHOUT the cron until the account is on Workers Paid: expired
-# holds are not released automatically and queued emails are not sent. Restore with
-# crons = ["* * * * *"] after upgrading.
+# The account is on Workers Paid (4 Dec 2026): the one-minute cron runs every job
+# (holds, overdue, outbox, daily emails, cleanup, photos).
 [env.staging.triggers]
-crons = []
+crons = ["* * * * *"]
 
 [[env.staging.d1_databases]]
 binding = "DB"
