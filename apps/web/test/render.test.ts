@@ -144,7 +144,7 @@ describe("landing page (redesign)", () => {
     return renderDocument(page, staging, () => true);
   };
 
-  it("offers both cameras with their own prices, and the Nikon kit as a draft (ADR-033)", () => {
+  it("offers both cameras with their own prices, image and specs (ADR-033)", () => {
     const doc = landing();
     expect(doc).toContain('id="kamera-pocket-4p"');
     expect(doc).toContain('id="kamera-nikon-z50ii"');
@@ -152,8 +152,9 @@ describe("landing page (redesign)", () => {
     // Nikon rates: RM59 / RM110 / RM150, then RM45 a day.
     for (const price of ["RM59", "RM110", "RM150", "RM45 sehari"]) expect(doc).toContain(price);
     expect(doc).toContain('<option value="nikon-z50ii">Nikon Z50 II</option>');
-    expect(collectedDrafts().some((label) => label.startsWith("Isi set Nikon"))).toBe(true);
-    expect(collectedDrafts().some((label) => label.includes("camera-nikon-z50ii"))).toBe(true);
+    // Nikon's own image, labelled as theirs (ADR-029), and specs from nikon.com.
+    expect(doc).toContain("Gambar: Nikon");
+    expect(doc).toContain("20.9 MP");
   });
 
   it("has every section of the conversion journey, in order", () => {

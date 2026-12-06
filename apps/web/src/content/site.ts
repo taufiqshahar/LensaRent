@@ -77,17 +77,51 @@ export const kit = [
 ];
 
 /**
- * ADR-033: the Nikon Z50 II set, as bought (16-50mm kit bundle). NOT yet confirmed by the
- * owner: what goes in the bag is decided when the camera arrives, so the landing page
- * shows it through draft(). No specs are published until checked against nikon.com.
+ * ADR-033: the Nikon Z50 II set, as bought (16-50mm kit bundle). Confirmed by the owner on
+ * 6 Dec 2026 ("takda apa yg ditambah"); re-check against the box when the unit arrives.
+ * Nikon supplies the battery, strap and USB cable; the camera charges over USB.
  */
 export const nikonKit = [
   "Nikon Z50 II",
   "Kanta NIKKOR Z DX 16-50mm f/3.5-6.3 VR",
-  "2 bateri EN-EL25",
+  "2 bateri boleh cas semula",
   "Kad memori 64GB",
   "Beg bahu kecil",
   "Strap kamera, kabel USB dan penutup kanta",
+];
+
+/**
+ * Checked on 6 Dec 2026 against Nikon's official page
+ * (https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/): 20.9 MP DX (APS-C) CMOS,
+ * EXPEED 7; subject detection for 9 subject types; up to 30 fps with Pre-Release Capture;
+ * 4K UHD/60p (crop) and Full HD/120p; 3.2-in. vari-angle touch LCD; 2360k-dot OLED EVF;
+ * dedicated Picture Control button; 3.5 mm mic input and headphone jack; ~550 g with
+ * battery and card.
+ */
+export const nikonHighlights = [
+  { figure: "20.9 MP", label: "Sensor APS-C" },
+  { figure: "4K/60p", label: "Video" },
+  { figure: "30 fps", label: "Tangkapan pantas" },
+  { figure: "9", label: "Jenis subjek dikesan AF" },
+];
+
+export const nikonSpecs = [
+  {
+    title: "Sensor APS-C 20.9 MP",
+    text: "Sensor format DX dengan pemproses EXPEED 7 — gambar tajam dan bersih, termasuk dalam cahaya malap.",
+  },
+  {
+    title: "Autofokus pintar",
+    text: "Mengesan 9 jenis subjek (seperti orang, haiwan dan kenderaan) supaya fokus kekal pada subjek yang bergerak.",
+  },
+  {
+    title: "Video 4K/60p",
+    text: "Rakaman 4K/60p (crop) dan Full HD/120p untuk gerak perlahan, dengan input mikrofon 3.5 mm dan bicu fon kepala.",
+  },
+  {
+    title: "Mudah untuk vlog dan selfie",
+    text: "Skrin sentuh vari-angle 3.2 inci boleh dipusing ke hadapan, serta jejari elektronik (EVF) OLED untuk hari yang terik.",
+  },
 ];
 
 /** What each add-on contains (v2.1 §2). Keyed by add-on code. */

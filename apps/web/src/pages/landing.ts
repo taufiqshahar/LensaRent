@@ -33,7 +33,9 @@ import {
   kit,
   kitPieces,
   meetupNote,
+  nikonHighlights,
   nikonKit,
+  nikonSpecs,
   reasons,
   slotsNote,
   specs,
@@ -42,7 +44,6 @@ import {
   vlogComboPieces,
 } from "../content/site";
 import { addOnInputs } from "../render/addOnInputs";
-import { draft } from "../render/drafts";
 import type { SafeHtml } from "../render/html";
 import { html } from "../render/html";
 import type { BuildContext, Page } from "../render/layout";
@@ -248,13 +249,14 @@ function packagesSection(): SafeHtml {
   </section>`;
 }
 
-/** ADR-033: the second camera. Kit list and photo are drafts until the unit arrives. */
+/** ADR-033: the second camera, with Nikon's own image (labelled) and verified specs. */
 function nikonProduct(): SafeHtml {
-  const items = draft("Isi set Nikon Z50 II (sahkan selepas unit sampai)", nikonKit);
   return html`<div class="product product--second" id="kamera-${nikon.id}">
     <div class="product__visual">
       ${photo("camera-nikon-z50ii", { sizes: "(min-width: 60rem) 44rem, 92vw" })}
-      <p class="product__caption">${nikon.name} · kanta 16-50mm</p>
+      <p class="product__caption">
+        ${nikon.name} · kanta 16-50mm · ${nikonKit.length.toString()} item
+      </p>
     </div>
     <div class="product__body">
       <p class="kicker">Kamera mirrorless</p>
@@ -263,6 +265,18 @@ function nikonProduct(): SafeHtml {
         Kamera mirrorless berkanta boleh tukar, bersama kanta zum 16-50mm. Untuk potret, majlis,
         produk dan video yang mahu rupa "kamera sebenar" — tanpa perlu membelinya.
       </p>
+      <dl class="figures">
+        ${nikonHighlights.map(
+          (item) =>
+            html`<div>
+              <dt>${item.label}</dt>
+              <dd>${item.figure}</dd>
+            </div>`,
+        )}
+      </dl>
+      <ul class="spec-list">
+        ${nikonSpecs.map((spec) => html`<li><strong>${spec.title}</strong>${spec.text}</li>`)}
+      </ul>
       <table class="rate-table rate-table--compact">
         <caption>
           Harga sewa ${nikon.name}
@@ -279,7 +293,7 @@ function nikonProduct(): SafeHtml {
       </table>
       <h4>Dalam set</h4>
       <ul class="package__list">
-        ${items.map((item) => html`<li>${item}</li>`)}
+        ${nikonKit.map((item) => html`<li>${item}</li>`)}
       </ul>
       <p class="muted small">Deposit ${deposit}, dipulangkan selepas kamera dipulangkan.</p>
       <a class="button" href="/tempah?kamera=${nikon.id}">Tempah ${nikon.name}</a>

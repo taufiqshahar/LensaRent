@@ -9,7 +9,8 @@ terima, jadi kami tidak menggunakan gambar rekaan (AI) untuk produk.
 isinya sama dengan kit: `hero-pocket4p`, `detail-gimbal`, `addon-vlog-combo`, `kit-standard`
 (DJI) dan `detail-hardcase`, `addon-powerbank` (LionShield). Gambar ini dilabel "Gambar: DJI" / "Gambar:
 LionShield" di laman. `addon-lens-filter` ialah ilustrasi AI berdasarkan gambar LionShield,
-dilabel "Gambar: ilustrasi AI" (ADR-030). Gantikan dengan foto kit sendiri bila ada (lebih dipercayai,
+dilabel "Gambar: ilustrasi AI" (ADR-030). `camera-nikon-z50ii` ialah gambar rasmi Nikon (hadapan,
+kanta 16-50mm), dilabel "Gambar: Nikon" (ADR-033). Gantikan dengan foto kit sendiri bila ada (lebih dipercayai,
 tiada risiko hak cipta): jalankan skrip tanpa `--credit`.
 
 ## Enam foto yang diperlukan

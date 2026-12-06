@@ -2762,6 +2762,10 @@ body.has-sticky-cta {
   text-transform: uppercase;
 }
 
+.rate-table--compact {
+  margin-top: var(--space-8);
+}
+
 .rate-table--compact td {
   font-size: 1.5rem;
 }

@@ -747,7 +747,7 @@ Pindaan yang dicadangkan kepada PDF pemilik (bukan dalam repo): B5 buang "yuran 
 bawah pelan perlindungan pengeluar"; B7 tambah tempoh ihsan 30 minit dan nyatakan had "RM49";
 notis privasi versi Inggeris (PDPA s.7(3)); warna tajuk ikut jenama hijau lumut (ADR-031).
 
-## ADR-033 — Lebih daripada satu kamera (Nikon Z50 II) ✅ (isi set & foto ⏳)
+## ADR-033 — Lebih daripada satu kamera (Nikon Z50 II) ✅
 
 Pemilik menambah **Nikon Z50 II + kanta 16-50mm** (dibeli 6 Dis 2026, sampai 8–9 Dis).
 Keputusan pemilik: harga 1 hari RM59, 2 hari RM110, 3 hari RM150, 4 hari ke atas RM45/hari;
@@ -768,13 +768,24 @@ addOnCodes }]`). Setiap kamera ada harga sendiri dan senarai add-on yang sesuai 
 - Had caj lewat ikut peraturan ADR-032 yang sama: harga 1 hari kamera yang disewa — **RM59
   untuk Nikon** (disnapshot dalam tempahan). Perlu disahkan pemilik bersama klausa B7.
 - Laman: bahagian Nikon dalam "Kamera & pakej", dua jadual harga, kalkulator pilih kamera,
-  langkah "Pilih kamera" di `/tempah` (`?kamera=` prefill). **Isi set Nikon** dan **foto
-  Nikon** ialah draf sehingga unit sampai; spesifikasi Nikon tidak disiarkan kerana nikon.com
-  tidak dapat disemak dari sesi ini (tiada angka yang diteka).
+  langkah "Pilih kamera" di `/tempah` (`?kamera=` prefill).
 
-Belum ada: nilai ganti Nikon dalam `replacementValues` dan Jadual 1 PDF; unit Nikon dalam
-armada (admin → Unit → Tambah, kamera "Nikon Z50 II") — tanpa unit aktif, Nikon dipaparkan
-tetapi tidak boleh ditempah.
+Kemas kini 6 Dis 2026 (jawapan pemilik):
+
+- **Isi set Nikon disahkan** ("takda apa yg ditambah"): kamera, kanta 16-50mm, 2 bateri, kad
+  64GB, beg bahu kecil, strap/kabel USB/penutup kanta — semak semula dengan kotak bila sampai.
+- **Gambar:** gambar rasmi Nikon (hadapan, kanta Z DX 16-50mm VR yang sama) daripada
+  imaging.nikon.com, dipotong dengan `cutout.py` dan dilabel "Gambar: Nikon" (ADR-029, pemilik
+  bersetuju gambar pengeluar sesuai).
+- **Spesifikasi** disemak dengan halaman rasmi Nikon (imaging.nikon.com/…/z50_2/): 20.9 MP
+  DX, EXPEED 7, AF 9 jenis subjek, sehingga 30 fps, 4K/60p (crop), Full HD/120p, skrin
+  vari-angle 3.2" sentuh, EVF OLED, input mic & bicu fon kepala.
+- **Nilai ganti:** kamera + kanta RM3,500 (`NIKON_Z50II`, kumpulan `NIKON_Z50II`); item lain
+  set Nikon dibiarkan kosong buat masa ini, atas arahan pemilik.
+
+Belum ada: unit Nikon sebenar dalam armada production (admin → Unit → Tambah, kamera
+"Nikon Z50 II"); nilai ganti item lain; Jadual 1 PDF pemilik untuk Nikon. Di staging, unit
+ujian `nikonz50ii-01` dimasukkan terus ke D1.
 
 ---
 

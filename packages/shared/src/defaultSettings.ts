@@ -233,6 +233,15 @@ export const DEFAULT_SETTINGS: AllSettings = {
         group: "LENS_FILTER",
         estimate: false,
       },
+      {
+        // ADR-033: the owner's value for the camera with its kit lens (6 Dec 2026). Values
+        // for the rest of the Nikon set are still to come.
+        code: "NIKON_Z50II",
+        name: "Nikon Z50 II + kanta 16-50mm (kamera)",
+        valueSen: 350000,
+        group: "NIKON_Z50II",
+        estimate: true,
+      },
     ],
   },
 };

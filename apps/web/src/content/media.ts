@@ -55,8 +55,8 @@ export const PHOTO_SLOTS = {
     ratio: [1, 1],
   },
   "camera-nikon-z50ii": {
-    alt: "Nikon Z50 II dengan kanta NIKKOR Z DX 16-50mm",
-    brief: "Unit Nikon Z50 II sendiri dengan kanta 16-50mm, latar kosong (landskap).",
+    alt: "Nikon Z50 II dari hadapan, dengan kanta NIKKOR Z DX 16-50mm f/3.5-6.3 VR",
+    brief: "Nikon Z50 II dengan kanta 16-50mm dari hadapan, latar kosong (landskap).",
     ratio: [3, 2],
   },
   "detail-gimbal": {

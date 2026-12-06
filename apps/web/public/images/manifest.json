@@ -14,6 +14,11 @@
     "ratio": [1280, 1280],
     "widths": [480, 960, 1280]
   },
+  "camera-nikon-z50ii": {
+    "credit": "Nikon",
+    "ratio": [1411, 995],
+    "widths": [480, 960, 1411]
+  },
   "detail-gimbal": {
     "credit": "DJI",
     "ratio": [540, 675],
