@@ -1,3 +1,4 @@
+import { DEFAULT_SETTINGS } from "@lensarent/shared/defaultSettings";
 import { BOOKING_STATUS_LABELS, LEDGER_TYPE_LABELS } from "@lensarent/shared/bookingLabels";
 import type { LedgerEntryType } from "@lensarent/shared/ledger";
 import { formatRM } from "@lensarent/shared/money";
@@ -871,7 +872,13 @@ interface Unit {
   status: "active" | "maintenance" | "retired";
   accessories: string[];
   sort_order: number;
+  product_id: string;
 }
+
+/** ADR-033: which camera a unit is. Ids and names come from the settings. */
+const UNIT_PRODUCTS: readonly [string, string][] = DEFAULT_SETTINGS.products.items.map(
+  (item) => [item.id, item.name] as [string, string],
+);
 
 const UNIT_STATUS: readonly [string, string][] = [
   ["active", "Aktif"],
@@ -895,6 +902,7 @@ function showFleet(container: HTMLElement): void {
         actionForm(
           `${unit.id} · ${unit.name}`,
           [
+            field("Kamera", select("productId", UNIT_PRODUCTS, unit.product_id)),
             field("Nama", input("name", { value: unit.name, required: true })),
             field("Model", input("model", { value: unit.model, required: true })),
             field("No. siri", input("serial", { value: unit.serial_number })),
@@ -904,6 +912,7 @@ function showFleet(container: HTMLElement): void {
           "Simpan unit",
           async (form) => {
             const outcome = await send("PUT", `/api/admin/units/${unit.id}`, {
+              productId: value(form, "productId"),
               name: value(form, "name"),
               model: value(form, "model"),
               serialNumber: value(form, "serial"),
@@ -922,14 +931,16 @@ function showFleet(container: HTMLElement): void {
             "ID unit (cth. pocket4p-02)",
             input("id", { required: true, pattern: "[A-Za-z0-9-]{1,40}" }),
           ),
+          field("Kamera", select("productId", UNIT_PRODUCTS, UNIT_PRODUCTS[0]?.[0] ?? "")),
           field("Nama", input("name", { required: true })),
-          field("Model", input("model", { value: "DJI Osmo Pocket 4P", required: true })),
+          field("Model", input("model", { required: true })),
           field("Status", select("status", UNIT_STATUS, "active")),
         ],
         "Tambah",
         async (form) => {
           const outcome = await send("POST", "/api/admin/units", {
             id: value(form, "id"),
+            productId: value(form, "productId"),
             name: value(form, "name"),
             model: value(form, "model"),
             status: value(form, "status"),

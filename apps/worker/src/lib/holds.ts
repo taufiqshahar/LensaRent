@@ -98,7 +98,10 @@ export interface CreatedHold {
   holdExpiresAt: Date;
 }
 
-/** Locks the days on the first free active unit. Null when every unit is taken. */
+/**
+ * Locks the days on the first free active unit of the booked product (ADR-033). Null when
+ * every such unit is taken.
+ */
 export async function createHold(
   db: D1Database,
   hasher: Hasher,
@@ -106,7 +109,10 @@ export async function createHold(
 ): Promise<CreatedHold | null> {
   const { request, plan, customer, settings, now } = input;
   const { results: units } = await db
-    .prepare("SELECT id FROM units WHERE status = 'active' ORDER BY sort_order, id")
+    .prepare(
+      "SELECT id FROM units WHERE status = 'active' AND product_id = ? ORDER BY sort_order, id",
+    )
+    .bind(plan.product.id)
     .all<{ id: string }>();
   const holdExpiresAt = addMinutes(now, settings.holdMinutes.minutes);
   const breakdown = plan.quote.breakdown;
@@ -120,7 +126,7 @@ export async function createHold(
       const transitionId = newId();
       const insertBooking = db
         .prepare(
-          `INSERT INTO bookings (id, ref_code, lookup_token_hash, unit_id, customer_id,
+          `INSERT INTO bookings (id, ref_code, lookup_token_hash, unit_id, product_id, customer_id,
              customer_name, customer_phone_e164, customer_email,
              pickup_slot_id, pickup_at, pickup_location_id,
              return_slot_id, return_at, return_slot_end, return_location_id,
@@ -128,7 +134,7 @@ export async function createHold(
              rental_sen, add_ons_sen, meetup_sen, discount_sen, deposit_sen, total_payable_sen,
              status, last_transition_id, hold_expires_at,
              terms_version, privacy_version, consent_at, consent_ip_hash, created_at, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
              'pending_payment', ?, ?, ?, ?, ?, ?, ?, ?)`,
         )
         .bind(
@@ -136,6 +142,7 @@ export async function createHold(
           refCode,
           await sha256(lookupToken),
           unit.id,
+          plan.product.id,
           customer.id,
           request.name,
           request.phone,
@@ -152,7 +159,7 @@ export async function createHold(
           JSON.stringify({
             lines: plan.quote.addOnLines,
             included: plan.quote.includedItems,
-            lateFeeCapSen: lateFeeCapSen(settings.pricing),
+            lateFeeCapSen: lateFeeCapSen(plan.product.pricing),
           }),
           breakdown.rentalSen,
           breakdown.addOnsSen,
@@ -235,7 +242,7 @@ export function checkoutLines(plan: BookingPlan): CheckoutLine[] {
   }
   const lines: CheckoutLine[] = [
     {
-      name: `Sewa DJI Osmo Pocket 4P (${rentalDays.toString()} hari)`,
+      name: `Sewa ${plan.product.name} (${rentalDays.toString()} hari)`,
       priceSen: breakdown.rentalSen,
     },
     // v2.1: add-ons are charged per day, e.g. "Lens filter (CPL + VND 2-32), 2 hari".

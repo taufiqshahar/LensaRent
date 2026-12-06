@@ -84,19 +84,21 @@ had per IP (10/jam) dan per telefon (3/hari) → simpan.
 ### `GET /api/config`
 
 Apa yang perlu oleh borang `/tempah`: `bookingOpen` (CHIP dikonfigurasi + ada slot aktif +
-ada unit aktif), `today` (MYT), `maxDaysAhead`, `pricing`, `depositSen`, tambahan aktif,
+ada unit aktif), `today` (MYT), `maxDaysAhead`, `products` (setiap kamera aktif: `id`, `name`,
+`pricing`, `addOnCodes`, `bookable` = ada unit aktif — ADR-033), `depositSen`, tambahan aktif,
 lokasi aktif, slot aktif, `minLeadHours`, `maxRentalDays`, `holdMinutes`, `policyVersions`.
 Semuanya maklumat awam.
 
-### `GET /api/availability?from=yyyy-MM-dd&to=yyyy-MM-dd`
+### `GET /api/availability?product=<id>&from=yyyy-MM-dd&to=yyyy-MM-dd`
 
+`product` wajib (id dalam `settings/products`); hari dikira untuk unit kamera itu sahaja.
 Julat ≤ 62 hari, dipotong ke hari ini … ufuk tempahan. Respons
 `{ from, to, unavailable: ["yyyy-MM-dd", …] }` — hari tanpa unit kosong. Petunjuk kalendar
 sahaja (tidak mendedahkan bilangan unit); semakan sebenar ialah hold.
 
 ### `POST /api/quote`
 
-Badan: `pickupDate`, `pickupSlotId`, `pickupLocationId`, `returnDate`, `returnSlotId`,
+Badan: `productId`, `pickupDate`, `pickupSlotId`, `pickupLocationId`, `returnDate`, `returnSlotId`,
 `returnLocationId`, `addOns: [{code, qty}]`. **Tiada telefon** (ia akan mendedahkan tahap
 pelanggan). Respons: `rentalDays`, `pickupAt`, `returnAt`, `returnSlotEnd`, `addOnLines`,
 `includedItems`, `breakdown{rentalSen, addOnsSen, meetupSen, discountSen, depositSen,

@@ -104,7 +104,7 @@ function footer(): SafeHtml {
       <div>
         <a class="brand" href="/">${brandMark()}</a>
         <p class="footer__about">
-          Sewa DJI Osmo Pocket 4P di ${listBm(locationNames)}. Set lengkap dengan hard case, harga
+          Sewa DJI Osmo Pocket 4P dan Nikon Z50 II di ${listBm(locationNames)}. Set lengkap, harga
           telus dan tempahan dalam talian.
         </p>
         <p>
@@ -199,7 +199,7 @@ export function renderDocument(
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="${brand}: sewa DJI Osmo Pocket 4P, mula ${fromPrice} sehari"
+      content="${brand}: sewa DJI Osmo Pocket 4P dan Nikon Z50 II, mula ${fromPrice} sehari"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

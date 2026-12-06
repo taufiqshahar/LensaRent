@@ -16,20 +16,54 @@ export function rm(sen: number): string {
 export const brand = settings.businessInfo.brandName;
 export const phoneDisplay = formatMyMobile(settings.businessInfo.phoneE164);
 
-export const fromPrice = rm(settings.pricing.fixedPrices[0]?.priceSen ?? 0);
 export const deposit = rm(settings.depositTiers.new);
-export const dailyRate = rm(settings.pricing.dailyRateSen);
 export const maxDays = settings.maxRentalDays.days;
 export const minLeadHours = settings.minLeadHours.hours;
-export const longFrom = settings.pricing.fixedPrices.length + 1;
 
-export const priceRows = [
-  ...settings.pricing.fixedPrices.map((entry) => ({
-    label: `${entry.days.toString()} hari`,
-    price: rm(entry.priceSen),
-  })),
-  { label: `${longFrom.toString()}–${maxDays.toString()} hari`, price: `${dailyRate} sehari` },
-];
+/** One camera for rent (ADR-033), with its prices as the site shows them. */
+export interface CameraFacts {
+  id: string;
+  name: string;
+  fromPrice: string;
+  fromPriceSen: number;
+  dailyRate: string;
+  priceRows: { label: string; price: string }[];
+  addOnCodes: readonly string[];
+}
+
+function cameraFacts(product: (typeof settings.products.items)[number]): CameraFacts {
+  const { fixedPrices, dailyRateSen } = product.pricing;
+  const longFrom = fixedPrices.length + 1;
+  const dailyRate = rm(dailyRateSen);
+  return {
+    id: product.id,
+    name: product.name,
+    fromPrice: rm(fixedPrices[0]?.priceSen ?? 0),
+    fromPriceSen: fixedPrices[0]?.priceSen ?? 0,
+    dailyRate,
+    priceRows: [
+      ...fixedPrices.map((entry) => ({
+        label: `${entry.days.toString()} hari`,
+        price: rm(entry.priceSen),
+      })),
+      { label: `${longFrom.toString()}–${maxDays.toString()} hari`, price: `${dailyRate} sehari` },
+    ],
+    addOnCodes: product.addOnCodes,
+  };
+}
+
+export const cameras = settings.products.items.filter((item) => item.active).map(cameraFacts);
+
+function camera(id: string): CameraFacts {
+  const found = cameras.find((item) => item.id === id);
+  if (!found) throw new Error(`camera ${id} is not in the settings`);
+  return found;
+}
+export const pocket = camera("pocket-4p");
+export const nikon = camera("nikon-z50ii");
+
+/** The lowest one-day price of any camera: "mula RM49 sehari". */
+export const fromPrice = rm(Math.min(...cameras.map((item) => item.fromPriceSen)));
 
 /** v2.1: what the base price includes. */
 export const basePackage = "Pakej Standard Combo + hard case";
@@ -58,8 +92,11 @@ export const lateFee = {
   grace: settings.lateFee.graceMinutes,
   blockHours: settings.lateFee.blockHours,
   perBlock: rm(settings.lateFee.perBlockSen),
-  /** v2.1 §4, confirmed (ADR-032): capped per 24 hours at the one-day base price only. */
-  cap: `${rm(settings.pricing.fixedPrices[0]?.priceSen ?? 0)} (kadar sewa sehari set asas)`,
+  /**
+   * v2.1 §4, confirmed (ADR-032): capped per 24 hours at the one-day price of the booked
+   * camera only, add-ons not included (ADR-033 for the Nikon).
+   */
+  cap: `kadar sewa sehari kamera yang disewa (${listBm(cameras.map((item) => `${item.name} ${item.fromPrice}`))})`,
 };
 
 export const policyVersions = settings.policyVersions;
@@ -69,7 +106,7 @@ export function whatsapp(message: string): string {
 }
 
 export const whatsappGeneral = whatsapp(
-  `Hai ${brand}, saya berminat untuk menyewa DJI Osmo Pocket 4P. Boleh saya tahu tarikh yang masih kosong?`,
+  `Hai ${brand}, saya berminat untuk menyewa kamera. Boleh saya tahu tarikh yang masih kosong?`,
 );
 
 /** "Parit Buntar, Bandar Baharu dan Nibong Tebal" */

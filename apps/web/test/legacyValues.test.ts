@@ -46,7 +46,7 @@ describe("no legacy business values (v2.1)", () => {
   });
 
   it("seeds the v2.1 prices, add-ons and WhatsApp number", () => {
-    expect(DEFAULT_SETTINGS.pricing).toEqual({
+    expect(DEFAULT_SETTINGS.products.items[0]?.pricing).toEqual({
       fixedPrices: [
         { days: 1, priceSen: 4900 },
         { days: 2, priceSen: 8000 },

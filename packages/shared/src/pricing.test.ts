@@ -1,9 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_SETTINGS } from "./defaultSettings";
 import type { QuoteInput, QuoteSettings } from "./pricing";
-import { lateFeeCapSen, quote, rentalPriceSen } from "./pricing";
+import {
+  addOnsForProduct,
+  findProduct,
+  lateFeeCapSen,
+  productById,
+  quote,
+  rentalPriceSen,
+} from "./pricing";
 
-const settings: QuoteSettings = DEFAULT_SETTINGS;
+const pocket = DEFAULT_SETTINGS.products.items[0];
+if (!pocket) throw new Error("no default product");
+const settings: QuoteSettings = { ...DEFAULT_SETTINGS, pricing: pocket.pricing };
 
 const baseInput: QuoteInput = {
   rentalDays: 1,
@@ -249,5 +258,35 @@ describe("quote", () => {
         totalPayableSen: 9900,
       });
     });
+  });
+});
+
+describe("products (ADR-033)", () => {
+  const products = DEFAULT_SETTINGS.products;
+
+  it("finds active products only; productById finds any", () => {
+    expect(findProduct(products, "nikon-z50ii")?.name).toBe("Nikon Z50 II");
+    expect(findProduct(products, "nope")).toBeUndefined();
+    const off = { items: products.items.map((item) => ({ ...item, active: false })) };
+    expect(findProduct(off, "pocket-4p")).toBeUndefined();
+    expect(productById(off, "pocket-4p")?.id).toBe("pocket-4p");
+  });
+
+  it("lists the add-ons that fit each camera", () => {
+    const nikon = findProduct(products, "nikon-z50ii");
+    const pocketItem = findProduct(products, "pocket-4p");
+    if (!nikon || !pocketItem) throw new Error("missing product");
+    expect(addOnsForProduct(DEFAULT_SETTINGS.addOns, nikon).items).toEqual([]);
+    expect(addOnsForProduct(DEFAULT_SETTINGS.addOns, pocketItem).items.map((i) => i.code)).toEqual([
+      "VLOG_COMBO",
+      "LENS_FILTER",
+    ]);
+  });
+
+  it("caps the Nikon's late fee at its one-day price", () => {
+    const nikon = findProduct(products, "nikon-z50ii");
+    if (!nikon) throw new Error("missing product");
+    expect(lateFeeCapSen(nikon.pricing)).toBe(5900);
+    expect(rentalPriceSen(5, nikon.pricing, 7)).toBe(22500);
   });
 });

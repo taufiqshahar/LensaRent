@@ -1,9 +1,10 @@
 import {
-  basePackage,
   brand,
+  cameras,
   cancellation,
   deposit,
   fromPrice,
+  listBm,
   locations,
   maxDays,
   minLeadHours,
@@ -67,8 +68,9 @@ function bookingForm(context: BuildContext): SafeHtml {
           <h1>Pilih tarikh, <span class="display-italic">semak jumlah, bayar.</span></h1>
         </div>
         <p>
-          ${basePackage}, mula ${fromPrice}/hari. Tempah sekurang-kurangnya ${minLeadHours} jam
-          lebih awal, sehingga ${maxDays} hari. Jumlah penuh dipaparkan sebelum anda membayar.
+          ${listBm(cameras.map((item) => item.name))}, mula ${fromPrice}/hari. Satu tempahan, satu
+          kamera. Tempah sekurang-kurangnya ${minLeadHours} jam lebih awal, sehingga ${maxDays}
+          hari. Jumlah penuh dipaparkan sebelum anda membayar.
         </p>
       </div>
       <div class="card notice" id="booking-closed" hidden role="status">
@@ -87,6 +89,26 @@ function bookingForm(context: BuildContext): SafeHtml {
         <div class="booking-main">
           ${step(
             "1",
+            "Pilih kamera",
+            html`<div class="camera-choice" id="productId">
+                ${cameras.map(
+                  (item, index) =>
+                    html`<label class="camera-option">
+                      <input
+                        type="radio"
+                        name="productId"
+                        value="${item.id}"
+                        ${index === 0 ? html`checked` : null}
+                      />
+                      <span class="camera-option__name">${item.name}</span>
+                      <span class="camera-option__price">mula ${item.fromPrice}/hari</span>
+                    </label>`,
+                )}
+              </div>
+              ${error("productId")}`,
+          )}
+          ${step(
+            "2",
             "Pilih tarikh",
             html`<div id="calendar"></div>
               <p class="muted small" id="calendar-hint" aria-live="polite">
@@ -98,7 +120,7 @@ function bookingForm(context: BuildContext): SafeHtml {
               ${error("returnDate")}`,
           )}
           ${step(
-            "2",
+            "3",
             "Masa & lokasi serahan",
             html`<div class="booking__pair">
               <div>
@@ -112,13 +134,16 @@ function bookingForm(context: BuildContext): SafeHtml {
             </div>`,
           )}
           ${step(
-            "3",
+            "4",
             "Add-on (dicaj setiap hari)",
-            html`<div id="addons">${addOnInputs({ details: true })}</div>
+            html`<p class="muted small" id="addons-none" hidden>
+                Tiada add-on untuk kamera ini buat masa ini.
+              </p>
+              <div id="addons">${addOnInputs({ details: true })}</div>
               ${error("addOns")}`,
           )}
           ${step(
-            "4",
+            "5",
             "Maklumat anda",
             html`<div class="field">
                 <label for="name">Nama penuh</label>
@@ -187,7 +212,7 @@ function bookingForm(context: BuildContext): SafeHtml {
 
         <aside class="booking-summary card" aria-labelledby="summary-title">
           <h2 id="summary-title">Ringkasan</h2>
-          <p class="booking-summary__package">${basePackage}</p>
+          <p class="booking-summary__package" data-out="camera">${cameras[0]?.name ?? ""}</p>
           <dl class="booking-summary__dates">
             <div>
               <dt>Ambil</dt>

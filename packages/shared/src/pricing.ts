@@ -43,6 +43,39 @@ export interface AddOnsSettings {
   items: readonly AddOnDefinition[];
 }
 
+/** A camera for rent (ADR-033): its own prices and the add-ons that fit it. */
+export interface ProductDefinition {
+  id: string;
+  name: string;
+  active: boolean;
+  pricing: PricingSettings;
+  addOnCodes: readonly string[];
+}
+
+export interface ProductsSettings {
+  items: readonly ProductDefinition[];
+}
+
+/** An active product by id, or undefined. */
+export function findProduct(products: ProductsSettings, id: string): ProductDefinition | undefined {
+  return products.items.find((item) => item.id === id && item.active);
+}
+
+/** A product by id, active or not — for pricing bookings that already exist. */
+export function productById(products: ProductsSettings, id: string): ProductDefinition | undefined {
+  return products.items.find((item) => item.id === id);
+}
+
+/** The add-ons offered with a product: active and listed in its `addOnCodes`. */
+export function addOnsForProduct(
+  addOns: AddOnsSettings,
+  product: ProductDefinition,
+): AddOnsSettings {
+  return {
+    items: addOns.items.filter((item) => item.active && product.addOnCodes.includes(item.code)),
+  };
+}
+
 export interface MeetupLocation {
   id: string;
   name: string;
@@ -163,9 +196,10 @@ function priceAddOns(
 }
 
 /**
- * The most a late return can cost per 24 hours: the one-day rental price of the base set
- * ("kadar sewa sehari", business update v2.1 §4). Confirmed by the owner on 29 Nov 2026:
- * RM49 only — add-ons are not added to the cap (ADR-032).
+ * The most a late return can cost per 24 hours: the one-day rental price of the booked
+ * camera's base set ("kadar sewa sehari", business update v2.1 §4). Confirmed by the owner
+ * on 29 Nov 2026: the one-day price only, add-ons not added (ADR-032) — RM49 for the
+ * Pocket 4P; by the same rule RM59 for the Nikon Z50 II (ADR-033).
  */
 export function lateFeeCapSen(pricing: PricingSettings): Sen {
   const oneDay = pricing.fixedPrices[0]?.priceSen;

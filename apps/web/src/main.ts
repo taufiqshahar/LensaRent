@@ -1,8 +1,8 @@
 import { DEFAULT_SETTINGS } from "@lensarent/shared/defaultSettings";
 import { formatRM } from "@lensarent/shared/money";
-import { quote } from "@lensarent/shared/pricing";
+import { addOnsForProduct, findProduct, quote } from "@lensarent/shared/pricing";
 import { mytDateString } from "@lensarent/shared/time";
-import { readAddOns } from "./addOnForm";
+import { offerAddOnsFor, readAddOns } from "./addOnForm";
 import type { ApiError } from "./dom";
 import { NETWORK_ERROR, apiError, byId } from "./dom";
 import { loadTurnstile } from "./turnstile";
@@ -24,16 +24,24 @@ function setupCalculator(): void {
   if (!form) return;
   const out = (name: string) => form.querySelector<HTMLElement>(`[data-out="${name}"]`);
 
+  const addOnFieldset = form.querySelector<HTMLFieldSetElement>("fieldset");
+  const book = form.querySelector<HTMLAnchorElement>('[data-out="book"]');
+
   const update = () => {
     const data = new FormData(form);
+    const product =
+      findProduct(DEFAULT_SETTINGS.products, text(data, "product")) ??
+      DEFAULT_SETTINGS.products.items[0];
+    if (!product) return;
+    const addOns = addOnsForProduct(DEFAULT_SETTINGS.addOns, product);
+    if (addOnFieldset) addOnFieldset.hidden = offerAddOnsFor(form, product.addOnCodes) === 0;
+    if (book) book.href = `/tempah?kamera=${encodeURIComponent(product.id)}`;
     const result = quote(
       {
         rentalDays: Number(data.get("days")),
         // A lens filter ticked without a lens is ignored until a lens is chosen.
-        addOns: readAddOns(data).filter((item) => {
-          const definition = DEFAULT_SETTINGS.addOns.items.find(
-            (addOn) => addOn.code === item.code,
-          );
+        addOns: readAddOns(new FormData(form)).filter((item) => {
+          const definition = addOns.items.find((addOn) => addOn.code === item.code);
           return (
             definition !== undefined && (definition.options.length === 0 || item.options.length > 0)
           );
@@ -42,7 +50,7 @@ function setupCalculator(): void {
         returnLocationId: DEFAULT_SETTINGS.meetupLocations.locations[0]?.id ?? "",
         customerTier: "new",
       },
-      DEFAULT_SETTINGS,
+      { ...DEFAULT_SETTINGS, pricing: product.pricing, addOns },
     );
     const { rentalSen, addOnsSen, meetupSen, depositSen, totalPayableSen } = result.breakdown;
     const set = (name: string, sen: number) => {

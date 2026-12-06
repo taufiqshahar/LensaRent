@@ -99,12 +99,15 @@ Locally the admin is `ACCESS_DEV_EMAIL` (wrangler.toml); deployed, it is Cloudfl
   `yyyy-MM-dd` (MYT).
 - Tests share one local D1 database: use unique ids (`uniqueId()`) and never clear tables.
   Booking tests live in a random far-future calendar (`bookingWorld()`); the fleet is two
-  fixture units seeded in `test/applyMigrations.ts` — never create another ACTIVE unit in a test.
+  Pocket units and one Nikon seeded in `test/applyMigrations.ts` — never create another ACTIVE
+  unit in a test.
 - Payments: CHIP only through `lib/chip.ts` (`PaymentProvider`); webhook and cron settle via
   `settlePayment`. Never free a hold's days before CHIP confirms the purchase is unpayable.
 - Emails are queued in `notifications_outbox` inside the same batch (payload = ids only) and
   sent by the cron; never send email inside a request.
 - Admin-editable settings are only the keys in `ADMIN_EDITABLE_SETTINGS` (ADR-020).
+- Cameras are `settings/products` (ADR-033): each has its own prices and allowed add-ons;
+  units and bookings carry `product_id`; availability is per product. One camera per booking.
 - Add-ons are priced per rental day; a request names `{ code, options }` (no quantity).
   `apps/web/test/legacyValues.test.ts` fails if the pre-v2.1 prices or WhatsApp numbers
   come back anywhere in the repo.

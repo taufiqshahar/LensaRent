@@ -453,6 +453,7 @@ describe("fleet, customers and settings", () => {
       (
         await admin("POST", "/api/admin/units", {
           id: unitId,
+          productId: "pocket-4p",
           name: "Ganti",
           model: "DJI Osmo Pocket 4P",
           status: "maintenance",
@@ -463,6 +464,7 @@ describe("fleet, customers and settings", () => {
       (
         await admin("POST", "/api/admin/units", {
           id: unitId,
+          productId: "pocket-4p",
           name: "Ganti",
           model: "X",
           status: "retired",
@@ -503,15 +505,51 @@ describe("fleet, customers and settings", () => {
     ).toBe(201);
   });
 
+  it("ties each unit to a known camera, and keeps it once it has bookings (ADR-033)", async () => {
+    const unitId = uniqueId("unit");
+    const unit = { name: "Nikon", model: "Nikon Z50 II", status: "retired" };
+    const unknown = await admin("POST", "/api/admin/units", {
+      id: unitId,
+      productId: "gopro",
+      ...unit,
+    });
+    const refused = await json<{ error: { fields: Record<string, string> } }>(unknown);
+    expect(refused.error.fields.productId).toBe("Sila pilih kamera.");
+    expect(
+      (await admin("POST", "/api/admin/units", { id: unitId, productId: "nikon-z50ii", ...unit }))
+        .status,
+    ).toBe(201);
+    // No bookings yet: the model may still be corrected.
+    expect(
+      (await admin("PUT", `/api/admin/units/${unitId}`, { productId: "pocket-4p", ...unit }))
+        .status,
+    ).toBe(200);
+
+    const { id } = await confirmedBooking();
+    const booking = await getBooking(db, id);
+    const fixture = await db
+      .prepare("SELECT * FROM units WHERE id = ?")
+      .bind(booking?.unit_id ?? "")
+      .first<{ name: string; model: string }>();
+    const moved = await admin("PUT", `/api/admin/units/${booking?.unit_id ?? ""}`, {
+      productId: "nikon-z50ii",
+      name: fixture?.name,
+      model: fixture?.model,
+      status: "active",
+    });
+    expect(await json(moved)).toMatchObject({ error: { code: "UNIT_HAS_BOOKINGS" } });
+  });
+
   it("will not retire a unit that still has bookings ahead", async () => {
     const { id } = await confirmedBooking();
     const booking = await getBooking(db, id);
     const unit = await db
       .prepare("SELECT * FROM units WHERE id = ?")
       .bind(booking?.unit_id ?? "")
-      .first<{ name: string; model: string }>();
+      .first<{ name: string; model: string; product_id: string }>();
     // The PUT is refused, so the shared fixture unit stays active.
     const response = await admin("PUT", `/api/admin/units/${booking?.unit_id ?? ""}`, {
+      productId: unit?.product_id,
       name: unit?.name,
       model: unit?.model,
       status: "retired",

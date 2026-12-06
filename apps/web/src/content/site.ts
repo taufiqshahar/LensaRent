@@ -76,6 +76,20 @@ export const kit = [
   "LionShield Hard Case, bersama Crossbody Strap 70cm, Wrist Strap 18cm dan Retractable Lanyard Hook",
 ];
 
+/**
+ * ADR-033: the Nikon Z50 II set, as bought (16-50mm kit bundle). NOT yet confirmed by the
+ * owner: what goes in the bag is decided when the camera arrives, so the landing page
+ * shows it through draft(). No specs are published until checked against nikon.com.
+ */
+export const nikonKit = [
+  "Nikon Z50 II",
+  "Kanta NIKKOR Z DX 16-50mm f/3.5-6.3 VR",
+  "2 bateri EN-EL25",
+  "Kad memori 64GB",
+  "Beg bahu kecil",
+  "Strap kamera, kabel USB dan penutup kanta",
+];
+
 /** What each add-on contains (v2.1 §2). Keyed by add-on code. */
 export const addOnDetails: Readonly<Record<string, string>> = {
   VLOG_COMBO: `Osmo FrameTap dengan holder strap, DJI Mic Mini 2 Transmitter dan aksesori mic, mini tripod, wrist strap tambahan, kabel FrameTap & mic, carrying bag, dan LionShield 5000mAh Battery Handle (powerbank). ${vlogComboPieces.toString()} item.`,

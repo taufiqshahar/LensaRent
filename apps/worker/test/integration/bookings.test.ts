@@ -103,6 +103,22 @@ describe("GET /api/config", () => {
     expect((body.slots as unknown[]).length).toBe(2);
   });
 
+  it("lists each active camera with its prices, add-ons and whether it has a unit", async () => {
+    const body: {
+      products: { id: string; bookable: boolean; addOnCodes: string[]; pricing: unknown }[];
+      pricing?: unknown;
+    } = await (await call(world.app, "/api/config")).json();
+    expect(body.pricing).toBeUndefined();
+    expect(body.products.map((product) => [product.id, product.bookable])).toEqual([
+      ["pocket-4p", true],
+      ["nikon-z50ii", true],
+    ]);
+    expect(body.products[1]).toMatchObject({
+      addOnCodes: [],
+      pricing: { fixedPrices: [{ days: 1, priceSen: 5900 }, {}, {}], dailyRateSen: 4500 },
+    });
+  });
+
   it("says booking is closed without a payment provider", async () => {
     const closed = bookingWorld(null);
     const body: { bookingOpen: boolean } = await (await call(closed.app, "/api/config")).json();
@@ -161,12 +177,14 @@ describe("GET /api/availability", () => {
     const from = world.today;
     const to = addDays(world.today, 10);
     let body: { unavailable: string[] } = await (
-      await call(world.app, `/api/availability?from=${from}&to=${to}`)
+      await call(world.app, `/api/availability?product=pocket-4p&from=${from}&to=${to}`)
     ).json();
     expect(body.unavailable).toEqual([]);
 
     await heldBooking();
-    body = await (await call(world.app, `/api/availability?from=${from}&to=${to}`)).json();
+    body = await (
+      await call(world.app, `/api/availability?product=pocket-4p&from=${from}&to=${to}`)
+    ).json();
     expect(body.unavailable).toEqual([2, 3, 4].map((offset) => addDays(world.today, offset)));
   });
 
@@ -175,12 +193,45 @@ describe("GET /api/availability", () => {
     ["a range that is too long", (t: string) => `from=${t}&to=${addDays(t, 80)}`],
     ["a bad date", () => "from=2026-02-30&to=2026-03-01"],
   ])("rejects %s", async (_label, query) => {
-    expect((await call(world.app, `/api/availability?${query(world.today)}`)).status).toBe(400);
+    expect(
+      (await call(world.app, `/api/availability?product=pocket-4p&${query(world.today)}`)).status,
+    ).toBe(400);
+  });
+
+  it.each([
+    ["no camera", ""],
+    ["an unknown camera", "product=gopro&"],
+  ])("refuses %s", async (_label, product) => {
+    const from = addDays(world.today, 2);
+    const response = await call(
+      world.app,
+      `/api/availability?${product}from=${from}&to=${addDays(from, 3)}`,
+    );
+    expect(response.status).toBe(400);
+  });
+
+  it("counts each camera's own units (ADR-033)", async () => {
+    const from = addDays(world.today, 2);
+    await heldBooking();
+    await heldBooking();
+    const query = (product: string) =>
+      `/api/availability?product=${product}&from=${from}&to=${addDays(from, 3)}`;
+    const pocket: { unavailable: string[] } = await (
+      await call(world.app, query("pocket-4p"))
+    ).json();
+    const nikon: { unavailable: string[] } = await (
+      await call(world.app, query("nikon-z50ii"))
+    ).json();
+    expect(pocket.unavailable.length).toBeGreaterThan(0);
+    expect(nikon.unavailable).toEqual([]);
   });
 
   it("clips the range to today", async () => {
     const body: { from: string } = await (
-      await call(world.app, `/api/availability?from=${addDays(world.today, -3)}&to=${world.today}`)
+      await call(
+        world.app,
+        `/api/availability?product=pocket-4p&from=${addDays(world.today, -3)}&to=${world.today}`,
+      )
     ).json();
     expect(body.from).toBe(world.today);
   });
@@ -234,9 +285,32 @@ describe("POST /api/bookings/hold", () => {
     expect(await third.json()).toMatchObject({ error: { code: "SLOT_UNAVAILABLE" } });
   });
 
+  it("holds a Nikon on its own unit and prices it with its own rates (ADR-033)", async () => {
+    // Both Pocket units are taken; the Nikon is still free on the same days.
+    await heldBooking();
+    await heldBooking();
+    const nikon = { productId: "nikon-z50ii", addOns: [] };
+    const { body, row } = await heldBooking(nikon);
+    expect(row).toMatchObject({ unit_id: "fixture-nikon-a", product_id: "nikon-z50ii" });
+    // RM110 for 2 days + the RM100 deposit.
+    expect(body.breakdown.totalPayableSen).toBe(21000);
+    expect(JSON.parse(row.add_ons as string)).toMatchObject({ lateFeeCapSen: 5900 });
+    expect((await hold(nikon)).status).toBe(409);
+  });
+
+  it("refuses an add-on that does not fit the camera", async () => {
+    const response = await hold({
+      productId: "nikon-z50ii",
+      addOns: [{ code: "VLOG_COMBO", options: [] }],
+    });
+    expect(response.status).toBe(400);
+  });
+
   it("lets exactly one request per unit win a race for the same days", async () => {
     const { results } = await db
-      .prepare("SELECT COUNT(*) AS n FROM units WHERE status = 'active'")
+      .prepare(
+        "SELECT COUNT(*) AS n FROM units WHERE status = 'active' AND product_id = 'pocket-4p'",
+      )
       .all<{ n: number }>();
     const units = results[0]?.n ?? 0;
 

@@ -68,6 +68,30 @@ const pricingSchema = z
     path: ["fixedPrices"],
   });
 
+/**
+ * The cameras for rent (ADR-033). Each has its own prices and the add-ons that fit it; the
+ * deposit, slots, locations and policies are shared. Units belong to one product.
+ */
+const productsSchema = z
+  .object({
+    items: z
+      .array(
+        z.object({
+          id: slugSchema,
+          name: labelSchema,
+          active: z.boolean(),
+          pricing: pricingSchema,
+          /** Codes from `addOns` that may be booked with this product. */
+          addOnCodes: z.array(codeSchema).max(10),
+        }),
+      )
+      .min(1),
+  })
+  .refine((value) => allUnique(value.items, (item) => item.id), {
+    message: "product ids must be unique",
+    path: ["items"],
+  });
+
 const namedCodeSchema = z.object({ code: codeSchema, name: labelSchema });
 
 const addOnsSchema = z
@@ -223,7 +247,7 @@ const businessInfoSchema = z.object({
 
 /** One schema per `settings/{key}` document; each validates that document's `value` map. */
 export const settingsSchemas = {
-  pricing: pricingSchema,
+  products: productsSchema,
   addOns: addOnsSchema,
   meetupLocations: meetupLocationsSchema,
   handoverSlots: handoverSlotsSchema,

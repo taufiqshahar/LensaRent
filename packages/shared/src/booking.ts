@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { validateRentalPeriod, lockedDates, rentalDays } from "./duration";
 import { DomainError } from "./errors";
-import type { CustomerTier, Quote } from "./pricing";
-import { quote } from "./pricing";
+import type { CustomerTier, ProductDefinition, Quote } from "./pricing";
+import { addOnsForProduct, findProduct, quote } from "./pricing";
 import type { AllSettings } from "./schemas";
 import { normalizeMyMobile } from "./phone";
 import { codeSchema, dateStringSchema, slugSchema } from "./schemas";
@@ -18,6 +18,8 @@ import { addDays, mytDateString } from "./time";
 const NO_CONTROL_CHARS = /^[^\p{Cc}]*$/u;
 
 const periodFields = {
+  // ADR-033: one camera per booking.
+  productId: slugSchema,
   pickupDate: dateStringSchema,
   pickupSlotId: slugSchema,
   pickupLocationId: slugSchema,
@@ -74,6 +76,7 @@ export const REF_CODE_PATTERN = /^PK-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/;
 export const MAX_BOOKING_DAYS_AHEAD = 365;
 
 export type BookingField =
+  | "productId"
   | "pickupDate"
   | "pickupSlotId"
   | "pickupLocationId"
@@ -83,6 +86,7 @@ export type BookingField =
   | "addOns";
 
 export type PlanProblem =
+  | "UNKNOWN_PRODUCT"
   | "UNKNOWN_SLOT"
   | "SLOT_NOT_FOR_KIND"
   | "SLOT_NOT_ON_DAY"
@@ -95,6 +99,7 @@ export type PlanProblem =
   | "INVALID_ADD_ONS";
 
 export interface BookingPlan {
+  product: ProductDefinition;
   pickup: ResolvedSlot;
   return: ResolvedSlot;
   rentalDays: number;
@@ -116,6 +121,9 @@ export function planBooking(
   tier: CustomerTier,
   now: Date,
 ): PlanResult {
+  const product = findProduct(settings.products, request.productId);
+  if (!product) return { ok: false, field: "productId", problem: "UNKNOWN_PRODUCT" };
+
   const locations = settings.meetupLocations.locations;
   for (const field of ["pickupLocationId", "returnLocationId"] as const) {
     if (!locations.some((location) => location.id === request[field] && location.active)) {
@@ -180,7 +188,8 @@ export function planBooking(
         returnLocationId: request.returnLocationId,
         customerTier: tier,
       },
-      settings,
+      // The product's own prices, and only the add-ons that fit it.
+      { ...settings, pricing: product.pricing, addOns: addOnsForProduct(settings.addOns, product) },
     );
   } catch (error) {
     if (error instanceof DomainError) {
@@ -192,6 +201,7 @@ export function planBooking(
   return {
     ok: true,
     value: {
+      product,
       pickup: pickup.value,
       return: ret.value,
       rentalDays: days,

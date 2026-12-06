@@ -67,6 +67,7 @@ describe("pages", () => {
   it("render the booking form with every API field, consent links and the site key", () => {
     const doc = renderDocument(byEntry("tempah"), staging, () => false);
     for (const id of [
+      "productId",
       "pickupDate",
       "pickupSlotId",
       "pickupLocationId",
@@ -142,6 +143,18 @@ describe("landing page (redesign)", () => {
     if (!page) throw new Error("no landing page");
     return renderDocument(page, staging, () => true);
   };
+
+  it("offers both cameras with their own prices, and the Nikon kit as a draft (ADR-033)", () => {
+    const doc = landing();
+    expect(doc).toContain('id="kamera-pocket-4p"');
+    expect(doc).toContain('id="kamera-nikon-z50ii"');
+    expect(doc).toContain('href="/tempah?kamera=nikon-z50ii"');
+    // Nikon rates: RM59 / RM110 / RM150, then RM45 a day.
+    for (const price of ["RM59", "RM110", "RM150", "RM45 sehari"]) expect(doc).toContain(price);
+    expect(doc).toContain('<option value="nikon-z50ii">Nikon Z50 II</option>');
+    expect(collectedDrafts().some((label) => label.startsWith("Isi set Nikon"))).toBe(true);
+    expect(collectedDrafts().some((label) => label.includes("camera-nikon-z50ii"))).toBe(true);
+  });
 
   it("has every section of the conversion journey, in order", () => {
     const doc = landing();

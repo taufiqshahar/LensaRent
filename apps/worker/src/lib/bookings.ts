@@ -4,9 +4,9 @@ import type {
   BookingStatus,
   IncludedItem,
   LedgerEntryType,
-  PricingSettings,
+  ProductsSettings,
 } from "@lensarent/shared";
-import { canTransition, hasLedgerSign, lateFeeCapSen } from "@lensarent/shared";
+import { canTransition, hasLedgerSign, lateFeeCapSen, productById } from "@lensarent/shared";
 import { newId } from "./db";
 
 /**
@@ -24,6 +24,7 @@ export interface BookingRow {
   ref_code: string;
   lookup_token_hash: string;
   unit_id: string;
+  product_id: string;
   customer_id: string;
   customer_name: string;
   customer_phone_e164: string;
@@ -309,9 +310,12 @@ export function addOnSnapshotOf(booking: Pick<BookingRow, "add_ons">): AddOnSnap
  * before ADR-032 (their old `dailyChargeSen` included add-ons and is ignored).
  */
 export function lateFeeCapOf(
-  booking: Pick<BookingRow, "add_ons">,
-  pricing: PricingSettings,
+  booking: Pick<BookingRow, "add_ons" | "product_id">,
+  products: ProductsSettings,
 ): number {
   const snapshot = addOnSnapshotOf(booking);
-  return snapshot.lateFeeCapSen ?? lateFeeCapSen(pricing);
+  if (snapshot.lateFeeCapSen !== undefined) return snapshot.lateFeeCapSen;
+  const product = productById(products, booking.product_id);
+  if (!product) throw new Error(`booking product ${booking.product_id} is not in settings`);
+  return lateFeeCapSen(product.pricing);
 }

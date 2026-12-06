@@ -747,6 +747,35 @@ Pindaan yang dicadangkan kepada PDF pemilik (bukan dalam repo): B5 buang "yuran 
 bawah pelan perlindungan pengeluar"; B7 tambah tempoh ihsan 30 minit dan nyatakan had "RM49";
 notis privasi versi Inggeris (PDPA s.7(3)); warna tajuk ikut jenama hijau lumut (ADR-031).
 
+## ADR-033 — Lebih daripada satu kamera (Nikon Z50 II) ✅ (isi set & foto ⏳)
+
+Pemilik menambah **Nikon Z50 II + kanta 16-50mm** (dibeli 6 Dis 2026, sampai 8–9 Dis).
+Keputusan pemilik: harga 1 hari RM59, 2 hari RM110, 3 hari RM150, 4 hari ke atas RM45/hari;
+**deposit RM100 juga**; **1 tempahan = 1 kamera**.
+
+- `settings/pricing` diganti `settings/products` (`items: [{ id, name, active, pricing,
+addOnCodes }]`). Setiap kamera ada harga sendiri dan senarai add-on yang sesuai dengannya
+  (Pocket: Vlog Combo, lens filter; Nikon: tiada buat masa ini). Deposit, lokasi, slot,
+  pembatalan dan caj lewat dikongsi. Bukan kunci yang boleh diubah admin (ADR-020): perubahan
+  harga = perubahan kod + deploy, seperti sebelum ini.
+- Migrasi `0003_products.sql`: `units.product_id` dan `bookings.product_id` (lalai
+  `pocket-4p` untuk baris sedia ada), indeks `(product_id, status, sort_order)`, trigger yang
+  memastikan unit tempahan sama model dengan tempahan, dan unit yang sudah ada tempahan tidak
+  boleh ditukar model (barisan kedua; Worker menyemak dahulu).
+- Ketersediaan dikira **per kamera**: `/api/availability?product=…`, `/api/quote` dan hold
+  memilih hanya unit aktif model itu. Kunci hari (`availability_locks`) tidak berubah — kunci
+  masih per unit, jadi peraturan anti double-booking (peraturan 4) kekal.
+- Had caj lewat ikut peraturan ADR-032 yang sama: harga 1 hari kamera yang disewa — **RM59
+  untuk Nikon** (disnapshot dalam tempahan). Perlu disahkan pemilik bersama klausa B7.
+- Laman: bahagian Nikon dalam "Kamera & pakej", dua jadual harga, kalkulator pilih kamera,
+  langkah "Pilih kamera" di `/tempah` (`?kamera=` prefill). **Isi set Nikon** dan **foto
+  Nikon** ialah draf sehingga unit sampai; spesifikasi Nikon tidak disiarkan kerana nikon.com
+  tidak dapat disemak dari sesi ini (tiada angka yang diteka).
+
+Belum ada: nilai ganti Nikon dalam `replacementValues` dan Jadual 1 PDF; unit Nikon dalam
+armada (admin → Unit → Tambah, kamera "Nikon Z50 II") — tanpa unit aktif, Nikon dipaparkan
+tetapi tidak boleh ditempah.
+
 ---
 
 ## Dependency & justifikasi

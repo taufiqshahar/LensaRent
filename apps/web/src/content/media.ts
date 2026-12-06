@@ -54,6 +54,11 @@ export const PHOTO_SLOTS = {
     brief: "Dua penapis lens dan magnetic base, dekat (segi empat sama).",
     ratio: [1, 1],
   },
+  "camera-nikon-z50ii": {
+    alt: "Nikon Z50 II dengan kanta NIKKOR Z DX 16-50mm",
+    brief: "Unit Nikon Z50 II sendiri dengan kanta 16-50mm, latar kosong (landskap).",
+    ratio: [3, 2],
+  },
   "detail-gimbal": {
     alt: "Pandangan dekat gimbal DJI Osmo Pocket 4P dengan kamera 1 inci dan kamera 3x",
     brief: "Close-up gimbal/skrin unit sebenar (potret).",

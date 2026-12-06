@@ -19,7 +19,9 @@ import {
   locationCount,
   maxDays,
   minLeadHours,
-  priceRows,
+  cameras,
+  nikon,
+  pocket,
   whatsappGeneral,
 } from "../content/facts";
 import { photo, photoCredits, screenshots } from "../content/media";
@@ -31,6 +33,7 @@ import {
   kit,
   kitPieces,
   meetupNote,
+  nikonKit,
   reasons,
   slotsNote,
   specs,
@@ -39,6 +42,7 @@ import {
   vlogComboPieces,
 } from "../content/site";
 import { addOnInputs } from "../render/addOnInputs";
+import { draft } from "../render/drafts";
 import type { SafeHtml } from "../render/html";
 import { html } from "../render/html";
 import type { BuildContext, Page } from "../render/layout";
@@ -105,7 +109,7 @@ function hero(): SafeHtml {
         </p>
         <div class="hero__price">
           <span class="price-from">Mula</span>
-          <span class="price-figure">${fromPrice}<small>/hari</small></span>
+          <span class="price-figure">${pocket.fromPrice}<small>/hari</small></span>
           <span class="package-tag">${basePackage}</span>
         </div>
         <div class="hero__actions">
@@ -137,16 +141,25 @@ function packagesSection(): SafeHtml {
         <div>
           ${kicker("01", "Kamera & pakej")}
           <h2 id="pakej-title">
-            Satu kamera. <span class="display-italic">Pakej yang ikut cara anda merakam.</span>
+            ${cameras.length.toString()} kamera.
+            <span class="display-italic">Pilih yang ikut cara anda merakam.</span>
           </h2>
         </div>
         <p>
-          Semua sewaan bermula dengan set asas. Tambah add-on hanya bila anda perlukannya — setiap
-          add-on dicaj ikut hari.
+          Kamera poket bergimbal untuk vlog dan perjalanan, atau kamera mirrorless berkanta untuk
+          gambar dan video yang lebih serius. Satu tempahan, satu kamera.
         </p>
       </div>
+      <nav class="camera-switch" aria-label="Kamera untuk disewa">
+        ${cameras.map(
+          (item) =>
+            html`<a href="#kamera-${item.id}"
+              >${item.name} <span>mula ${item.fromPrice}/hari</span></a
+            >`,
+        )}
+      </nav>
 
-      <div class="product">
+      <div class="product" id="kamera-${pocket.id}">
         <div class="product__visual">
           ${photo("kit-standard", { sizes: "(min-width: 60rem) 44rem, 92vw", className: "on-panel" })}
           <p class="product__caption">${basePackage} · ${kitPieces.toString()} item</p>
@@ -177,11 +190,11 @@ function packagesSection(): SafeHtml {
         <li class="package package--base">
           <p class="package__type">Pakej asas · ${kitPieces.toString()} item</p>
           <h3>${basePackage}</h3>
-          <p class="package__price">${fromPrice}<small> / hari, mula</small></p>
+          <p class="package__price">${pocket.fromPrice}<small> / hari, mula</small></p>
           <ul class="package__list">
             ${kit.map((item) => html`<li>${item}</li>`)}
           </ul>
-          <a class="button button--block" href="/tempah">Tempah pakej asas</a>
+          <a class="button button--block" href="/tempah?kamera=${pocket.id}">Tempah pakej asas</a>
         </li>
         ${
           vlog
@@ -200,7 +213,9 @@ function packagesSection(): SafeHtml {
                 <h3>${vlog.name}</h3>
                 <p class="package__price">+${addOnPrice(vlog)}</p>
                 <p class="package__list">${addOnDetails[vlog.code] ?? ""}</p>
-                <a class="button button--block button--ghost" href="/tempah?addon=${vlog.code}"
+                <a
+                  class="button button--block button--ghost"
+                  href="/tempah?kamera=${pocket.id}&addon=${vlog.code}"
                   >Tempah dengan Vlog Combo</a
                 >
               </li>`
@@ -219,15 +234,57 @@ function packagesSection(): SafeHtml {
                 <h3>${lens.name}</h3>
                 <p class="package__price">+${addOnPrice(lens)}</p>
                 <p class="package__list">${addOnDetails[lens.code] ?? ""}</p>
-                <a class="button button--block button--ghost" href="/tempah?addon=${lens.code}"
+                <a
+                  class="button button--block button--ghost"
+                  href="/tempah?kamera=${pocket.id}&addon=${lens.code}"
                   >Tempah dengan lens filter</a
                 >
               </li>`
             : null
         }
       </ul>
+      ${nikonProduct()}
     </div>
   </section>`;
+}
+
+/** ADR-033: the second camera. Kit list and photo are drafts until the unit arrives. */
+function nikonProduct(): SafeHtml {
+  const items = draft("Isi set Nikon Z50 II (sahkan selepas unit sampai)", nikonKit);
+  return html`<div class="product product--second" id="kamera-${nikon.id}">
+    <div class="product__visual">
+      ${photo("camera-nikon-z50ii", { sizes: "(min-width: 60rem) 44rem, 92vw" })}
+      <p class="product__caption">${nikon.name} · kanta 16-50mm</p>
+    </div>
+    <div class="product__body">
+      <p class="kicker">Kamera mirrorless</p>
+      <h3 class="product__name">${nikon.name}</h3>
+      <p class="muted">
+        Kamera mirrorless berkanta boleh tukar, bersama kanta zum 16-50mm. Untuk potret, majlis,
+        produk dan video yang mahu rupa "kamera sebenar" — tanpa perlu membelinya.
+      </p>
+      <table class="rate-table rate-table--compact">
+        <caption>
+          Harga sewa ${nikon.name}
+        </caption>
+        <tbody>
+          ${nikon.priceRows.map(
+            (row) =>
+              html`<tr>
+                <th scope="row">${row.label}</th>
+                <td>${row.price}</td>
+              </tr>`,
+          )}
+        </tbody>
+      </table>
+      <h4>Dalam set</h4>
+      <ul class="package__list">
+        ${items.map((item) => html`<li>${item}</li>`)}
+      </ul>
+      <p class="muted small">Deposit ${deposit}, dipulangkan selepas kamera dipulangkan.</p>
+      <a class="button" href="/tempah?kamera=${nikon.id}">Tempah ${nikon.name}</a>
+    </div>
+  </div>`;
 }
 
 function reasonsSection(): SafeHtml {
@@ -401,31 +458,39 @@ function pricingSection(): SafeHtml {
             Harga telus, <span class="display-italic">dikira sebelum bayar.</span>
           </h2>
         </div>
-        <p>${basePackage}. Setiap 24 jam yang dimulakan dikira satu hari.</p>
+        <p>Harga ikut kamera, set lengkap. Setiap 24 jam yang dimulakan dikira satu hari.</p>
       </div>
       <div class="pricing">
         <div>
-          <table class="rate-table">
-            <caption class="visually-hidden">
-              Harga sewa mengikut tempoh
-            </caption>
-            <thead class="visually-hidden">
-              <tr>
-                <th scope="col">Tempoh</th>
-                <th scope="col">Harga sewa</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${priceRows.map(
-                (row) =>
-                  html`<tr>
-                    <th scope="row">${row.label}</th>
-                    <td>${row.price}</td>
-                  </tr>`,
-              )}
-            </tbody>
-          </table>
-          <h3>Add-on, dicaj setiap hari</h3>
+          <div class="rate-tables">
+            ${cameras.map(
+              (item) =>
+                html`<table class="rate-table">
+                  <caption>
+                    ${item.name}
+                  </caption>
+                  <thead class="visually-hidden">
+                    <tr>
+                      <th scope="col">Tempoh</th>
+                      <th scope="col">Harga sewa</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${item.priceRows.map(
+                      (row) =>
+                        html`<tr>
+                          <th scope="row">${row.label}</th>
+                          <td>${row.price}</td>
+                        </tr>`,
+                    )}
+                  </tbody>
+                </table>`,
+            )}
+          </div>
+          <p class="muted small">
+            Deposit ${deposit} untuk setiap kamera, dipulangkan selepas sewaan.
+          </p>
+          <h3>Add-on ${pocket.name}, dicaj setiap hari</h3>
           <ul class="addon-rates">
             ${addOns.map(
               (item) =>
@@ -460,6 +525,10 @@ function pricingSection(): SafeHtml {
 
         <form class="calculator card" id="kalkulator" aria-labelledby="kalkulator-title">
           <h3 id="kalkulator-title">Kira anggaran</h3>
+          <label for="calc-camera">Kamera</label>
+          <select id="calc-camera" name="product">
+            ${cameras.map((item) => html`<option value="${item.id}">${item.name}</option>`)}
+          </select>
           <label for="calc-days">Bilangan hari</label>
           <select id="calc-days" name="days">
             ${Array.from({ length: maxDays }, (_, index) => {
@@ -478,7 +547,7 @@ function pricingSection(): SafeHtml {
           <dl class="calculator__result" aria-live="polite">
             <div>
               <dt>Sewa</dt>
-              <dd data-out="rental">${fromPrice}</dd>
+              <dd data-out="rental">${pocket.fromPrice}</dd>
             </div>
             <div>
               <dt>Add-on</dt>
@@ -486,7 +555,7 @@ function pricingSection(): SafeHtml {
             </div>
             <div class="calculator__total">
               <dt>Jumlah sewa</dt>
-              <dd data-out="charges">${fromPrice}</dd>
+              <dd data-out="charges">${pocket.fromPrice}</dd>
             </div>
             <div>
               <dt>Deposit (dipulangkan, berasingan)</dt>
@@ -497,7 +566,9 @@ function pricingSection(): SafeHtml {
               <dd data-out="total"></dd>
             </div>
           </dl>
-          <a class="button button--block" href="/tempah">Pilih tarikh &amp; tempah</a>
+          <a class="button button--block" href="/tempah" data-out="book"
+            >Pilih tarikh &amp; tempah</a
+          >
           <p class="muted small">
             Anggaran. Jumlah muktamad dikira semula oleh sistem sebelum anda membayar.
           </p>
@@ -623,7 +694,7 @@ function finale(): SafeHtml {
         </div>
       </div>
       <div class="finale__visual" aria-hidden="true">
-        <p class="finale__price"><small>Mula</small>${fromPrice}<small>/hari</small></p>
+        <p class="finale__price"><small>Mula</small>${pocket.fromPrice}<small>/hari</small></p>
         ${photo("hero-pocket4p", {
           sizes: "(min-width: 60rem) 13rem, 30vw",
           bare: true,
@@ -756,8 +827,8 @@ function leadForm(context: BuildContext): SafeHtml {
 export const landingPage: Page = {
   entry: "index",
   path: "/",
-  title: `Sewa DJI Osmo Pocket 4P di ${areaLine} — mula ${fromPrice}/hari | ${brand}`,
-  description: `Sewa kamera DJI Osmo Pocket 4P di ${areaLine}. ${basePackage}, mula ${fromPrice} sehari. Pilih tarikh kosong, lihat jumlah penuh dan tempah dalam talian.`,
+  title: `Sewa DJI Osmo Pocket 4P & Nikon Z50 II di ${areaLine} — mula ${fromPrice}/hari | ${brand}`,
+  description: `Sewa kamera DJI Osmo Pocket 4P atau Nikon Z50 II di ${areaLine}, mula ${fromPrice} sehari. Pilih tarikh kosong, lihat jumlah penuh dan tempah dalam talian.`,
   script: "/src/main.ts",
   bodyClass: "has-sticky-cta",
   body: (context) =>

@@ -210,7 +210,7 @@ export const bookingDetailHandler: Handler = async (context) => {
           new Date(booking.return_slot_end),
           new Date(booking.returned_at),
           settings.lateFee,
-          lateFeeCapOf(booking, settings.pricing),
+          lateFeeCapOf(booking, settings.products),
         )
       : null,
     cancellationPreview: cancellable
@@ -527,7 +527,7 @@ export const returnHandler: Handler = async (context) => {
     new Date(booking.return_slot_end),
     returnedAt,
     settings.lateFee,
-    lateFeeCapOf(booking, settings.pricing),
+    lateFeeCapOf(booking, settings.products),
   );
   const { checklist, accessories, note } = body.value;
   return apply(

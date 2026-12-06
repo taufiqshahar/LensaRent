@@ -13,6 +13,7 @@ import type { AllSettings } from "./schemas";
 import { addDays, mytDateTime } from "./time";
 
 const period = {
+  productId: "pocket-4p",
   pickupDate: "2026-12-24",
   pickupSlotId: "malam",
   pickupLocationId: "parit-buntar",
@@ -114,6 +115,7 @@ describe("planBooking", () => {
     },
   };
   const request = {
+    productId: "pocket-4p",
     pickupDate: "2026-12-10",
     pickupSlotId: "pagi",
     pickupLocationId: "parit-buntar",
@@ -230,7 +232,7 @@ describe("planBooking", () => {
   });
 
   it("rethrows errors that are not domain errors", () => {
-    const broken = { ...settings, pricing: null } as unknown as AllSettings;
+    const broken = { ...settings, meetupLocations: null } as unknown as AllSettings;
     expect(() => planBooking(request, broken, "new", now)).toThrow(TypeError);
   });
 });
@@ -238,6 +240,7 @@ describe("planBooking", () => {
 describe("the owner's schedule (default settings)", () => {
   const now = mytDateTime("2026-12-01", "09:00");
   const nightly = (pickupDate: string, returnDate: string) => ({
+    productId: "pocket-4p",
     pickupDate,
     pickupSlotId: "malam",
     pickupLocationId: "parit-buntar",
@@ -255,5 +258,63 @@ describe("the owner's schedule (default settings)", () => {
     expect(first.value.rentalDays).toBe(2);
     expect(first.value.lockedDates).toEqual(["2026-12-05", "2026-12-06", "2026-12-07"]);
     expect(next.value.lockedDates).toEqual(["2026-12-08", "2026-12-09"]);
+  });
+});
+
+describe("products (ADR-033)", () => {
+  const now = mytDateTime("2026-12-01", "09:00");
+  const nikon = {
+    productId: "nikon-z50ii",
+    pickupDate: "2026-12-05",
+    pickupSlotId: "malam",
+    pickupLocationId: "parit-buntar",
+    returnDate: "2026-12-07",
+    returnSlotId: "malam",
+    returnLocationId: "parit-buntar",
+    addOns: [] as { code: string; options: string[] }[],
+  };
+
+  it("prices each camera with its own rates and the shared deposit", () => {
+    const plan = planBooking(nikon, DEFAULT_SETTINGS, "new", now);
+    if (!plan.ok) throw new Error("plan failed");
+    expect(plan.value.product.id).toBe("nikon-z50ii");
+    expect(plan.value.quote.breakdown).toMatchObject({
+      rentalSen: 11000,
+      depositSen: 10000,
+      totalPayableSen: 21000,
+    });
+  });
+
+  it("refuses an unknown or inactive camera", () => {
+    expect(planBooking({ ...nikon, productId: "gopro" }, DEFAULT_SETTINGS, "new", now)).toEqual({
+      ok: false,
+      field: "productId",
+      problem: "UNKNOWN_PRODUCT",
+    });
+    const inactive: AllSettings = {
+      ...DEFAULT_SETTINGS,
+      products: {
+        items: DEFAULT_SETTINGS.products.items.map((item) =>
+          item.id === "nikon-z50ii" ? { ...item, active: false } : item,
+        ),
+      },
+    };
+    expect(planBooking(nikon, inactive, "new", now)).toMatchObject({ problem: "UNKNOWN_PRODUCT" });
+  });
+
+  it("only offers the add-ons that fit the camera", () => {
+    const withVlog = { ...nikon, addOns: [{ code: "VLOG_COMBO", options: [] }] };
+    expect(planBooking(withVlog, DEFAULT_SETTINGS, "new", now)).toEqual({
+      ok: false,
+      field: "addOns",
+      problem: "INVALID_ADD_ONS",
+    });
+    const pocket = planBooking(
+      { ...withVlog, productId: "pocket-4p" },
+      DEFAULT_SETTINGS,
+      "new",
+      now,
+    );
+    expect(pocket.ok).toBe(true);
   });
 });

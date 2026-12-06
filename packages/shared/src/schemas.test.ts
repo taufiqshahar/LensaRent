@@ -25,7 +25,7 @@ describe("settings keys", () => {
   it("are exactly the keys in the specification", () => {
     expect([...SETTINGS_KEYS].sort()).toEqual(
       [
-        "pricing",
+        "products",
         "addOns",
         "meetupLocations",
         "handoverSlots",
@@ -46,7 +46,7 @@ describe("settings keys", () => {
   });
 
   it("are recognised without trusting inherited object properties", () => {
-    expect(isSettingsKey("pricing")).toBe(true);
+    expect(isSettingsKey("products")).toBe(true);
     expect(isSettingsKey("toString")).toBe(false);
     expect(isSettingsKey("__proto__")).toBe(false);
     expect(isSettingsKey("secrets")).toBe(false);
@@ -57,7 +57,7 @@ describe("admin-editable settings", () => {
   it("are a subset of the settings keys", () => {
     for (const key of ADMIN_EDITABLE_SETTINGS) expect(SETTINGS_KEYS).toContain(key);
     expect(isAdminEditableSetting("handoverSlots")).toBe(true);
-    expect(isAdminEditableSetting("pricing")).toBe(false);
+    expect(isAdminEditableSetting("products")).toBe(false);
   });
 });
 
@@ -84,30 +84,46 @@ describe("DEFAULT_SETTINGS", () => {
   });
 });
 
+/** The default products with the first one's prices replaced. */
+function withPricing(pricing: unknown): unknown {
+  const [first, ...rest] = DEFAULT_SETTINGS.products.items;
+  return { items: [{ ...first, pricing }, ...rest] };
+}
+
 describe("settings validation", () => {
   const invalid: [string, Parameters<typeof parseSettingsValue>[0], unknown][] = [
     [
-      "pricing with a gap in days",
-      "pricing",
-      {
+      "a product whose prices have a gap in days",
+      "products",
+      withPricing({
         fixedPrices: [
           { days: 1, priceSen: 4900 },
           { days: 3, priceSen: 11000 },
         ],
         dailyRateSen: 5000,
-      },
+      }),
     ],
     [
-      "pricing with a float price",
-      "pricing",
-      { fixedPrices: [{ days: 1, priceSen: 69.5 }], dailyRateSen: 5000 },
+      "a product with a float price",
+      "products",
+      withPricing({ fixedPrices: [{ days: 1, priceSen: 69.5 }], dailyRateSen: 5000 }),
     ],
     [
-      "pricing with a zero daily rate",
-      "pricing",
-      { fixedPrices: [{ days: 1, priceSen: 4900 }], dailyRateSen: 0 },
+      "a product with a zero daily rate",
+      "products",
+      withPricing({ fixedPrices: [{ days: 1, priceSen: 4900 }], dailyRateSen: 0 }),
     ],
-    ["pricing with no fixed prices", "pricing", { fixedPrices: [], dailyRateSen: 5000 }],
+    [
+      "a product with no fixed prices",
+      "products",
+      withPricing({ fixedPrices: [], dailyRateSen: 5000 }),
+    ],
+    ["no products at all", "products", { items: [] }],
+    [
+      "two products with the same id",
+      "products",
+      { items: [...DEFAULT_SETTINGS.products.items, DEFAULT_SETTINGS.products.items[0]] },
+    ],
     [
       "add-ons with a repeated code",
       "addOns",
@@ -204,7 +220,7 @@ describe("settings validation", () => {
       "businessInfo",
       { ...DEFAULT_SETTINGS.businessInfo, email: "not-an-email" },
     ],
-    ["a missing value", "pricing", undefined],
+    ["a missing value", "products", undefined],
   ];
 
   it.each(invalid)("rejects %s", (_label, key, value) => {

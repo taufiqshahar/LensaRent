@@ -8,6 +8,7 @@ import {
   isDateString,
   mytDateString,
   normalizeMyMobile,
+  productById,
   settingsSchemas,
 } from "@lensarent/shared";
 import { z } from "zod";
@@ -30,7 +31,15 @@ const MAX_CALENDAR_DAYS = 62;
 
 // ── Units ───────────────────────────────────────────────────────────────────────────────
 
+/** A product id from settings (active or not: a retired model may still have units). */
+async function knownProduct(context: Parameters<Handler>[0], productId: string): Promise<boolean> {
+  const settings = await context.services.settings();
+  return productById(settings.products, productId) !== undefined;
+}
+
 const unitFields = {
+  // ADR-033: which camera model (settings.products id) the unit is.
+  productId: z.string().regex(/^[a-z0-9-]{1,40}$/),
   name: z.string().trim().min(1).max(80),
   model: z.string().trim().min(1).max(80),
   serialNumber: z.string().trim().max(80).default(""),
@@ -41,6 +50,7 @@ const unitFields = {
 const createUnitSchema = z.strictObject({ id: z.string().regex(UNIT_ID), ...unitFields });
 const updateUnitSchema = z.strictObject(unitFields);
 const UNIT_MESSAGES = {
+  productId: "Sila pilih kamera.",
   id: "ID unit: huruf, nombor dan sengkang sahaja (maks. 40).",
   name: "Sila masukkan nama unit.",
   model: "Sila masukkan model.",
@@ -52,7 +62,7 @@ export const listUnitsHandler: Handler = async (context) => {
   if ("response" in auth) return auth.response;
   const { results } = await context.services.db
     .prepare(
-      "SELECT id, name, model, serial_number, status, accessories, sort_order, updated_at FROM units ORDER BY sort_order, id",
+      "SELECT id, product_id, name, model, serial_number, status, accessories, sort_order, updated_at FROM units ORDER BY sort_order, id",
     )
     .all<{ accessories: string }>();
   return jsonResponse({
@@ -72,17 +82,21 @@ export const createUnitHandler: Handler = async (context) => {
   const parsed = createUnitSchema.safeParse(body.value);
   if (!parsed.success) return validationErrorResponse(fieldErrors(parsed.error, UNIT_MESSAGES));
   const unit = parsed.data;
+  if (!(await knownProduct(context, unit.productId))) {
+    return validationErrorResponse({ productId: UNIT_MESSAGES.productId });
+  }
   const db = context.services.db;
   const now = context.services.now();
   try {
     await db.batch([
       db
         .prepare(
-          `INSERT INTO units (id, name, model, serial_number, status, accessories, sort_order, created_at, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          `INSERT INTO units (id, product_id, name, model, serial_number, status, accessories, sort_order, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         )
         .bind(
           unit.id,
+          unit.productId,
           unit.name,
           unit.model,
           unit.serialNumber,
@@ -122,10 +136,19 @@ export const updateUnitHandler: Handler = async (context) => {
   const parsed = updateUnitSchema.safeParse(body.value);
   if (!parsed.success) return validationErrorResponse(fieldErrors(parsed.error, UNIT_MESSAGES));
   const unit = parsed.data;
+  if (!(await knownProduct(context, unit.productId))) {
+    return validationErrorResponse({ productId: UNIT_MESSAGES.productId });
+  }
   const db = context.services.db;
   const now = context.services.now();
 
-  if (unit.status !== "active") {
+  const current = await db
+    .prepare("SELECT product_id FROM units WHERE id = ?")
+    .bind(id)
+    .first<{ product_id: string }>();
+  if (!current) return errorResponse("NOT_FOUND");
+  // Leaving `active`, or becoming another camera, would take the unit from its customers.
+  if (unit.status !== "active" || unit.productId !== current.product_id) {
     const upcoming = await db
       .prepare(
         `SELECT COUNT(*) AS n FROM availability_locks
@@ -136,37 +159,50 @@ export const updateUnitHandler: Handler = async (context) => {
     if ((upcoming?.n ?? 0) > 0) return errorResponse("UNIT_HAS_BOOKINGS");
   }
 
-  const [update] = await db.batch([
-    db
-      .prepare(
-        `UPDATE units SET name = ?, model = ?, serial_number = ?, status = ?, accessories = ?,
-           sort_order = ?, updated_at = ? WHERE id = ?`,
-      )
-      .bind(
-        unit.name,
-        unit.model,
-        unit.serialNumber,
-        unit.status,
-        JSON.stringify(unit.accessories),
-        unit.sortOrder,
-        now.toISOString(),
-        id,
+  let results: D1Result[];
+  try {
+    results = await db.batch([
+      db
+        .prepare(
+          `UPDATE units SET product_id = ?, name = ?, model = ?, serial_number = ?, status = ?,
+           accessories = ?, sort_order = ?, updated_at = ? WHERE id = ?`,
+        )
+        .bind(
+          unit.productId,
+          unit.name,
+          unit.model,
+          unit.serialNumber,
+          unit.status,
+          JSON.stringify(unit.accessories),
+          unit.sortOrder,
+          now.toISOString(),
+          id,
+        ),
+      auditStatementIf(
+        db,
+        {
+          actor: auth.admin,
+          action: "unit.update",
+          targetTable: "units",
+          targetId: id,
+          changedFields: Object.keys(unit),
+          at: now,
+        },
+        "SELECT 1 FROM units WHERE id = ?",
+        [id],
       ),
-    auditStatementIf(
-      db,
-      {
-        actor: auth.admin,
-        action: "unit.update",
-        targetTable: "units",
-        targetId: id,
-        changedFields: Object.keys(unit),
-        at: now,
-      },
-      "SELECT 1 FROM units WHERE id = ?",
-      [id],
-    ),
-  ]);
-  if (update?.meta.changes !== 1) return errorResponse("NOT_FOUND");
+    ]);
+  } catch (error) {
+    // Schema trigger (0003): a unit keeps the model its past bookings were made for.
+    if (error instanceof Error && error.message.includes("unit has bookings of another product")) {
+      return validationErrorResponse({
+        productId:
+          "Unit ini sudah ada tempahan; kameranya tidak boleh ditukar. Tambah unit baharu.",
+      });
+    }
+    throw error;
+  }
+  if (results[0]?.meta.changes !== 1) return errorResponse("NOT_FOUND");
   return jsonResponse({ ok: true });
 };
 
@@ -336,7 +372,7 @@ export const calendarHandler: Handler = async (context) => {
   if (!parsed.success) return validationErrorResponse({ from: "Julat tarikh tidak sah." });
   const db = context.services.db;
   const [units, locks] = await Promise.all([
-    db.prepare("SELECT id, name, status FROM units ORDER BY sort_order, id").all(),
+    db.prepare("SELECT id, product_id, name, status FROM units ORDER BY sort_order, id").all(),
     db
       .prepare(
         `SELECT l.unit_id, l.date, l.kind, l.booking_id, l.block_id, b.ref_code, b.status, m.reason

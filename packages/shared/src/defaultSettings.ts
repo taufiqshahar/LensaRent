@@ -6,15 +6,42 @@ import type { AllSettings } from "./schemas";
  * deploy. Items marked TO CONFIRM are placeholders awaiting the business owner's decision.
  */
 export const DEFAULT_SETTINGS: AllSettings = {
-  // Business update v2.1 (28 Nov 2026): Standard Combo + hard case.
-  pricing: {
-    fixedPrices: [
-      { days: 1, priceSen: 4900 },
-      { days: 2, priceSen: 8000 },
-      { days: 3, priceSen: 11000 },
+  // ADR-033: one entry per camera. The deposit (depositTiers) is shared.
+  products: {
+    items: [
+      {
+        // Business update v2.1 (28 Nov 2026): Standard Combo + hard case.
+        id: "pocket-4p",
+        name: "DJI Osmo Pocket 4P",
+        active: true,
+        pricing: {
+          fixedPrices: [
+            { days: 1, priceSen: 4900 },
+            { days: 2, priceSen: 8000 },
+            { days: 3, priceSen: 11000 },
+          ],
+          // 4 days and longer: 3500 × days.
+          dailyRateSen: 3500,
+        },
+        addOnCodes: ["VLOG_COMBO", "LENS_FILTER"],
+      },
+      {
+        // Owner, 6 Dec 2026: Nikon Z50 II + 16-50mm; deposit RM100 like the Pocket.
+        id: "nikon-z50ii",
+        name: "Nikon Z50 II",
+        active: true,
+        pricing: {
+          fixedPrices: [
+            { days: 1, priceSen: 5900 },
+            { days: 2, priceSen: 11000 },
+            { days: 3, priceSen: 15000 },
+          ],
+          // 4 days and longer: 4500 × days.
+          dailyRateSen: 4500,
+        },
+        addOnCodes: [],
+      },
     ],
-    // 4 days and longer: 3500 × days.
-    dailyRateSen: 3500,
   },
   // v2.1: every add-on is charged per rental day.
   addOns: {

@@ -5,12 +5,14 @@ import {
   addDays,
   dateStringSchema,
   diffDays,
+  findProduct,
   eachDate,
   holdRequestSchema,
   isDateString,
   mytDateString,
   planBooking,
   quoteRequestSchema,
+  slugSchema,
 } from "@lensarent/shared";
 import { z } from "zod";
 import { constantTimeEqual, sha256 } from "../lib/crypto";
@@ -34,6 +36,7 @@ export const MAX_OPEN_HOLDS_PER_CUSTOMER = 2;
 export const MAX_AVAILABILITY_DAYS = 62;
 
 export const BOOKING_FIELD_MESSAGES: Readonly<Record<string, string>> = {
+  productId: "Sila pilih kamera yang ingin disewa.",
   pickupDate: "Sila pilih tarikh ambil yang sah.",
   pickupSlotId: "Sila pilih slot ambil yang ditawarkan pada hari itu.",
   pickupLocationId: "Sila pilih lokasi ambil yang ditawarkan.",
@@ -49,6 +52,7 @@ export const BOOKING_FIELD_MESSAGES: Readonly<Record<string, string>> = {
 };
 
 const PROBLEM_MESSAGES: Readonly<Partial<Record<PlanProblem, string>>> = {
+  UNKNOWN_PRODUCT: "Kamera ini tidak tersedia untuk ditempah.",
   LEAD_TIME_TOO_SHORT:
     "Tempahan perlu dibuat lebih awal. Sila pilih tarikh ambil yang lebih lewat.",
   TOO_FAR_AHEAD: "Tarikh ambil terlalu jauh ke hadapan.",
@@ -70,16 +74,24 @@ async function burstLimited(context: RequestContext, scope: string): Promise<Res
   return success ? null : rateLimitedResponse(60);
 }
 
-async function activeUnitIds(db: D1Database): Promise<string[]> {
+/** The active units of one camera model (ADR-033). */
+async function activeUnitIds(db: D1Database, productId: string): Promise<string[]> {
   const { results } = await db
-    .prepare("SELECT id FROM units WHERE status = 'active' ORDER BY sort_order, id")
+    .prepare(
+      "SELECT id FROM units WHERE status = 'active' AND product_id = ? ORDER BY sort_order, id",
+    )
+    .bind(productId)
     .all<{ id: string }>();
   return results.map((row) => row.id);
 }
 
-/** Days (of `dates`) on which every active unit is locked. */
-async function fullyBookedDates(db: D1Database, dates: readonly string[]): Promise<Set<string>> {
-  const units = await activeUnitIds(db);
+/** Days (of `dates`) on which every active unit of the product is locked. */
+async function fullyBookedDates(
+  db: D1Database,
+  productId: string,
+  dates: readonly string[],
+): Promise<Set<string>> {
+  const units = await activeUnitIds(db, productId);
   if (units.length === 0) return new Set(dates);
   const { results } = await db
     .prepare(
@@ -92,9 +104,13 @@ async function fullyBookedDates(db: D1Database, dates: readonly string[]): Promi
   return new Set(results.map((row) => row.date));
 }
 
-/** True when at least one active unit has none of `dates` locked. */
-async function anyUnitFree(db: D1Database, dates: readonly string[]): Promise<boolean> {
-  const units = await activeUnitIds(db);
+/** True when at least one active unit of the product has none of `dates` locked. */
+async function anyUnitFree(
+  db: D1Database,
+  productId: string,
+  dates: readonly string[],
+): Promise<boolean> {
+  const units = await activeUnitIds(db, productId);
   if (units.length === 0) return false;
   const { results } = await db
     .prepare(
@@ -120,12 +136,23 @@ function bookingOpen(context: RequestContext, settings: AllSettings): boolean {
  */
 export const bookingConfigHandler: Handler = async (context) => {
   const settings = await context.services.settings();
-  const units = await activeUnitIds(context.services.db);
+  // ADR-033: each active camera, with its prices, its add-ons and whether it has a unit.
+  const products = await Promise.all(
+    settings.products.items
+      .filter((product) => product.active)
+      .map(async (product) => ({
+        id: product.id,
+        name: product.name,
+        pricing: product.pricing,
+        addOnCodes: product.addOnCodes,
+        bookable: (await activeUnitIds(context.services.db, product.id)).length > 0,
+      })),
+  );
   return jsonResponse({
-    bookingOpen: bookingOpen(context, settings) && units.length > 0,
+    bookingOpen: bookingOpen(context, settings) && products.some((product) => product.bookable),
     today: mytDateString(context.services.now()),
     maxDaysAhead: MAX_BOOKING_DAYS_AHEAD,
-    pricing: settings.pricing,
+    products,
     depositSen: settings.depositTiers.new,
     addOns: { items: settings.addOns.items.filter((item) => item.active) },
     locations: settings.meetupLocations.locations.filter((location) => location.active),
@@ -138,7 +165,7 @@ export const bookingConfigHandler: Handler = async (context) => {
 };
 
 const availabilityQuerySchema = z
-  .object({ from: dateStringSchema, to: dateStringSchema })
+  .object({ product: slugSchema, from: dateStringSchema, to: dateStringSchema })
   // zod runs object refinements even when a field failed, so re-check the dates first.
   .refine(
     (query) =>
@@ -149,7 +176,8 @@ const availabilityQuerySchema = z
   );
 
 /**
- * GET /api/availability?from=yyyy-MM-dd&to=yyyy-MM-dd — which days have no free unit.
+ * GET /api/availability?product=…&from=yyyy-MM-dd&to=yyyy-MM-dd — which days have no free
+ * unit of that camera.
  * A calendar hint only: the hold is the real check. Says nothing about how many units.
  */
 export const availabilityHandler: Handler = async (context) => {
@@ -157,10 +185,15 @@ export const availabilityHandler: Handler = async (context) => {
   if (limited) return limited;
 
   const parsed = availabilityQuerySchema.safeParse({
+    product: context.url.searchParams.get("product"),
     from: context.url.searchParams.get("from"),
     to: context.url.searchParams.get("to"),
   });
   if (!parsed.success) return validationErrorResponse({ from: "Julat tarikh tidak sah." });
+  const settings = await context.services.settings();
+  if (!findProduct(settings.products, parsed.data.product)) {
+    return validationErrorResponse({ product: "Kamera ini tidak tersedia untuk ditempah." });
+  }
   const today = mytDateString(context.services.now());
   const from = parsed.data.from < today ? today : parsed.data.from;
   const last = addDays(today, MAX_BOOKING_DAYS_AHEAD);
@@ -168,7 +201,7 @@ export const availabilityHandler: Handler = async (context) => {
   if (from > to) return jsonResponse({ from, to, unavailable: [] });
 
   const dates = eachDate(from, to);
-  const full = await fullyBookedDates(context.services.db, dates);
+  const full = await fullyBookedDates(context.services.db, parsed.data.product, dates);
   return jsonResponse({ from, to, unavailable: dates.filter((date) => full.has(date)) });
 };
 
@@ -196,7 +229,8 @@ export const quoteHandler: Handler = async (context) => {
     addOnLines: quote.addOnLines,
     includedItems: quote.includedItems,
     breakdown: quote.breakdown,
-    available: await anyUnitFree(context.services.db, lockedDates),
+    productId: plan.value.product.id,
+    available: await anyUnitFree(context.services.db, plan.value.product.id, lockedDates),
   });
 };
 

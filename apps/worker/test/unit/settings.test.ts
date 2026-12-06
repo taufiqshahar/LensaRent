@@ -30,7 +30,7 @@ describe("loadSettings", () => {
     expect(settings.holdMinutes).toEqual({ minutes: 20 });
     expect(settings.minLeadHours).toEqual(DEFAULT_SETTINGS.minLeadHours);
     expect(settings.buffer).toEqual(DEFAULT_SETTINGS.buffer);
-    expect(settings.pricing).toEqual(DEFAULT_SETTINGS.pricing);
+    expect(settings.products).toEqual(DEFAULT_SETTINGS.products);
     expect(lines.filter((line) => line.includes("settings.invalid_row"))).toHaveLength(2);
     // The defaults themselves are never mutated.
     expect(DEFAULT_SETTINGS.holdMinutes).toEqual({ minutes: 15 });

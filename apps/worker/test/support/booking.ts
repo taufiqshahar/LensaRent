@@ -89,6 +89,7 @@ export function bookingWorld(
 
 export function period(today: string, startOffset = 2, days = 2) {
   return {
+    productId: "pocket-4p",
     pickupDate: addDays(today, startOffset),
     pickupSlotId: "pagi",
     pickupLocationId: "parit-buntar",

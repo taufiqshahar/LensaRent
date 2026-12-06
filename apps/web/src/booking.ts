@@ -4,7 +4,7 @@ import { slotsOn } from "@lensarent/shared/slots";
 import { addDays, formatMytDate } from "@lensarent/shared/time";
 import type { ApiError } from "./dom";
 import { NETWORK_ERROR, apiError, byId, el } from "./dom";
-import { readAddOns } from "./addOnForm";
+import { offerAddOnsFor, readAddOns } from "./addOnForm";
 import { rememberBooking } from "./bookingStore";
 import { createCalendar } from "./calendar";
 import { turnstileWidget } from "./turnstile";
@@ -22,6 +22,7 @@ interface Config {
   maxRentalDays: number;
   holdMinutes: number;
   slots: HandoverSlot[];
+  products: { id: string; name: string; addOnCodes: string[]; bookable: boolean }[];
 }
 
 interface Quote {
@@ -37,6 +38,7 @@ interface Quote {
 }
 
 const FIELDS = [
+  "productId",
   "pickupDate",
   "pickupSlotId",
   "pickupLocationId",
@@ -139,6 +141,33 @@ function setup(config: Config): void {
   const pickupInput = byId("pickupDate", HTMLInputElement);
   const returnInput = byId("returnDate", HTMLInputElement);
 
+  // ADR-033: one camera per booking. Availability, add-ons and price follow the choice.
+  const params = new URLSearchParams(window.location.search);
+  const radios = [...form.querySelectorAll<HTMLInputElement>('input[name="productId"]')];
+  for (const radio of radios) {
+    const product = config.products.find((item) => item.id === radio.value);
+    // A camera with no unit ready yet cannot be booked online.
+    radio.disabled = !product?.bookable;
+    radio.closest("label")?.classList.toggle("is-unavailable", !product?.bookable);
+  }
+  const wantedCamera = radios.find(
+    (radio) => radio.value === params.get("kamera") && !radio.disabled,
+  );
+  const initial =
+    wantedCamera ??
+    radios.find((radio) => radio.checked && !radio.disabled) ??
+    radios.find((radio) => !radio.disabled);
+  if (initial) initial.checked = true;
+  const productId = () => value(form, "productId");
+  const applyProduct = () => {
+    const product = config.products.find((item) => item.id === productId());
+    const offered = offerAddOnsFor(form, product?.addOnCodes ?? []);
+    const none = byId("addons-none", HTMLElement);
+    if (none) none.hidden = offered > 0;
+    summary("camera", product?.name ?? "—");
+  };
+  applyProduct();
+
   const calendarHost = byId("calendar", HTMLElement);
   const calendar = calendarHost
     ? createCalendar({
@@ -150,7 +179,8 @@ function setup(config: Config): void {
         returnOffered: (date) => slotsOn(config.slots, date, "return").length > 0,
         loadUnavailable: async (from, to) => {
           try {
-            const response = await fetch(`/api/availability?from=${from}&to=${to}`);
+            const query = new URLSearchParams({ product: productId(), from, to });
+            const response = await fetch(`/api/availability?${query.toString()}`);
             if (!response.ok) return [];
             const body = (await response.json()) as { unavailable: string[] };
             return body.unavailable;
@@ -179,10 +209,10 @@ function setup(config: Config): void {
   if (calendarHost && calendar) calendarHost.replaceChildren(calendar.element);
 
   // Arriving from a package on the landing page: ?addon=VLOG_COMBO or ?addon=LENS_FILTER.
-  const wanted = new URLSearchParams(window.location.search).get("addon");
+  const wanted = params.get("addon");
   if (wanted) {
     const box = form.querySelector<HTMLInputElement>(
-      `input[name="addon"][value="${CSS.escape(wanted)}"]`,
+      `input[name="addon"][value="${CSS.escape(wanted)}"]:not(:disabled)`,
     );
     if (box) box.checked = true;
     const group = form.querySelector<HTMLElement>(`.addon__group[aria-label]`);
@@ -190,6 +220,7 @@ function setup(config: Config): void {
   }
 
   const period = () => ({
+    productId: productId(),
     pickupDate: value(form, "pickupDate"),
     pickupSlotId: value(form, "pickupSlotId"),
     pickupLocationId: value(form, "pickupLocationId"),
@@ -243,6 +274,10 @@ function setup(config: Config): void {
     const target = event.target;
     // Dates come from the calendar; everything else (slot, location, add-ons) re-prices.
     if (target instanceof HTMLInputElement && target.type === "hidden") return;
+    if (target instanceof HTMLInputElement && target.name === "productId") {
+      applyProduct();
+      calendar?.refresh();
+    }
     refreshQuote();
   });
 

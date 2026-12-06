@@ -21,3 +21,21 @@ export function readAddOns(data: FormData): ChosenAddOn[] {
   }
   return chosen;
 }
+
+/**
+ * Shows only the add-ons that fit the chosen camera (ADR-033). Hidden ones are unticked and
+ * disabled, so they are never sent. Returns how many add-ons remain offered.
+ */
+export function offerAddOnsFor(root: ParentNode, codes: readonly string[]): number {
+  let offered = 0;
+  for (const wrapper of root.querySelectorAll<HTMLElement>("[data-addon]")) {
+    const fits = codes.includes(wrapper.dataset.addon ?? "");
+    wrapper.hidden = !fits;
+    for (const input of wrapper.querySelectorAll<HTMLInputElement>("input")) {
+      input.disabled = !fits;
+      if (!fits) input.checked = false;
+    }
+    if (fits) offered += 1;
+  }
+  return offered;
+}
