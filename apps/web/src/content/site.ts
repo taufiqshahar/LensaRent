@@ -236,6 +236,12 @@ export const faqs: Faq[] = [
     answer: `Set asas (Standard Combo + hard case) ada ${kitPieces.toString()} item: ${kit.join(", ")}. ${addOns.map((item) => `${item.name} (${addOnPrice(item)}): ${addOnDetails[item.code] ?? ""}`).join(" ")}`,
   },
   {
+    question: "Bagaimana cara cas bateri semasa sewaan?",
+    // Nikon: the battery charges in the camera over USB; Nikon supplies no separate charger
+    // (imaging.nikon.com spec page, "Power source"). Pocket: USB-C cable is in the base set.
+    answer: `Kedua-dua kamera dicas melalui kabel USB yang disertakan — anda hanya perlukan pengecas telefon USB biasa (adapter dinding atau powerbank). DJI Osmo Pocket 4P dicas melalui kabel USB-C dalam set asas; add-on Vlog Combo turut menyertakan powerbank LionShield 5000mAh. Nikon Z50 II mengecas bateri di dalam kamera melalui kabel USB (tiada pengecas bateri berasingan), dan set Nikon datang dengan 2 bateri: bila satu habis, tukar ke bateri kedua, kemudian cas kedua-duanya di dalam kamera satu demi satu (contohnya semalaman).`,
+  },
+  {
     question: "Berapakah harga sewa?",
     answer: `Rujuk jadual harga. Harga dikira mengikut bilangan hari; setiap 24 jam yang dimulakan dikira satu hari, sehingga ${maxDays.toString()} hari. Add-on dicaj setiap hari sewa. Jumlah penuh dipaparkan sebelum anda membayar.`,
   },
