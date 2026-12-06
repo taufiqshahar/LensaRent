@@ -386,7 +386,7 @@ export const faqPage: Page = {
   entry: "soalan-lazim",
   path: "/soalan-lazim",
   title: "Soalan lazim",
-  description: `Jawapan kepada soalan lazim tentang sewaan DJI Osmo Pocket 4P di ${brand}.`,
+  description: `Jawapan kepada soalan lazim tentang sewaan DJI Osmo Pocket 4P dan Nikon Z50 II di ${brand}.`,
   body: () =>
     article(
       "Soalan lazim",

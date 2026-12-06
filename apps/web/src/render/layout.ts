@@ -67,7 +67,7 @@ export function brandMark(): SafeHtml {
 }
 
 const NAV_LINKS = [
-  { href: "/#pakej", label: "Pakej" },
+  { href: "/#kamera", label: "Kamera" },
   { href: "/#harga", label: "Harga" },
   { href: "/#cara-sewa", label: "Cara sewa" },
   { href: "/#soalan", label: "Soalan" },
@@ -118,7 +118,7 @@ function footer(): SafeHtml {
         <p class="footer__title">Laman</p>
         <ul class="footer__links">
           <li><a href="/tempah">Tempah</a></li>
-          <li><a href="/#pakej">Pakej</a></li>
+          <li><a href="/#kamera">Kamera</a></li>
           <li><a href="/#harga">Harga</a></li>
           <li><a href="/#cara-sewa">Cara sewa</a></li>
           <li><a href="/soalan-lazim">Soalan lazim</a></li>

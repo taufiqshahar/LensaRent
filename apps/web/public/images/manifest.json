@@ -29,6 +29,11 @@
     "ratio": [672, 852],
     "widths": [480, 672]
   },
+  "detail-nikon-back": {
+    "credit": "Nikon",
+    "ratio": [1418, 1000],
+    "widths": [480, 960, 1418]
+  },
   "hero-pocket4p": {
     "credit": "DJI",
     "ratio": [502, 1499],

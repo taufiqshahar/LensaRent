@@ -2712,44 +2712,382 @@ body.has-sticky-cta {
 
 /* ── Multi-camera (ADR-033) ─────────────────────────────────────────────────────────── */
 
-.camera-switch {
+/* Hero: both cameras on one stage. Stacked on phones (head, cameras, body). The Pocket 4P is
+ * taller than the Nikon body in real life, and stands in front of it. */
+.hero__grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "product"
+    "body";
+}
+
+@media (min-width: 60rem) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-areas:
+      "head product"
+      "body product";
+  }
+}
+
+.hero__duo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--space-4) 0 var(--space-8);
+}
+
+.hero__shot {
+  position: relative;
+}
+
+.hero__shot--pocket {
+  z-index: 2;
+  order: 1;
+  margin-right: -7%;
+}
+
+.hero__shot--nikon {
+  order: 2;
+}
+
+.hero .hero__camera--nikon {
+  width: clamp(13rem, 62vw, 21rem);
+  height: auto;
+  min-height: 0;
+}
+
+.hero .hero__camera--pocket {
+  width: auto;
+  height: clamp(10.5rem, 50vw, 17rem);
+  min-height: 0;
+}
+
+@media (min-width: 60rem) {
+  .hero__duo {
+    padding: var(--space-12) 0;
+  }
+
+  .hero .hero__camera--nikon {
+    width: min(27rem, 34vw);
+  }
+
+  .hero .hero__camera--pocket {
+    height: min(22rem, 27vw);
+  }
+}
+
+.hero__offers {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 36rem) {
+  .hero__offers {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.hero__offers a {
+  display: grid;
+  gap: var(--space-1);
+  height: 100%;
+  padding: var(--space-4);
+  border: 1px solid rgb(196 173 123 / 45%);
+  border-radius: var(--radius);
+  color: var(--color-on-ink);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.hero__offers a:hover,
+.hero__offers a:focus-visible {
+  border-color: var(--color-gold);
+}
+
+.hero__offer-name {
+  font-weight: 600;
+}
+
+.hero__offer-set {
+  color: var(--color-on-ink-muted);
+  font-size: 0.8125rem;
+}
+
+.hero__offer-price {
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.hero__offer-price small {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--color-on-ink-muted);
+}
+
+.hero__offer-price small:first-child {
+  color: var(--color-gold);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* 01 — choose a camera. */
+.choices {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0 0 var(--space-16);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .choices {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.choice__media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  margin-bottom: var(--space-6);
+  border-radius: var(--radius);
+  background: var(--beige);
+  overflow: hidden;
+}
+
+/* Both photos fit whole inside the same frame, whatever their own ratio. */
+.choice__media > .photo-credited,
+.choice__media > .photo {
+  position: absolute;
+  inset: 0;
+}
+
+.choice__media .photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+
+.choice__type {
+  margin: 0 0 var(--space-2);
+  color: var(--moss);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.choice__name {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.choice__label {
+  margin: var(--space-4) 0 var(--space-2);
+  font-weight: 600;
+}
+
+.choice__list {
+  flex: 1;
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.choice__list li {
+  position: relative;
+  padding: var(--space-2) 0 var(--space-2) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.choice__list li::before {
+  content: "";
+  position: absolute;
+  top: 1.05em;
+  left: 0;
+  width: 0.75rem;
+  height: 1px;
+  background: var(--gold);
+}
+
+.choice__price {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.choice__price small {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.choice__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin: 0 0 var(--space-12);
 }
 
-.camera-switch a {
-  display: inline-flex;
-  gap: var(--space-2);
-  align-items: baseline;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-button);
-  color: var(--color-text);
+.compare-wrap {
+  overflow-x: auto;
+}
+
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 40rem) {
+  .compare {
+    font-size: 0.9375rem;
+  }
+}
+
+.compare caption {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--gold);
+  font-size: 0.75rem;
   font-weight: 600;
-  text-decoration: none;
+  letter-spacing: 0.12em;
+  text-align: left;
+  text-transform: uppercase;
 }
 
-.camera-switch a:hover,
-.camera-switch a:focus-visible {
-  border-color: var(--color-accent);
+.compare th,
+.compare td {
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
 }
 
-.camera-switch span {
-  color: var(--color-muted);
-  font-size: 0.8125rem;
+.compare thead th {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
   font-weight: 400;
+  line-height: 1.1;
 }
 
-.product--second {
-  margin-top: var(--space-16);
-  padding-top: var(--space-16);
-  border-top: 1px solid var(--color-border);
+.compare tbody th {
+  width: 22%;
+  color: var(--color-muted);
+  font-weight: 600;
 }
 
-.product--second .package__list {
-  margin-bottom: var(--space-4);
+.photo-note {
+  margin-top: var(--space-6);
+}
+
+/* 02 — Pocket: the hard case under the packages. */
+.detail-strip {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+  margin: var(--space-12) 0 0;
+}
+
+@media (min-width: 48rem) {
+  .detail-strip {
+    grid-template-columns: 20rem 1fr;
+    gap: var(--space-8);
+  }
+}
+
+.detail-strip figcaption {
+  max-width: 32rem;
+  color: var(--color-muted);
+}
+
+.detail-strip strong {
+  color: var(--color-text);
+}
+
+/* 03 — Nikon: image on the right on wide screens. */
+@media (min-width: 60rem) {
+  .product--reverse {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .product--reverse .product__visual {
+    order: 2;
+  }
+}
+
+.product--reverse .product__visual .photo-credited {
+  background: var(--beige);
+}
+
+.nikon-set {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 60rem) {
+  .nikon-set {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-12);
+  }
+}
+
+.nikon-set__detail {
+  margin: 0;
+}
+
+.nikon-set__detail .photo-credited {
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--beige);
+}
+
+.nikon-set__detail figcaption {
+  margin-top: var(--space-3);
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+/* Finale: both cameras, as in the hero. */
+.finale__duo {
+  display: flex;
+  align-items: flex-end;
+}
+
+.finale__duo .photo-credited:last-child {
+  z-index: 2;
+  order: -1;
+  margin-right: -8%;
+}
+
+.finale .finale__camera--nikon {
+  width: clamp(11rem, 44vw, 19rem);
+  height: auto;
+}
+
+.finale .finale__camera--pocket {
+  height: clamp(9rem, 36vw, 15.5rem);
 }
 
 .rate-table caption {

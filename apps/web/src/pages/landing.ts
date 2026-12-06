@@ -16,6 +16,7 @@ import {
   handoverEveryDay,
   handoverWindow,
   lateFee,
+  listBm,
   locationCount,
   maxDays,
   minLeadHours,
@@ -28,6 +29,8 @@ import { photo, photoCredits, screenshots } from "../content/media";
 import {
   addOnDetails,
   areaLine,
+  cameraComparison,
+  cameraGuide,
   faqs,
   highlights,
   kit,
@@ -73,10 +76,9 @@ function kicker(index: string, label: string): SafeHtml {
 }
 
 function hero(): SafeHtml {
-  // v2.1 §3/§9: price labelled with its package; no deposit in the hero. The camera is
-  // DJI's own image with its white studio background removed (scripts/cutout.py), so it
-  // can stand in the forest-green light; it stays labelled "Gambar: DJI".
-  const callouts = highlights.slice(0, 3);
+  // v2.1 §3/§9: each price is labelled with its set; no deposit in the hero. Both cameras
+  // are the makers' images with the white studio background removed (scripts/cutout.py),
+  // so they stand in the forest-green light; each stays labelled with its maker (ADR-029).
   return html`<section class="hero" aria-labelledby="hero-title">
     <div class="hero__light" aria-hidden="true"></div>
     <div class="container hero__grid">
@@ -87,41 +89,55 @@ function hero(): SafeHtml {
           <span class="display-italic">Tanpa beli kamera mahal.</span>
         </h1>
       </div>
-      <figure class="hero__product">
-        ${photo("hero-pocket4p", {
-          sizes: "(min-width: 60rem) 15rem, 34vw",
-          eager: true,
-          bare: true,
-          className: "hero__camera",
-        })}
-        <ul class="callouts" aria-label="Sorotan DJI Osmo Pocket 4P">
-          ${callouts.map(
-            (item, index) =>
-              html`<li class="callout callout--${(index + 1).toString()}">
-                <strong>${item.figure}</strong><span>${item.label}</span>
-              </li>`,
-          )}
-        </ul>
+      <figure class="hero__product hero__duo">
+        <div class="hero__shot hero__shot--nikon">
+          ${photo("camera-nikon-z50ii", {
+            sizes: "(min-width: 60rem) 26rem, 60vw",
+            eager: true,
+            bare: true,
+            className: "hero__camera hero__camera--nikon",
+          })}
+        </div>
+        <div class="hero__shot hero__shot--pocket">
+          ${photo("hero-pocket4p", {
+            sizes: "(min-width: 60rem) 9rem, 20vw",
+            eager: true,
+            bare: true,
+            className: "hero__camera hero__camera--pocket",
+          })}
+        </div>
       </figure>
       <div class="hero__body">
         <p class="hero__lead">
-          Sewa DJI Osmo Pocket 4P — kamera gimbal poket yang stabil untuk vlog, percutian dan
-          majlis. Set lengkap dengan hard case, harga dikira terus, tempah dalam talian.
+          Dua kamera, satu cara tempah yang mudah. DJI Osmo Pocket 4P untuk vlog dan perjalanan,
+          Nikon Z50 II untuk potret, majlis dan produk. Set lengkap, harga dikira terus, tempah
+          dalam talian.
         </p>
-        <div class="hero__price">
-          <span class="price-from">Mula</span>
-          <span class="price-figure">${pocket.fromPrice}<small>/hari</small></span>
-          <span class="package-tag">${basePackage}</span>
-        </div>
+        <ul class="hero__offers" aria-label="Kamera dan harga">
+          ${cameras.map(
+            (item) =>
+              html`<li>
+                <a href="#kamera-${item.id}">
+                  <span class="hero__offer-name">${item.name}</span>
+                  <span class="hero__offer-set">${setLabel(item.id)}</span>
+                  <span class="hero__offer-price"
+                    ><small>Mula</small> ${item.fromPrice}<small>/hari</small></span
+                  >
+                </a>
+              </li>`,
+          )}
+        </ul>
         <div class="hero__actions">
           <a class="button button--large" href="/tempah">Tempah sekarang</a>
-          <a class="button button--large button--light" href="#pakej">Lihat pakej</a>
+          <a class="button button--large button--light" href="#kamera">Bandingkan kamera</a>
         </div>
       </div>
     </div>
     <div class="container">
       <ul class="facts" aria-label="Ringkasan">
-        <li><strong>${kitPieces} item</strong><span>set asas lengkap</span></li>
+        <li>
+          <strong>${cameras.length.toString()} kamera</strong><span>set lengkap untuk disewa</span>
+        </li>
         <li>
           <strong>${handoverWindow}</strong
           ><span>${handoverEveryDay ? "serahan setiap hari" : "waktu serahan"}</span>
@@ -133,41 +149,139 @@ function hero(): SafeHtml {
   </section>`;
 }
 
-function packagesSection(): SafeHtml {
-  const vlog = addOns.find((item) => item.code === "VLOG_COMBO");
-  const lens = addOns.find((item) => item.code === "LENS_FILTER");
-  return html`<section class="section showcase" aria-labelledby="pakej-title" id="pakej">
+/** What the price of each camera includes (v2.1 §3: a price is always labelled). */
+function setLabel(id: string): string {
+  return id === pocket.id ? basePackage : "Set dengan kanta 16-50mm";
+}
+
+/** Honest about whose pictures these are (ADR-029/030). */
+function photoNote(): string {
+  const credits = photoCredits();
+  const makers = credits.filter((credit) => !credit.startsWith("ilustrasi"));
+  const illustrated = makers.length < credits.length;
+  if (credits.length === 0) return "Gambar di laman ini ialah kit sebenar kami.";
+  return `${
+    makers.length > 0
+      ? `Gambar bertanda “Gambar: …” ialah gambar rasmi pengeluar (${listBm(makers)}) bagi model dan aksesori yang sama. `
+      : ""
+  }${
+    illustrated
+      ? "Gambar bertanda “ilustrasi AI” ialah ilustrasi; butiran kecil seperti tulisan pada aksesori mungkin berbeza. "
+      : ""
+  }Senarai isi set ialah isi sebenar kit kami.`;
+}
+
+/** 01 — the choice. Two cards and a short comparison; details follow per camera. */
+function chooserSection(): SafeHtml {
+  const images: Record<string, SafeHtml> = {
+    [pocket.id]: photo("kit-standard", {
+      sizes: "(min-width: 60rem) 34rem, 92vw",
+      className: "on-panel",
+    }),
+    [nikon.id]: photo("camera-nikon-z50ii", {
+      sizes: "(min-width: 60rem) 34rem, 92vw",
+    }),
+  };
+  return html`<section class="section showcase" aria-labelledby="kamera-title" id="kamera">
     <div class="container">
       <div class="section-head">
         <div>
-          ${kicker("01", "Kamera & pakej")}
-          <h2 id="pakej-title">
+          ${kicker("01", "Pilih kamera")}
+          <h2 id="kamera-title">
             ${cameras.length.toString()} kamera.
             <span class="display-italic">Pilih yang ikut cara anda merakam.</span>
           </h2>
         </div>
         <p>
-          Kamera poket bergimbal untuk vlog dan perjalanan, atau kamera mirrorless berkanta untuk
-          gambar dan video yang lebih serius. Satu tempahan, satu kamera.
+          Satu tempahan, satu kamera. Deposit ${deposit} sama untuk kedua-duanya, dan setiap kamera
+          datang sebagai set lengkap.
         </p>
       </div>
-      <nav class="camera-switch" aria-label="Kamera untuk disewa">
-        ${cameras.map(
-          (item) =>
-            html`<a href="#kamera-${item.id}"
-              >${item.name} <span>mula ${item.fromPrice}/hari</span></a
-            >`,
-        )}
-      </nav>
+      <ul class="choices">
+        ${cameras.map((item) => {
+          const guide = cameraGuide[item.id];
+          return html`<li class="choice">
+            <div class="choice__media">${images[item.id] ?? null}</div>
+            <p class="choice__type">${guide?.type ?? ""}</p>
+            <h3 class="choice__name">${item.name}</h3>
+            <p class="muted">${guide?.tagline ?? ""}</p>
+            <p class="choice__label">Pilih ini jika:</p>
+            <ul class="choice__list">
+              ${(guide?.pickIf ?? []).map((line) => html`<li>${line}</li>`)}
+            </ul>
+            <p class="choice__price">
+              <small>Mula</small> ${item.fromPrice}<small>/hari · ${setLabel(item.id)}</small>
+            </p>
+            <div class="choice__actions">
+              <a class="button" href="/tempah?kamera=${item.id}">Tempah ${item.name}</a>
+              <a class="button button--ghost" href="#kamera-${item.id}">Lihat butiran</a>
+            </div>
+          </li>`;
+        })}
+      </ul>
+      <div class="compare-wrap">
+        <table class="compare">
+          <caption>
+            Perbandingan ringkas
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Ciri</span></th>
+              ${cameras.map((item) => html`<th scope="col">${item.name}</th>`)}
+            </tr>
+          </thead>
+          <tbody>
+            ${cameraComparison.map(
+              ([label, pocketValue, nikonValue]) =>
+                html`<tr>
+                  <th scope="row">${label}</th>
+                  <td>${pocketValue}</td>
+                  <td>${nikonValue}</td>
+                </tr>`,
+            )}
+            <tr>
+              <th scope="row">Harga 1 hari</th>
+              ${cameras.map((item) => html`<td>${item.fromPrice}</td>`)}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small photo-note">${photoNote()}</p>
+    </div>
+  </section>`;
+}
 
-      <div class="product" id="kamera-${pocket.id}">
+/** 02 — the Pocket 4P: product, details, and its packages and add-ons. */
+function pocketSection(): SafeHtml {
+  const vlog = addOns.find((item) => item.code === "VLOG_COMBO");
+  const lens = addOns.find((item) => item.code === "LENS_FILTER");
+  return html`<section
+    class="section section--paper-2"
+    aria-labelledby="pocket-title"
+    id="kamera-${pocket.id}"
+  >
+    <div class="container">
+      <div class="section-head">
+        <div>
+          ${kicker("02", pocket.name)}
+          <h2 id="pocket-title">
+            Kamera poket. <span class="display-italic">Pakej ikut cara anda merakam.</span>
+          </h2>
+        </div>
+        <p>
+          Semua sewaan Pocket 4P bermula dengan set asas. Tambah add-on hanya bila anda perlukannya
+          — setiap add-on dicaj ikut hari.
+        </p>
+      </div>
+
+      <div class="product">
         <div class="product__visual">
-          ${photo("kit-standard", { sizes: "(min-width: 60rem) 44rem, 92vw", className: "on-panel" })}
-          <p class="product__caption">${basePackage} · ${kitPieces.toString()} item</p>
+          ${photo("detail-gimbal", { sizes: "(min-width: 60rem) 44rem, 92vw", className: "on-panel" })}
+          <p class="product__caption">Gimbal tiga paksi dengan kamera 1 inci dan kamera 3x</p>
         </div>
         <div class="product__body">
-          <p class="kicker">Kamera yang disewa</p>
-          <h3 class="product__name">DJI Osmo Pocket 4P</h3>
+          <p class="kicker">${cameraGuide[pocket.id]?.type ?? ""}</p>
+          <h3 class="product__name">${pocket.name}</h3>
           <p class="muted">
             Kamera poket dengan gimbal tiga paksi. Rakaman kekal stabil walaupun anda berjalan atau
             bercakap sambil memegangnya — sesuai untuk yang mahu hasil kemas tanpa peralatan besar.
@@ -234,7 +348,10 @@ function packagesSection(): SafeHtml {
                 <p class="package__type">Add-on</p>
                 <h3>${lens.name}</h3>
                 <p class="package__price">+${addOnPrice(lens)}</p>
-                <p class="package__list">${addOnDetails[lens.code] ?? ""}</p>
+                <p class="package__list">
+                  ${lens.options.map((option) => option.name).join(" / ")}, atau kedua-duanya.
+                  ${filterBase} disertakan tanpa caj.
+                </p>
                 <a
                   class="button button--block button--ghost"
                   href="/tempah?kamera=${pocket.id}&addon=${lens.code}"
@@ -244,68 +361,82 @@ function packagesSection(): SafeHtml {
             : null
         }
       </ul>
-      ${nikonProduct()}
+      <figure class="detail-strip">
+        ${photo("detail-hardcase", { sizes: "(min-width: 48rem) 20rem, 60vw", className: "on-panel" })}
+        <figcaption>
+          <strong>LionShield Hard Case dalam set asas.</strong> Kamera dibawa dengan selamat,
+          bersama strap crossbody, wrist strap dan lanyard.
+        </figcaption>
+      </figure>
     </div>
   </section>`;
 }
 
-/** ADR-033: the second camera, with Nikon's own image (labelled) and verified specs. */
-function nikonProduct(): SafeHtml {
-  return html`<div class="product product--second" id="kamera-${nikon.id}">
-    <div class="product__visual">
-      ${photo("camera-nikon-z50ii", { sizes: "(min-width: 60rem) 44rem, 92vw" })}
-      <p class="product__caption">
-        ${nikon.name} · kanta 16-50mm · ${nikonKit.length.toString()} item
-      </p>
+/** 03 — the Nikon Z50 II: product, details and its set (ADR-033). */
+function nikonSection(): SafeHtml {
+  return html`<section class="section" aria-labelledby="nikon-title" id="kamera-${nikon.id}">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          ${kicker("03", nikon.name)}
+          <h2 id="nikon-title">
+            Kamera sebenar. <span class="display-italic">Tanpa perlu membelinya.</span>
+          </h2>
+        </div>
+        <p>
+          Kamera mirrorless berkanta boleh tukar, bersama kanta zum 16-50mm. Untuk potret, majlis,
+          produk dan video yang mahu rupa "kamera sebenar".
+        </p>
+      </div>
+      <div class="product product--reverse">
+        <div class="product__visual">
+          ${photo("camera-nikon-z50ii", { sizes: "(min-width: 60rem) 44rem, 92vw" })}
+          <p class="product__caption">${nikon.name} · kanta NIKKOR Z DX 16-50mm</p>
+        </div>
+        <div class="product__body">
+          <p class="kicker">${cameraGuide[nikon.id]?.type ?? ""}</p>
+          <h3 class="product__name">${nikon.name}</h3>
+          <dl class="figures">
+            ${nikonHighlights.map(
+              (item) =>
+                html`<div>
+                  <dt>${item.label}</dt>
+                  <dd>${item.figure}</dd>
+                </div>`,
+            )}
+          </dl>
+          <ul class="spec-list">
+            ${nikonSpecs.map((spec) => html`<li><strong>${spec.title}</strong>${spec.text}</li>`)}
+          </ul>
+        </div>
+      </div>
+      <div class="nikon-set">
+        <div class="nikon-set__card package package--base">
+          <p class="package__type">Set ${nikon.name}</p>
+          <h3>${setLabel(nikon.id)}</h3>
+          <p class="package__price">${nikon.fromPrice}<small> / hari, mula</small></p>
+          <ul class="package__list">
+            ${nikonKit.map((item) => html`<li>${item}</li>`)}
+          </ul>
+          <a class="button button--block" href="/tempah?kamera=${nikon.id}">Tempah ${nikon.name}</a>
+        </div>
+        <figure class="nikon-set__detail">
+          ${photo("detail-nikon-back", { sizes: "(min-width: 60rem) 36rem, 92vw" })}
+          <figcaption>
+            Skrin sentuh vari-angle 3.2 inci dan jejari elektronik OLED — rakam dari mana-mana
+            sudut, walaupun di bawah matahari.
+          </figcaption>
+        </figure>
+      </div>
     </div>
-    <div class="product__body">
-      <p class="kicker">Kamera mirrorless</p>
-      <h3 class="product__name">${nikon.name}</h3>
-      <p class="muted">
-        Kamera mirrorless berkanta boleh tukar, bersama kanta zum 16-50mm. Untuk potret, majlis,
-        produk dan video yang mahu rupa "kamera sebenar" — tanpa perlu membelinya.
-      </p>
-      <dl class="figures">
-        ${nikonHighlights.map(
-          (item) =>
-            html`<div>
-              <dt>${item.label}</dt>
-              <dd>${item.figure}</dd>
-            </div>`,
-        )}
-      </dl>
-      <ul class="spec-list">
-        ${nikonSpecs.map((spec) => html`<li><strong>${spec.title}</strong>${spec.text}</li>`)}
-      </ul>
-      <table class="rate-table rate-table--compact">
-        <caption>
-          Harga sewa ${nikon.name}
-        </caption>
-        <tbody>
-          ${nikon.priceRows.map(
-            (row) =>
-              html`<tr>
-                <th scope="row">${row.label}</th>
-                <td>${row.price}</td>
-              </tr>`,
-          )}
-        </tbody>
-      </table>
-      <h4>Dalam set</h4>
-      <ul class="package__list">
-        ${nikonKit.map((item) => html`<li>${item}</li>`)}
-      </ul>
-      <p class="muted small">Deposit ${deposit}, dipulangkan selepas kamera dipulangkan.</p>
-      <a class="button" href="/tempah?kamera=${nikon.id}">Tempah ${nikon.name}</a>
-    </div>
-  </div>`;
+  </section>`;
 }
 
 function reasonsSection(): SafeHtml {
   return html`<section class="section section--paper-2 story" aria-labelledby="kenapa-title">
     <div class="container story__grid">
       <div class="story__lead">
-        ${kicker("02", `Kenapa ${brand}`)}
+        ${kicker("04", `Kenapa ${brand}`)}
         <h2 id="kenapa-title">Rakam lebih, <span class="display-italic">bimbang kurang.</span></h2>
         <p class="muted">
           Perkara yang kami buat untuk memudahkan anda, dari tempahan hingga pemulangan.
@@ -324,90 +455,12 @@ function reasonsSection(): SafeHtml {
   </section>`;
 }
 
-function inTheBoxSection(): SafeHtml {
-  const vlog = addOns.find((item) => item.code === "VLOG_COMBO");
-  const lens = addOns.find((item) => item.code === "LENS_FILTER");
-  // Honest about whose pictures these are (ADR-029): DJI's images show the same model and
-  // accessories, not our own units.
-  const credits = photoCredits();
-  const makers = credits.filter((credit) => !credit.startsWith("ilustrasi"));
-  const illustrated = makers.length < credits.length;
-  const photoNote =
-    credits.length === 0
-      ? "Gambar di laman ini ialah kit sebenar kami."
-      : `${
-          makers.length > 0
-            ? `Gambar di laman ini yang bertanda “Gambar: …” ialah gambar rasmi pengeluar (${makers.join(", ")}) bagi model dan aksesori yang sama. `
-            : ""
-        }${
-          illustrated
-            ? "Gambar bertanda “ilustrasi AI” ialah ilustrasi; butiran kecil seperti tulisan pada aksesori mungkin berbeza. "
-            : ""
-        }Senarai di bawah ialah isi sebenar kit kami.`;
-  return html`<section class="section" aria-labelledby="kit-title" id="kit">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          ${kicker("03", "Isi kotak")}
-          <h2 id="kit-title">
-            Tahu tepat <span class="display-italic">apa yang anda terima.</span>
-          </h2>
-        </div>
-        <p>Setiap item disemak bersama anda semasa serahan dan pemulangan. ${photoNote}</p>
-      </div>
-      <div class="gallery">
-        <figure class="gallery__wide">
-          ${photo("detail-gimbal", {
-            sizes: "(min-width: 48rem) 40rem, 92vw",
-            className: "on-panel",
-          })}
-          <figcaption>Gimbal tiga paksi dengan kamera 1 inci dan kamera 3x.</figcaption>
-        </figure>
-        <figure>
-          ${photo("detail-hardcase", {
-            sizes: "(min-width: 48rem) 28rem, 92vw",
-            className: "on-panel",
-          })}
-          <figcaption>LionShield Hard Case — kamera dibawa dengan selamat.</figcaption>
-        </figure>
-      </div>
-      <div class="kit-columns">
-        <div>
-          <h3>Set asas · ${kitPieces} item</h3>
-          <ul class="kit-list">
-            ${kit.map((item) => html`<li>${item}</li>`)}
-          </ul>
-        </div>
-        ${
-          vlog
-            ? html`<div>
-                <h3>${vlog.name} · ${vlogComboPieces} item</h3>
-                <p class="muted">${addOnDetails[vlog.code] ?? ""}</p>
-              </div>`
-            : null
-        }
-        ${
-          lens
-            ? html`<div>
-                <h3>${lens.name}</h3>
-                <p class="muted">
-                  ${lens.options.map((option) => option.name).join(" / ")}, atau kedua-duanya.
-                  ${filterBase} disertakan tanpa caj.
-                </p>
-              </div>`
-            : null
-        }
-      </div>
-    </div>
-  </section>`;
-}
-
 function stepsSection(): SafeHtml {
   return html`<section class="section section--paper-2" aria-labelledby="cara-title" id="cara-sewa">
     <div class="container">
       <div class="section-head">
         <div>
-          ${kicker("04", "Cara sewa")}
+          ${kicker("05", "Cara sewa")}
           <h2 id="cara-title">Lima langkah. <span class="display-italic">Tiada kejutan.</span></h2>
         </div>
         <p>${slotsNote} ${meetupNote}</p>
@@ -429,7 +482,7 @@ function trustSection(): SafeHtml {
   return html`<section class="section section--ink" aria-labelledby="yakin-title" id="yakin">
     <div class="container trust">
       <div>
-        ${kicker("05", "Sewa dengan yakin")}
+        ${kicker("06", "Sewa dengan yakin")}
         <h2 id="yakin-title">
           Menyewa kamera daripada orang baharu?
           <span class="display-italic">Kami faham.</span>
@@ -467,7 +520,7 @@ function pricingSection(): SafeHtml {
     <div class="container">
       <div class="section-head">
         <div>
-          ${kicker("06", "Harga")}
+          ${kicker("07", "Harga")}
           <h2 id="harga-title">
             Harga telus, <span class="display-italic">dikira sebelum bayar.</span>
           </h2>
@@ -603,7 +656,7 @@ function bookingShowcase(): SafeHtml | null {
     <div class="container">
       <div class="section-head">
         <div>
-          ${kicker("07", "Tempah dalam talian")}
+          ${kicker("08", "Tempah dalam talian")}
           <h2 id="tempah-title">
             Tempah dalam <span class="display-italic">beberapa minit.</span>
           </h2>
@@ -621,13 +674,13 @@ function bookingShowcase(): SafeHtml | null {
               src="/images/screens/calendar.webp"
               width="720"
               height="${shots.calendar}"
-              alt="Kalendar tempahan LensaRent: tarikh yang sudah penuh tidak boleh dipilih"
+              alt="Langkah pertama tempahan LensaRent: pilih kamera, kemudian pilih tarikh kosong pada kalendar"
               loading="lazy"
               decoding="async"
             />
             <figcaption>
-              <strong>Pilih tarikh kosong</strong>
-              <span>Tarikh yang penuh dikelabukan. Tempoh dan waktu serahan dipaparkan.</span>
+              <strong>Pilih kamera &amp; tarikh</strong>
+              <span>Kalendar menunjukkan tarikh kosong bagi kamera yang anda pilih.</span>
             </figcaption>
           </figure>
         </li>
@@ -675,7 +728,7 @@ function faqSection(): SafeHtml {
   return html`<section class="section" aria-labelledby="soalan-title" id="soalan">
     <div class="container faq-layout">
       <div>
-        ${kicker("08", "Soalan lazim")}
+        ${kicker("09", "Soalan lazim")}
         <h2 id="soalan-title">Soalan <span class="display-italic">sebelum menyewa.</span></h2>
         <div class="contact-card">
           <p><strong>Ada soalan lain?</strong></p>
@@ -694,7 +747,7 @@ function finale(): SafeHtml {
   return html`<section class="finale" aria-labelledby="finale-title">
     <div class="container finale__grid">
       <div class="finale__copy">
-        ${kicker("09", "Sedia?")}
+        ${kicker("11", "Sedia?")}
         <h2 id="finale-title">Sedia untuk cipta <span class="display-italic">momen anda?</span></h2>
         <p>
           Pilih tarikh anda sekarang — harga dikira serta-merta, dan tarikh ditahan sementara anda
@@ -708,12 +761,19 @@ function finale(): SafeHtml {
         </div>
       </div>
       <div class="finale__visual" aria-hidden="true">
-        <p class="finale__price"><small>Mula</small>${pocket.fromPrice}<small>/hari</small></p>
-        ${photo("hero-pocket4p", {
-          sizes: "(min-width: 60rem) 13rem, 30vw",
-          bare: true,
-          className: "finale__camera",
-        })}
+        <p class="finale__price"><small>Mula</small>${fromPrice}<small>/hari</small></p>
+        <div class="finale__duo">
+          ${photo("camera-nikon-z50ii", {
+            sizes: "(min-width: 60rem) 20rem, 50vw",
+            bare: true,
+            className: "finale__camera finale__camera--nikon",
+          })}
+          ${photo("hero-pocket4p", {
+            sizes: "(min-width: 60rem) 8rem, 20vw",
+            bare: true,
+            className: "finale__camera finale__camera--pocket",
+          })}
+        </div>
       </div>
     </div>
   </section>`;
@@ -721,7 +781,9 @@ function finale(): SafeHtml {
 
 function stickyCta(): SafeHtml {
   return html`<div class="sticky-cta" id="sticky-cta" data-hidden="true">
-    <p class="sticky-cta__price">${fromPrice}/hari<small>${basePackage}</small></p>
+    <p class="sticky-cta__price">
+      Mula ${fromPrice}/hari<small>${cameras.map((item) => item.name).join(" · ")}</small>
+    </p>
     <a class="button" href="/tempah">Tempah</a>
   </div>`;
 }
@@ -846,7 +908,7 @@ export const landingPage: Page = {
   script: "/src/main.ts",
   bodyClass: "has-sticky-cta",
   body: (context) =>
-    html`${hero()} ${packagesSection()} ${reasonsSection()} ${inTheBoxSection()} ${stepsSection()}
-    ${trustSection()} ${pricingSection()} ${bookingShowcase()} ${faqSection()} ${leadForm(context)}
-    ${finale()} ${stickyCta()}`,
+    html`${hero()} ${chooserSection()} ${pocketSection()} ${nikonSection()} ${reasonsSection()}
+    ${stepsSection()} ${trustSection()} ${pricingSection()} ${bookingShowcase()} ${faqSection()}
+    ${leadForm(context)} ${finale()} ${stickyCta()}`,
 };

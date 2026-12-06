@@ -159,7 +159,16 @@ describe("landing page (redesign)", () => {
 
   it("has every section of the conversion journey, in order", () => {
     const doc = landing();
-    const ids = ["pakej", "kit", "cara-sewa", "yakin", "harga", "soalan", "semak"];
+    const ids = [
+      "kamera",
+      "kamera-pocket-4p",
+      "kamera-nikon-z50ii",
+      "cara-sewa",
+      "yakin",
+      "harga",
+      "soalan",
+      "semak",
+    ];
     const positions = ids.map((id) => doc.indexOf(`id="${id}"`));
     expect(positions.every((position) => position > 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
@@ -167,12 +176,21 @@ describe("landing page (redesign)", () => {
     expect(doc).toContain('id="sticky-cta"');
   });
 
-  it("labels the price with its package and keeps the deposit out of the hero (v2.1 §3)", () => {
+  it("labels each price with its set and keeps the deposit out of the hero (v2.1 §3)", () => {
     const doc = landing();
-    const hero = doc.slice(doc.indexOf('class="hero"'), doc.indexOf('id="pakej"'));
+    const hero = doc.slice(doc.indexOf('class="hero"'), doc.indexOf('id="kamera"'));
     expect(hero).toContain("RM49");
     expect(hero).toContain("Pakej Standard Combo + hard case");
+    expect(hero).toContain("RM59");
+    expect(hero).toContain("Set dengan kanta 16-50mm");
     expect(hero.toLowerCase()).not.toContain("deposit");
+  });
+
+  it("helps the customer choose: a card and a comparison column per camera (ADR-033)", () => {
+    const doc = landing();
+    expect(doc.match(/<li class="choice">/g)).toHaveLength(2);
+    expect(doc).toContain('<table class="compare">');
+    expect(doc).toContain("Pilih ini jika:");
   });
 
   it("never invents reviews and says so honestly", () => {

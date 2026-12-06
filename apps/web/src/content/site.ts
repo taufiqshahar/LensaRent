@@ -124,6 +124,48 @@ export const nikonSpecs = [
   },
 ];
 
+/**
+ * ADR-033: how the landing page helps a customer choose. Every comparison figure comes
+ * from `specs` (DJI, checked 29 Nov 2026) or `nikonSpecs` (Nikon, checked 6 Dec 2026).
+ */
+export const cameraGuide: Readonly<
+  Record<string, { type: string; tagline: string; pickIf: readonly string[] }>
+> = {
+  "pocket-4p": {
+    type: "Kamera poket bergimbal",
+    tagline: "Untuk vlog, percutian dan rakaman sambil bergerak.",
+    pickIf: [
+      "Anda mahu video kekal stabil sambil berjalan",
+      "Anda mahu kamera kecil yang muat dalam poket",
+      "Anda banyak merakam diri sendiri atau vlog",
+    ],
+  },
+  "nikon-z50ii": {
+    type: "Kamera mirrorless",
+    tagline: "Untuk potret, majlis, produk dan video yang lebih serius.",
+    pickIf: [
+      "Anda mahu gambar dengan rupa kamera sebenar",
+      "Anda merakam orang, majlis atau produk",
+      "Anda selesa dengan jejari (EVF) dan pegangan kamera penuh",
+    ],
+  },
+};
+
+/** The comparison table, row by row: [label, Pocket 4P, Nikon Z50 II]. */
+export const cameraComparison: readonly (readonly [string, string, string])[] = [
+  ["Jenis", "Kamera poket dengan gimbal 3 paksi", "Mirrorless, kanta boleh tukar"],
+  ["Sensor", "1 inci + kamera tele 1/1.28 inci (3x)", "APS-C 20.9 MP"],
+  ["Video", "Sehingga 4K, gerak perlahan 4K/240fps", "4K/60p (crop), Full HD/120p"],
+  ["Kestabilan", "Gimbal 3 paksi", "Kanta VR (Vibration Reduction)"],
+  ["Saiz", "Muat dalam poket", "Sekitar 550 g dengan bateri dan kad"],
+  [
+    "Dalam set",
+    `${kitPieces.toString()} item termasuk hard case`,
+    "Kanta 16-50mm, 2 bateri, kad 64GB, beg",
+  ],
+  ["Add-on", "Vlog Combo, lens filter", "Tiada buat masa ini"],
+];
+
 /** What each add-on contains (v2.1 §2). Keyed by add-on code. */
 export const addOnDetails: Readonly<Record<string, string>> = {
   VLOG_COMBO: `Osmo FrameTap dengan holder strap, DJI Mic Mini 2 Transmitter dan aksesori mic, mini tripod, wrist strap tambahan, kabel FrameTap & mic, carrying bag, dan LionShield 5000mAh Battery Handle (powerbank). ${vlogComboPieces.toString()} item.`,
@@ -136,8 +178,8 @@ export const optionalKit = addOns.map((item) => item.name);
 /** How renting works: the real online flow, step by step. */
 export const steps = [
   {
-    title: "Pilih pakej",
-    text: "Mula dengan Standard Combo + hard case. Tambah Vlog Combo atau lens filter jika perlu.",
+    title: "Pilih kamera",
+    text: "DJI Osmo Pocket 4P atau Nikon Z50 II — setiap satu datang sebagai set lengkap. Untuk Pocket 4P, tambah Vlog Combo atau lens filter jika perlu.",
   },
   {
     title: "Pilih tarikh",
@@ -164,8 +206,8 @@ export const reasons = [
     text: "Bayar hanya untuk hari anda guna. Sesuai untuk percutian, majlis atau projek sekali-sekala.",
   },
   {
-    title: "Set lengkap, sedia guna",
-    text: `Set asas ${kitPieces.toString()} item termasuk hard case. Tambah Vlog Combo atau lens filter hanya bila perlu.`,
+    title: "Dua kamera, set lengkap",
+    text: `Pocket 4P datang dengan ${kitPieces.toString()} item termasuk hard case; Nikon Z50 II dengan kanta 16-50mm, 2 bateri dan beg. Sedia guna sebaik diambil.`,
   },
   {
     title: "Harga telus",
@@ -229,11 +271,15 @@ export interface Faq {
 export const faqs: Faq[] = [
   {
     question: "Bagaimana cara menyewa?",
-    answer: `Tekan "Tempah", pilih pakej dan add-on, pilih tarikh yang masih kosong, isi nama, telefon dan emel, kemudian bayar dalam talian. Anda terima pengesahan dan resit melalui emel. Lebih suka bertanya dahulu? WhatsApp ${phoneDisplay}.`,
+    answer: `Tekan "Tempah", pilih kamera (dan add-on untuk Pocket 4P), pilih tarikh yang masih kosong, isi nama, telefon dan emel, kemudian bayar dalam talian. Anda terima pengesahan dan resit melalui emel. Lebih suka bertanya dahulu? WhatsApp ${phoneDisplay}.`,
   },
   {
-    question: "Apa yang termasuk dalam setiap pakej?",
-    answer: `Set asas (Standard Combo + hard case) ada ${kitPieces.toString()} item: ${kit.join(", ")}. ${addOns.map((item) => `${item.name} (${addOnPrice(item)}): ${addOnDetails[item.code] ?? ""}`).join(" ")}`,
+    question: "Kamera mana yang sesuai untuk saya?",
+    answer: `Pilih DJI Osmo Pocket 4P jika anda banyak merakam video sambil bergerak — vlog, percutian, majlis — dan mahu sesuatu yang kecil dan stabil. Pilih Nikon Z50 II jika anda mahu gambar dan video dengan rupa kamera sebenar: potret, majlis, produk atau kandungan media sosial. Masih ragu? WhatsApp ${phoneDisplay} dan beritahu apa yang anda mahu rakam.`,
+  },
+  {
+    question: "Apa yang termasuk dalam setiap set?",
+    answer: `DJI Osmo Pocket 4P (Standard Combo + hard case, ${kitPieces.toString()} item): ${kit.join(", ")}. ${addOns.map((item) => `${item.name} (${addOnPrice(item)}): ${addOnDetails[item.code] ?? ""}`).join(" ")} Nikon Z50 II: ${nikonKit.join(", ")}.`,
   },
   {
     question: "Bagaimana cara cas bateri semasa sewaan?",

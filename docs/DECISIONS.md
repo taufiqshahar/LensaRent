@@ -783,6 +783,15 @@ Kemas kini 6 Dis 2026 (jawapan pemilik):
 - **Nilai ganti:** kamera + kanta RM3,500 (`NIKON_Z50II`, kumpulan `NIKON_Z50II`); item lain
   set Nikon dibiarkan kosong buat masa ini, atas arahan pemilik.
 
+Landing page disusun semula untuk dua kamera (6 Dis 2026, permintaan pemilik — sebelum ini
+ia berpusat pada Pocket): hero menunjukkan kedua-dua kamera dan harga mula setiap satu;
+seksyen **01 Pilih kamera** (`#kamera`) dengan dua kad "Pilih ini jika:" dan jadual
+perbandingan ringkas; kemudian **02 Pocket 4P** (`#kamera-pocket-4p`, pakej & add-on) dan
+**03 Nikon Z50 II** (`#kamera-nikon-z50ii`, isi set); seksyen umum (kenapa, cara sewa,
+harga, FAQ, borang) menyusul. Tangkapan skrin tempahan dan `og.jpg` dijana semula dengan
+langkah pilih kamera dan kedua-dua kamera. Teks pemilihan (`cameraGuide`,
+`cameraComparison`) berada dalam `content/site.ts`.
+
 Belum ada: unit Nikon sebenar dalam armada production (admin → Unit → Tambah, kamera
 "Nikon Z50 II"); nilai ganti item lain; Jadual 1 PDF pemilik untuk Nikon. Di staging, unit
 ujian `nikonz50ii-01` dimasukkan terus ke D1.
