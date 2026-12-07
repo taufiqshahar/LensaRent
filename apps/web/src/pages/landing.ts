@@ -85,8 +85,7 @@ function hero(): SafeHtml {
       <div class="hero__head">
         ${kicker("", `Sewa kamera · ${areaLine}`)}
         <h1 id="hero-title">
-          Abadikan setiap momen.
-          <span class="display-italic">Tanpa beli kamera mahal.</span>
+          Rakam semua momen. <span class="display-italic">Sewa je, tak payah beli.</span>
         </h1>
       </div>
       <figure class="hero__product hero__duo">
@@ -109,9 +108,9 @@ function hero(): SafeHtml {
       </figure>
       <div class="hero__body">
         <p class="hero__lead">
-          Dua kamera, satu cara tempah yang mudah. DJI Osmo Pocket 4P untuk vlog dan perjalanan,
-          Nikon Z50 II untuk potret, majlis dan produk. Set lengkap, harga dikira terus, tempah
-          dalam talian.
+          Ada dua kamera untuk disewa: DJI Osmo Pocket 4P untuk vlog dan jalan-jalan, Nikon Z50 II
+          untuk potret, majlis dan gambar produk. Semua dah lengkap dalam set — pilih tarikh, tengok
+          harga, terus tempah online.
         </p>
         <ul class="hero__offers" aria-label="Kamera dan harga">
           ${cameras.map(
@@ -129,21 +128,21 @@ function hero(): SafeHtml {
         </ul>
         <div class="hero__actions">
           <a class="button button--large" href="/tempah">Tempah sekarang</a>
-          <a class="button button--large button--light" href="#kamera">Bandingkan kamera</a>
+          <a class="button button--large button--light" href="#kamera">Banding dua kamera</a>
         </div>
       </div>
     </div>
     <div class="container">
       <ul class="facts" aria-label="Ringkasan">
         <li>
-          <strong>${cameras.length.toString()} kamera</strong><span>set lengkap untuk disewa</span>
+          <strong>${cameras.length.toString()} kamera</strong><span>set lengkap, sedia guna</span>
         </li>
         <li>
           <strong>${handoverWindow}</strong
-          ><span>${handoverEveryDay ? "serahan setiap hari" : "waktu serahan"}</span>
+          ><span>${handoverEveryDay ? "ambil & pulang setiap hari" : "waktu ambil & pulang"}</span>
         </li>
         <li><strong>${locationCount} lokasi</strong><span>${areaLine}</span></li>
-        <li><strong>1–${maxDays} hari</strong><span>tempoh sewaan</span></li>
+        <li><strong>1–${maxDays} hari</strong><span>tempoh sewa</span></li>
       </ul>
     </div>
   </section>`;
@@ -162,11 +161,11 @@ function photoNote(): string {
   if (credits.length === 0) return "Gambar di laman ini ialah kit sebenar kami.";
   return `${
     makers.length > 0
-      ? `Gambar bertanda “Gambar: …” ialah gambar rasmi pengeluar (${listBm(makers)}) bagi model dan aksesori yang sama. `
+      ? `Gambar berlabel “Gambar: …” ialah gambar rasmi pengeluar (${listBm(makers)}) untuk model dan aksesori yang sama. `
       : ""
   }${
     illustrated
-      ? "Gambar bertanda “ilustrasi AI” ialah ilustrasi; butiran kecil seperti tulisan pada aksesori mungkin berbeza. "
+      ? "Gambar berlabel “ilustrasi AI” ialah ilustrasi — butiran kecil macam tulisan pada aksesori mungkin lain sikit. "
       : ""
   }Senarai isi set ialah isi sebenar kit kami.`;
 }
@@ -189,12 +188,12 @@ function chooserSection(): SafeHtml {
           ${kicker("01", "Pilih kamera")}
           <h2 id="kamera-title">
             ${cameras.length.toString()} kamera.
-            <span class="display-italic">Pilih yang ikut cara anda merakam.</span>
+            <span class="display-italic">Pilih ikut apa yang nak dirakam.</span>
           </h2>
         </div>
         <p>
-          Satu tempahan, satu kamera. Deposit ${deposit} sama untuk kedua-duanya, dan setiap kamera
-          datang sebagai set lengkap.
+          Satu tempahan untuk satu kamera. Deposit sama je, ${deposit}, dan dua-dua datang dalam set
+          lengkap.
         </p>
       </div>
       <ul class="choices">
@@ -205,7 +204,7 @@ function chooserSection(): SafeHtml {
             <p class="choice__type">${guide?.type ?? ""}</p>
             <h3 class="choice__name">${item.name}</h3>
             <p class="muted">${guide?.tagline ?? ""}</p>
-            <p class="choice__label">Pilih ini jika:</p>
+            <p class="choice__label">Sesuai kalau anda:</p>
             <ul class="choice__list">
               ${(guide?.pickIf ?? []).map((line) => html`<li>${line}</li>`)}
             </ul>
@@ -214,7 +213,7 @@ function chooserSection(): SafeHtml {
             </p>
             <div class="choice__actions">
               <a class="button" href="/tempah?kamera=${item.id}">Tempah ${item.name}</a>
-              <a class="button button--ghost" href="#kamera-${item.id}">Lihat butiran</a>
+              <a class="button button--ghost" href="#kamera-${item.id}">Tengok detail</a>
             </div>
           </li>`;
         })}
@@ -222,7 +221,7 @@ function chooserSection(): SafeHtml {
       <div class="compare-wrap">
         <table class="compare">
           <caption>
-            Perbandingan ringkas
+            Beza ringkas
           </caption>
           <thead>
             <tr>
@@ -265,12 +264,12 @@ function pocketSection(): SafeHtml {
         <div>
           ${kicker("02", pocket.name)}
           <h2 id="pocket-title">
-            Kamera poket. <span class="display-italic">Pakej ikut cara anda merakam.</span>
+            Kecil tapi stabil. <span class="display-italic">Pakej ikut gaya rakaman anda.</span>
           </h2>
         </div>
         <p>
-          Semua sewaan Pocket 4P bermula dengan set asas. Tambah add-on hanya bila anda perlukannya
-          — setiap add-on dicaj ikut hari.
+          Setiap sewaan Pocket 4P dah ada set asas. Nak lebih? Tambah add-on bila perlu je — add-on
+          dicaj ikut hari.
         </p>
       </div>
 
@@ -283,8 +282,8 @@ function pocketSection(): SafeHtml {
           <p class="kicker">${cameraGuide[pocket.id]?.type ?? ""}</p>
           <h3 class="product__name">${pocket.name}</h3>
           <p class="muted">
-            Kamera poket dengan gimbal tiga paksi. Rakaman kekal stabil walaupun anda berjalan atau
-            bercakap sambil memegangnya — sesuai untuk yang mahu hasil kemas tanpa peralatan besar.
+            Kamera poket dengan gimbal 3 paksi. Video tetap stabil walaupun sambil berjalan atau
+            bercakap — hasil kemas tanpa perlu angkut peralatan besar.
           </p>
           <dl class="figures">
             ${highlights.map(
@@ -349,8 +348,8 @@ function pocketSection(): SafeHtml {
                 <h3>${lens.name}</h3>
                 <p class="package__price">+${addOnPrice(lens)}</p>
                 <p class="package__list">
-                  ${lens.options.map((option) => option.name).join(" / ")}, atau kedua-duanya.
-                  ${filterBase} disertakan tanpa caj.
+                  ${lens.options.map((option) => option.name).join(" / ")}, atau dua-dua sekali.
+                  ${filterBase} dah termasuk, tiada caj tambahan.
                 </p>
                 <a
                   class="button button--block button--ghost"
@@ -364,8 +363,8 @@ function pocketSection(): SafeHtml {
       <figure class="detail-strip">
         ${photo("detail-hardcase", { sizes: "(min-width: 48rem) 20rem, 60vw", className: "on-panel" })}
         <figcaption>
-          <strong>LionShield Hard Case dalam set asas.</strong> Kamera dibawa dengan selamat,
-          bersama strap crossbody, wrist strap dan lanyard.
+          <strong>LionShield Hard Case dah ada dalam set asas.</strong> Kamera selamat dibawa ke
+          mana-mana, siap dengan strap crossbody, wrist strap dan lanyard.
         </figcaption>
       </figure>
     </div>
@@ -380,12 +379,12 @@ function nikonSection(): SafeHtml {
         <div>
           ${kicker("03", nikon.name)}
           <h2 id="nikon-title">
-            Kamera sebenar. <span class="display-italic">Tanpa perlu membelinya.</span>
+            Kamera mirrorless. <span class="display-italic">Sewa ikut hari je.</span>
           </h2>
         </div>
         <p>
-          Kamera mirrorless berkanta boleh tukar, bersama kanta zum 16-50mm. Untuk potret, majlis,
-          produk dan video yang mahu rupa "kamera sebenar".
+          Kamera mirrorless dengan kanta zum 16-50mm. Sesuai untuk potret, majlis, gambar produk dan
+          video yang nak nampak lebih pro.
         </p>
       </div>
       <div class="product product--reverse">
@@ -423,8 +422,8 @@ function nikonSection(): SafeHtml {
         <figure class="nikon-set__detail">
           ${photo("detail-nikon-back", { sizes: "(min-width: 60rem) 36rem, 92vw" })}
           <figcaption>
-            Skrin sentuh vari-angle 3.2 inci dan jejari elektronik OLED — rakam dari mana-mana
-            sudut, walaupun di bawah matahari.
+            Skrin sentuh 3.2 inci yang boleh dipusing, dan viewfinder OLED — senang rakam dari sudut
+            mana pun, bawah matahari pun nampak.
           </figcaption>
         </figure>
       </div>
@@ -437,10 +436,10 @@ function reasonsSection(): SafeHtml {
     <div class="container story__grid">
       <div class="story__lead">
         ${kicker("04", `Kenapa ${brand}`)}
-        <h2 id="kenapa-title">Rakam lebih, <span class="display-italic">bimbang kurang.</span></h2>
-        <p class="muted">
-          Perkara yang kami buat untuk memudahkan anda, dari tempahan hingga pemulangan.
-        </p>
+        <h2 id="kenapa-title">
+          Rakam puas-puas, <span class="display-italic">risau kurang.</span>
+        </h2>
+        <p class="muted">Apa yang kami buat supaya semuanya senang — dari tempah sampai pulang.</p>
       </div>
       <ol class="reasons">
         ${reasons.map(
@@ -461,7 +460,9 @@ function stepsSection(): SafeHtml {
       <div class="section-head">
         <div>
           ${kicker("05", "Cara sewa")}
-          <h2 id="cara-title">Lima langkah. <span class="display-italic">Tiada kejutan.</span></h2>
+          <h2 id="cara-title">
+            Lima langkah je. <span class="display-italic">Takde kejutan.</span>
+          </h2>
         </div>
         <p>${slotsNote} ${meetupNote}</p>
       </div>
@@ -484,12 +485,12 @@ function trustSection(): SafeHtml {
       <div>
         ${kicker("06", "Sewa dengan yakin")}
         <h2 id="yakin-title">
-          Menyewa kamera daripada orang baharu?
+          Risau nak sewa dengan orang yang tak kenal?
           <span class="display-italic">Kami faham.</span>
         </h2>
         <p class="muted">
-          Ini yang berlaku pada setiap sewaan — supaya anda tahu apa yang dijangka, dan kami berdua
-          dilindungi.
+          Ni apa yang berlaku setiap kali sewa — supaya anda tahu apa nak dijangka, dan dua-dua
+          pihak terlindung.
         </p>
         <p>
           <a href="/polisi">Polisi sewaan</a> · <a href="/terma">Terma &amp; syarat</a> ·
@@ -507,8 +508,8 @@ function trustSection(): SafeHtml {
           )}
         </ul>
         <p class="honest-note">
-          Kami perniagaan tempatan yang baru bermula, jadi belum ada ulasan untuk dipaparkan. Kami
-          hanya akan menunjukkan ulasan daripada pelanggan sebenar.
+          Kami perniagaan tempatan yang baru bermula, jadi belum ada ulasan untuk ditunjuk. Bila dah
+          ada nanti, kami cuma akan papar ulasan daripada pelanggan sebenar.
         </p>
       </div>
     </div>
@@ -522,10 +523,13 @@ function pricingSection(): SafeHtml {
         <div>
           ${kicker("07", "Harga")}
           <h2 id="harga-title">
-            Harga telus, <span class="display-italic">dikira sebelum bayar.</span>
+            Harga jelas, <span class="display-italic">tahu jumlah sebelum bayar.</span>
           </h2>
         </div>
-        <p>Harga ikut kamera, set lengkap. Setiap 24 jam yang dimulakan dikira satu hari.</p>
+        <p>
+          Harga ikut kamera, untuk set lengkap. Setiap 24 jam dikira satu hari; lebih sikit pun
+          dikira hari baru.
+        </p>
       </div>
       <div class="pricing">
         <div>
@@ -555,7 +559,7 @@ function pricingSection(): SafeHtml {
             )}
           </div>
           <p class="muted small">
-            Deposit ${deposit} untuk setiap kamera, dipulangkan selepas sewaan.
+            Deposit ${deposit} untuk setiap kamera, dapat balik lepas sewaan.
           </p>
           <h3>Add-on ${pocket.name}, dicaj setiap hari</h3>
           <ul class="addon-rates">
@@ -568,23 +572,23 @@ function pricingSection(): SafeHtml {
                 </li>`,
             )}
           </ul>
-          <h3>Caj lain, jika berlaku</h3>
+          <h3>Caj lain (kalau berlaku)</h3>
           <ul class="charges">
             <li>
               <strong>Lewat pulang</strong>
-              Tempoh ihsan ${lateFee.grace.toString()} minit, kemudian ${lateFee.perBlock} bagi
-              setiap ${lateFee.blockHours.toString()} jam, dihadkan kepada ${lateFee.cap} bagi
-              setiap 24 jam.
+              Ada masa ihsan ${lateFee.grace.toString()} minit, lepas tu ${lateFee.perBlock} bagi
+              setiap ${lateFee.blockHours.toString()} jam, maksimum ${lateFee.cap} bagi setiap 24
+              jam.
             </li>
             <li>
               <strong>Pembatalan</strong>
               Lebih ${cancellation.fullAbove.toString()} jam sebelum ambil: bayaran balik penuh.
-              Lebih dekat: tukar tarikh sekali atau caj ${cancellation.fee}.
+              Lebih dekat dari tu: tukar tarikh sekali atau caj ${cancellation.fee}.
               <a href="/polisi">Butiran</a>
             </li>
             <li>
               <strong>Kerosakan atau kehilangan</strong>
-              Mengikut nilai ganti dalam perjanjian sewaan, ditolak daripada deposit.
+              Ikut nilai ganti dalam perjanjian sewaan, ditolak daripada deposit.
             </li>
           </ul>
           <p class="muted small">Sewaan paling lama ${maxDays.toString()} hari. ${meetupNote}</p>
@@ -637,7 +641,7 @@ function pricingSection(): SafeHtml {
             >Pilih tarikh &amp; tempah</a
           >
           <p class="muted small">
-            Anggaran. Jumlah muktamad dikira semula oleh sistem sebelum anda membayar.
+            Ni anggaran je. Jumlah sebenar dikira semula oleh sistem sebelum anda bayar.
           </p>
         </form>
       </div>
@@ -658,12 +662,12 @@ function bookingShowcase(): SafeHtml | null {
         <div>
           ${kicker("08", "Tempah dalam talian")}
           <h2 id="tempah-title">
-            Tempah dalam <span class="display-italic">beberapa minit.</span>
+            Tempah online, <span class="display-italic">siap dalam beberapa minit.</span>
           </h2>
         </div>
         <p>
-          Paparan sebenar sistem tempahan kami. Anda nampak tarikh yang kosong dan jumlah penuh
-          sebelum membayar.
+          Ni paparan sebenar sistem tempahan kami. Anda boleh nampak tarikh kosong dan jumlah penuh
+          sebelum bayar.
         </p>
       </div>
       <ul class="screens">
@@ -680,7 +684,7 @@ function bookingShowcase(): SafeHtml | null {
             />
             <figcaption>
               <strong>Pilih kamera &amp; tarikh</strong>
-              <span>Kalendar menunjukkan tarikh kosong bagi kamera yang anda pilih.</span>
+              <span>Kalendar tunjuk tarikh kosong untuk kamera yang anda pilih.</span>
             </figcaption>
           </figure>
         </li>
@@ -697,7 +701,7 @@ function bookingShowcase(): SafeHtml | null {
             />
             <figcaption>
               <strong>Semak jumlah</strong>
-              <span>Sewa, add-on dan deposit dipaparkan berasingan sebelum bayar.</span>
+              <span>Sewa, add-on dan deposit ditunjuk satu per satu sebelum bayar.</span>
             </figcaption>
           </figure>
         </li>
@@ -713,8 +717,8 @@ function bookingShowcase(): SafeHtml | null {
               decoding="async"
             />
             <figcaption>
-              <strong>Bayar &amp; terima pengesahan</strong>
-              <span>Status tempahan dan resit sentiasa boleh disemak semula.</span>
+              <strong>Bayar &amp; dapat pengesahan</strong>
+              <span>Status tempahan dan resit boleh disemak bila-bila masa.</span>
             </figcaption>
           </figure>
         </li>
@@ -729,10 +733,10 @@ function faqSection(): SafeHtml {
     <div class="container faq-layout">
       <div>
         ${kicker("09", "Soalan lazim")}
-        <h2 id="soalan-title">Soalan <span class="display-italic">sebelum menyewa.</span></h2>
+        <h2 id="soalan-title">Soalan biasa <span class="display-italic">sebelum sewa.</span></h2>
         <div class="contact-card">
           <p><strong>Ada soalan lain?</strong></p>
-          <p class="muted">Kami jawab melalui WhatsApp.</p>
+          <p class="muted">Tanya je kat WhatsApp, kami jawab.</p>
           <a class="button button--whatsapp button--block" href="${whatsappGeneral}" rel="noopener"
             >WhatsApp kami</a
           >
@@ -748,10 +752,10 @@ function finale(): SafeHtml {
     <div class="container finale__grid">
       <div class="finale__copy">
         ${kicker("11", "Sedia?")}
-        <h2 id="finale-title">Sedia untuk cipta <span class="display-italic">momen anda?</span></h2>
+        <h2 id="finale-title">Dah sedia <span class="display-italic">nak rakam?</span></h2>
         <p>
-          Pilih tarikh anda sekarang — harga dikira serta-merta, dan tarikh ditahan sementara anda
-          membayar. Tempah sekurang-kurangnya ${minLeadHours.toString()} jam lebih awal.
+          Pilih tarikh sekarang — harga keluar terus, dan tarikh ditahan masa anda bayar. Tempah
+          sekurang-kurangnya ${minLeadHours.toString()} jam awal.
         </p>
         <div class="hero__actions">
           <a class="button button--large button--ivory" href="/tempah">Tempah sekarang</a>
@@ -808,11 +812,11 @@ function leadForm(context: BuildContext): SafeHtml {
   return html`<section class="section section--paper-2" aria-labelledby="semak-title" id="semak">
     <div class="container ask">
       <div>
-        <p class="kicker"><span class="kicker__index">10</span> Tanya dahulu</p>
-        <h2 id="semak-title">Belum pasti? Tinggalkan nombor anda.</h2>
+        <p class="kicker"><span class="kicker__index">10</span> Tanya dulu</p>
+        <h2 id="semak-title">Belum pasti lagi? Tinggal je nombor anda.</h2>
         <p class="muted">
-          Beritahu kami tarikh yang anda mahu. Kami hubungi anda melalui WhatsApp untuk menjawab
-          soalan dan mengesahkan ketersediaan.
+          Beritahu tarikh yang anda nak. Kami WhatsApp anda untuk jawab soalan dan sahkan tarikh tu
+          masih kosong.
         </p>
       </div>
       <div>
@@ -851,9 +855,7 @@ function leadForm(context: BuildContext): SafeHtml {
             <p class="field__error" id="phone-error" hidden></p>
           </div>
           <div class="field">
-            <label for="desiredDate"
-              >Tarikh diingini <span class="muted">(tidak wajib)</span></label
-            >
+            <label for="desiredDate">Tarikh nak sewa <span class="muted">(tak wajib)</span></label>
             <input
               id="desiredDate"
               name="desiredDate"
@@ -863,7 +865,7 @@ function leadForm(context: BuildContext): SafeHtml {
             <p class="field__error" id="desiredDate-error" hidden></p>
           </div>
           ${select("usage", "Untuk apa?", LEAD_USAGES, LEAD_USAGE_LABELS)}
-          ${select("source", "Dari mana anda tahu tentang kami?", LEAD_SOURCES, LEAD_SOURCE_LABELS)}
+          ${select("source", "Macam mana anda tahu pasal kami?", LEAD_SOURCES, LEAD_SOURCE_LABELS)}
           <div class="field">
             <label class="check">
               <input
@@ -892,7 +894,7 @@ function leadForm(context: BuildContext): SafeHtml {
           </p>
         </noscript>
         <p class="muted">
-          Lebih suka bercakap terus? <a href="${whatsappGeneral}" rel="noopener">WhatsApp kami</a>.
+          Nak cakap terus? <a href="${whatsappGeneral}" rel="noopener">WhatsApp kami</a>.
         </p>
       </div>
     </div>
@@ -904,7 +906,7 @@ export const landingPage: Page = {
   entry: "index",
   path: "/",
   title: `Sewa DJI Osmo Pocket 4P & Nikon Z50 II di ${areaLine} — mula ${fromPrice}/hari | ${brand}`,
-  description: `Sewa kamera DJI Osmo Pocket 4P atau Nikon Z50 II di ${areaLine}, mula ${fromPrice} sehari. Pilih tarikh kosong, lihat jumlah penuh dan tempah dalam talian.`,
+  description: `Sewa kamera DJI Osmo Pocket 4P atau Nikon Z50 II di ${areaLine}, mula ${fromPrice} sehari. Pilih tarikh kosong, tengok jumlah penuh dan tempah online.`,
   script: "/src/main.ts",
   bodyClass: "has-sticky-cta",
   body: (context) =>

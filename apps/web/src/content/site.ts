@@ -35,15 +35,15 @@ export const specs = [
   },
   {
     title: "Video 4K yang lancar",
-    text: "Rakaman sehingga 4K, dengan gerak perlahan sehingga 4K/240fps pada kamera utama.",
+    text: "Rakam sampai 4K, dan slow-mo sampai 4K/240fps guna kamera utama.",
   },
   {
     title: "Gimbal 3 paksi",
-    text: "Gambar kekal stabil walaupun anda berjalan, menaiki kenderaan atau merakam sambil bercakap.",
+    text: "Video tetap stabil walaupun sambil berjalan, naik kenderaan atau rakam sambil bercakap.",
   },
   {
     title: "Warna untuk editing",
-    text: "Profil warna D-Log 2 dengan julat dinamik sehingga 17 stop, sesuai jika anda mahu mewarna semula video.",
+    text: "Profil warna D-Log 2 dengan julat dinamik sampai 17 stop — sesuai kalau nak buat color grading sendiri.",
   },
 ];
 
@@ -108,19 +108,19 @@ export const nikonHighlights = [
 export const nikonSpecs = [
   {
     title: "Sensor APS-C 20.9 MP",
-    text: "Sensor format DX dengan pemproses EXPEED 7 — gambar tajam dan bersih, termasuk dalam cahaya malap.",
+    text: "Sensor DX dengan pemproses EXPEED 7 — gambar tajam dan bersih, dalam cahaya malap pun okay.",
   },
   {
     title: "Autofokus pintar",
-    text: "Mengesan 9 jenis subjek (seperti orang, haiwan dan kenderaan) supaya fokus kekal pada subjek yang bergerak.",
+    text: "Boleh kesan 9 jenis subjek (orang, haiwan, kenderaan dan lain-lain), jadi fokus tak lari walaupun subjek bergerak.",
   },
   {
     title: "Video 4K/60p",
-    text: "Rakaman 4K/60p (crop) dan Full HD/120p untuk gerak perlahan, dengan input mikrofon 3.5 mm dan bicu fon kepala.",
+    text: "Rakam 4K/60p (crop) dan Full HD/120p untuk slow-mo. Ada input mic 3.5 mm dan bicu headphone.",
   },
   {
     title: "Mudah untuk vlog dan selfie",
-    text: "Skrin sentuh vari-angle 3.2 inci boleh dipusing ke hadapan, serta jejari elektronik (EVF) OLED untuk hari yang terik.",
+    text: "Skrin sentuh 3.2 inci boleh dipusing ke depan, dan ada viewfinder elektronik (EVF) OLED untuk hari yang panas terik.",
   },
 ];
 
@@ -133,20 +133,20 @@ export const cameraGuide: Readonly<
 > = {
   "pocket-4p": {
     type: "Kamera poket bergimbal",
-    tagline: "Untuk vlog, percutian dan rakaman sambil bergerak.",
+    tagline: "Untuk vlog, bercuti dan rakam sambil jalan-jalan.",
     pickIf: [
-      "Anda mahu video kekal stabil sambil berjalan",
-      "Anda mahu kamera kecil yang muat dalam poket",
-      "Anda banyak merakam diri sendiri atau vlog",
+      "Nak video stabil walaupun sambil berjalan",
+      "Nak kamera kecil yang muat dalam poket",
+      "Selalu rakam diri sendiri atau buat vlog",
     ],
   },
   "nikon-z50ii": {
     type: "Kamera mirrorless",
-    tagline: "Untuk potret, majlis, produk dan video yang lebih serius.",
+    tagline: "Untuk potret, majlis, gambar produk dan video yang nampak lebih pro.",
     pickIf: [
-      "Anda mahu gambar dengan rupa kamera sebenar",
-      "Anda merakam orang, majlis atau produk",
-      "Anda selesa dengan jejari (EVF) dan pegangan kamera penuh",
+      "Nak gambar dan video yang nampak lebih pro",
+      "Nak rakam orang, majlis atau produk",
+      "Selesa pegang kamera penuh dan guna viewfinder (EVF)",
     ],
   },
 };
@@ -157,20 +157,20 @@ export const cameraComparison: readonly (readonly [string, string, string])[] = 
   ["Sensor", "1 inci + kamera tele 1/1.28 inci (3x)", "APS-C 20.9 MP"],
   ["Video", "Sehingga 4K, gerak perlahan 4K/240fps", "4K/60p (crop), Full HD/120p"],
   ["Kestabilan", "Gimbal 3 paksi", "Kanta VR (Vibration Reduction)"],
-  ["Saiz", "Muat dalam poket", "Sekitar 550 g dengan bateri dan kad"],
+  ["Saiz", "Muat dalam poket", "Lebih kurang 550 g (dengan bateri & kad)"],
   [
     "Dalam set",
     `${kitPieces.toString()} item termasuk hard case`,
     "Kanta 16-50mm, 2 bateri, kad 64GB, beg",
   ],
-  ["Add-on", "Vlog Combo, lens filter", "Tiada buat masa ini"],
+  ["Add-on", "Vlog Combo, lens filter", "Takde buat masa ni"],
 ];
 
 /** What each add-on contains (v2.1 §2). Keyed by add-on code. */
 export const addOnDetails: Readonly<Record<string, string>> = {
   VLOG_COMBO: `Osmo FrameTap dengan holder strap, DJI Mic Mini 2 Transmitter dan aksesori mic, mini tripod, wrist strap tambahan, kabel FrameTap & mic, carrying bag, dan LionShield 5000mAh Battery Handle (powerbank). ${vlogComboPieces.toString()} item.`,
   LENS_FILTER:
-    "Pilih CPL, VND 2-32 atau kedua-duanya — harga sama. Magnetic Filter Base disertakan tanpa caj.",
+    "Pilih CPL, VND 2-32 atau dua-dua sekali — harga sama. Magnetic Filter Base dah termasuk, tiada caj tambahan.",
 };
 
 export const optionalKit = addOns.map((item) => item.name);
@@ -179,51 +179,51 @@ export const optionalKit = addOns.map((item) => item.name);
 export const steps = [
   {
     title: "Pilih kamera",
-    text: "DJI Osmo Pocket 4P atau Nikon Z50 II — setiap satu datang sebagai set lengkap. Untuk Pocket 4P, tambah Vlog Combo atau lens filter jika perlu.",
+    text: "DJI Osmo Pocket 4P atau Nikon Z50 II — dua-dua datang dalam set lengkap. Kalau pilih Pocket 4P, boleh tambah Vlog Combo atau lens filter.",
   },
   {
     title: "Pilih tarikh",
-    text: `Kalendar hanya membenarkan tarikh yang masih kosong. Tempah sekurang-kurangnya ${minLeadHours.toString()} jam lebih awal, sehingga ${maxDays.toString()} hari.`,
+    text: `Kalendar tunjuk tarikh yang masih kosong je. Tempah sekurang-kurangnya ${minLeadHours.toString()} jam awal, paling lama ${maxDays.toString()} hari.`,
   },
   {
-    title: "Bayar dalam talian",
-    text: "Sewa, add-on dan deposit dalam satu bayaran melalui CHIP (FPX, kad atau e-dompet). Tarikh anda ditahan sementara anda membayar.",
+    title: "Bayar online",
+    text: "Sewa, add-on dan deposit dibayar sekali gus melalui CHIP (FPX, kad atau e-wallet). Tarikh anda ditahan masa anda bayar.",
   },
   {
     title: "Ambil kamera",
-    text: `Jumpa kami di ${areaLine}. Bawa MyKad: kami ambil gambarnya di hadapan anda dan terus memulangkannya. Kita semak kit bersama-sama.`,
+    text: `Jumpa kami di ${areaLine}. Bawa MyKad — kami ambil gambarnya depan anda, lepas tu terus pulangkan. Kita semak kit sama-sama.`,
   },
   {
     title: "Pulangkan",
-    text: `Pulangkan pada slot yang dipilih. Selepas unit diperiksa, deposit ${deposit} dipulangkan melalui DuitNow.`,
+    text: `Pulangkan ikut slot yang dipilih. Lepas unit diperiksa, deposit ${deposit} dimasukkan semula melalui DuitNow.`,
   },
 ];
 
 /** Why rent here. Each point is something the business really does. */
 export const reasons = [
   {
-    title: "Lebih jimat daripada membeli",
-    text: "Bayar hanya untuk hari anda guna. Sesuai untuk percutian, majlis atau projek sekali-sekala.",
+    title: "Jimat berbanding beli",
+    text: "Bayar untuk hari yang anda guna je. Sesuai untuk bercuti, majlis atau projek sekali-sekala.",
   },
   {
     title: "Dua kamera, set lengkap",
-    text: `Pocket 4P datang dengan ${kitPieces.toString()} item termasuk hard case; Nikon Z50 II dengan kanta 16-50mm, 2 bateri dan beg. Sedia guna sebaik diambil.`,
+    text: `Pocket 4P datang dengan ${kitPieces.toString()} item termasuk hard case; Nikon Z50 II dengan kanta 16-50mm, 2 bateri dan beg. Ambil terus boleh guna.`,
   },
   {
-    title: "Harga telus",
-    text: "Jumlah dikira serta-merta sebelum anda bayar. Tiada caj tersembunyi; caj lain ditulis dalam polisi.",
+    title: "Harga jelas",
+    text: "Jumlah keluar terus sebelum anda bayar. Takde caj tersembunyi — caj lain semua ada dalam polisi.",
   },
   {
-    title: "Tempah dalam talian",
-    text: "Pilih tarikh kosong, bayar dengan FPX, kad atau e-dompet, dan terima pengesahan serta resit.",
+    title: "Tempah online",
+    text: "Pilih tarikh kosong, bayar guna FPX, kad atau e-wallet, terus dapat pengesahan dan resit.",
   },
   {
-    title: "Serahan dekat dengan anda",
-    text: `Di ${areaLine}, dalam slot masa yang tetap setiap hari.`,
+    title: "Ambil dekat je",
+    text: `Di ${areaLine}, ikut slot masa tetap setiap hari.`,
   },
   {
-    title: "Bantuan melalui WhatsApp",
-    text: "Tanya apa sahaja sebelum menempah, atau semasa anda menggunakan kamera.",
+    title: "Ada apa-apa, WhatsApp je",
+    text: "Tanya apa saja sebelum tempah, atau masa tengah guna kamera.",
   },
 ];
 
@@ -231,37 +231,37 @@ export const reasons = [
 export const trustPoints = [
   {
     title: "Setiap unit diperiksa",
-    text: "Sebelum serahan dan selepas pemulangan, kami ikut senarai semak dan mengambil gambar keadaan unit sebagai rekod bersama.",
+    text: "Sebelum serah dan lepas pulang, kami ikut senarai semak dan ambil gambar keadaan unit sebagai rekod bersama.",
   },
   {
     title: "Deposit dipulangkan",
-    text: `Deposit ${deposit} dipegang sepanjang sewaan dan dipulangkan melalui DuitNow selepas pemeriksaan. Potongan hanya untuk caj lewat, kerosakan atau kehilangan, mengikut polisi bertulis.`,
+    text: `Deposit ${deposit} dipegang sepanjang sewaan dan dipulangkan melalui DuitNow lepas pemeriksaan. Potongan hanya untuk caj lewat, kerosakan atau kehilangan, ikut polisi bertulis.`,
   },
   {
-    title: "MyKad asal tidak ditahan",
-    text: "Kami hanya melihat MyKad dan mengambil gambarnya di hadapan anda, bertanda “untuk sewaan LensaRent sahaja”. Gambar itu dimusnahkan sebaik deposit dipulangkan.",
+    title: "MyKad asal tak ditahan",
+    text: "Kami cuma tengok MyKad dan ambil gambarnya depan anda, bertanda “untuk sewaan LensaRent sahaja”. Gambar tu dimusnahkan sebaik deposit dipulangkan.",
   },
   {
     title: "Bayaran melalui CHIP",
-    text: "Bayaran diproses oleh CHIP. Butiran kad atau akaun bank anda tidak sampai kepada kami.",
+    text: "Bayaran diproses oleh CHIP. Butiran kad atau akaun bank anda tak sampai kepada kami.",
   },
   {
     title: "Polisi ditulis jelas",
-    text: "Terma, pembatalan, lewat pulang dan kerosakan boleh dibaca sebelum anda membayar.",
+    text: "Terma, pembatalan, lewat pulang dan kerosakan semua boleh dibaca dulu sebelum bayar.",
   },
   {
-    title: "Orang sebenar menjawab",
-    text: `WhatsApp ${phoneDisplay}. Anda bercakap terus dengan pemilik ${brand}.`,
+    title: "Yang jawab orang betul",
+    text: `WhatsApp ${phoneDisplay}. Anda bercakap terus dengan pemilik ${brand}, bukan bot.`,
   },
 ];
 
 export const slotsNote = slotTimes
-  ? `Serahan dan pemulangan dibuat ${slotTimes} (waktu Malaysia).`
-  : "Serahan dan pemulangan dibuat dalam slot masa tetap. Slot yang tersedia untuk tarikh anda akan dimaklumkan melalui WhatsApp.";
+  ? `Ambil dan pulang kamera ${slotTimes} (waktu Malaysia).`
+  : "Ambil dan pulang kamera ikut slot masa tetap. Slot untuk tarikh anda akan dimaklumkan melalui WhatsApp.";
 
 export const meetupNote = meetupFree
-  ? `Serahan percuma di ${areaLine}.`
-  : `Serahan di ${areaLine}. Caj lokasi dimaklumkan semasa pengesahan.`;
+  ? `Ambil dan pulang di ${areaLine} — percuma.`
+  : `Ambil dan pulang di ${areaLine}. Caj lokasi dimaklumkan masa pengesahan.`;
 
 export interface Faq {
   question: string;
@@ -270,64 +270,64 @@ export interface Faq {
 
 export const faqs: Faq[] = [
   {
-    question: "Bagaimana cara menyewa?",
-    answer: `Tekan "Tempah", pilih kamera (dan add-on untuk Pocket 4P), pilih tarikh yang masih kosong, isi nama, telefon dan emel, kemudian bayar dalam talian. Anda terima pengesahan dan resit melalui emel. Lebih suka bertanya dahulu? WhatsApp ${phoneDisplay}.`,
+    question: "Macam mana nak sewa?",
+    answer: `Tekan "Tempah", pilih kamera (dan add-on kalau sewa Pocket 4P), pilih tarikh yang masih kosong, isi nama, telefon dan emel, lepas tu bayar online. Pengesahan dan resit akan dihantar ke emel anda. Nak tanya dulu? WhatsApp ${phoneDisplay}.`,
   },
   {
     question: "Kamera mana yang sesuai untuk saya?",
-    answer: `Pilih DJI Osmo Pocket 4P jika anda banyak merakam video sambil bergerak — vlog, percutian, majlis — dan mahu sesuatu yang kecil dan stabil. Pilih Nikon Z50 II jika anda mahu gambar dan video dengan rupa kamera sebenar: potret, majlis, produk atau kandungan media sosial. Masih ragu? WhatsApp ${phoneDisplay} dan beritahu apa yang anda mahu rakam.`,
+    answer: `Ambil DJI Osmo Pocket 4P kalau anda banyak rakam video sambil bergerak — vlog, bercuti, majlis — dan nak kamera yang kecil dan stabil. Ambil Nikon Z50 II kalau nak gambar dan video yang nampak lebih pro: potret, majlis, gambar produk atau content media sosial. Masih tak pasti? WhatsApp ${phoneDisplay} dan cerita apa yang nak dirakam.`,
   },
   {
-    question: "Apa yang termasuk dalam setiap set?",
+    question: "Apa yang ada dalam setiap set?",
     answer: `DJI Osmo Pocket 4P (Standard Combo + hard case, ${kitPieces.toString()} item): ${kit.join(", ")}. ${addOns.map((item) => `${item.name} (${addOnPrice(item)}): ${addOnDetails[item.code] ?? ""}`).join(" ")} Nikon Z50 II: ${nikonKit.join(", ")}.`,
   },
   {
-    question: "Bagaimana cara cas bateri semasa sewaan?",
+    question: "Macam mana nak cas bateri masa sewa?",
     // Nikon: the battery charges in the camera over USB; Nikon supplies no separate charger
     // (imaging.nikon.com spec page, "Power source"). Pocket: USB-C cable is in the base set.
-    answer: `Kedua-dua kamera dicas melalui kabel USB yang disertakan — anda hanya perlukan pengecas telefon USB biasa (adapter dinding atau powerbank). DJI Osmo Pocket 4P dicas melalui kabel USB-C dalam set asas; add-on Vlog Combo turut menyertakan powerbank LionShield 5000mAh. Nikon Z50 II mengecas bateri di dalam kamera melalui kabel USB (tiada pengecas bateri berasingan), dan set Nikon datang dengan 2 bateri: bila satu habis, tukar ke bateri kedua, kemudian cas kedua-duanya di dalam kamera satu demi satu (contohnya semalaman).`,
+    answer: `Dua-dua kamera dicas guna kabel USB yang disertakan — cukup dengan charger telefon USB biasa (adapter dinding atau powerbank). DJI Osmo Pocket 4P dicas guna kabel USB-C dalam set asas; add-on Vlog Combo pun ada powerbank LionShield 5000mAh. Nikon Z50 II cas bateri dalam kamera guna kabel USB (takde charger bateri berasingan). Set Nikon ada 2 bateri: bila satu habis, tukar ke bateri kedua, lepas tu cas dua-dua dalam kamera satu per satu (contohnya masa tidur malam).`,
   },
   {
-    question: "Berapakah harga sewa?",
-    answer: `Rujuk jadual harga. Harga dikira mengikut bilangan hari; setiap 24 jam yang dimulakan dikira satu hari, sehingga ${maxDays.toString()} hari. Add-on dicaj setiap hari sewa. Jumlah penuh dipaparkan sebelum anda membayar.`,
+    question: "Berapa harga sewa?",
+    answer: `Tengok jadual harga. Harga ikut bilangan hari; setiap 24 jam dikira satu hari (lebih sikit pun dikira hari baru), paling lama ${maxDays.toString()} hari. Add-on dicaj setiap hari sewa. Jumlah penuh ditunjuk sebelum anda bayar.`,
   },
   {
-    question: "Perlukah deposit?",
-    answer: `Ya, deposit ${deposit} dibayar bersama sewa. Ia bukan sebahagian daripada harga sewa dan dipulangkan melalui DuitNow selepas unit dipulangkan dan diperiksa, kecuali jika ada caj lewat, kerosakan atau item yang hilang.`,
+    question: "Kena bayar deposit ke?",
+    answer: `Ya, deposit ${deposit} dibayar sekali dengan sewa. Deposit ni bukan sebahagian daripada harga sewa — ia dipulangkan melalui DuitNow lepas kamera dipulangkan dan diperiksa, kecuali kalau ada caj lewat, kerosakan atau barang hilang.`,
   },
   {
-    question: "Bagaimana saya semak tarikh kosong?",
-    answer: `Buka halaman Tempah. Kalendar menunjukkan tarikh yang masih kosong; tarikh yang sudah ditempah tidak boleh dipilih. Tempah sekurang-kurangnya ${minLeadHours.toString()} jam sebelum masa ambil.`,
+    question: "Macam mana nak tengok tarikh kosong?",
+    answer: `Buka halaman Tempah. Kalendar tunjuk tarikh yang masih kosong; tarikh yang dah ditempah tak boleh dipilih. Tempah sekurang-kurangnya ${minLeadHours.toString()} jam sebelum masa ambil.`,
   },
   {
-    question: "Bagaimana cara bayaran?",
+    question: "Macam mana nak bayar?",
     answer:
-      "Dalam talian melalui CHIP: FPX, kad atau e-dompet. Sewa, add-on dan deposit dibayar sekali gus. Tarikh anda ditahan untuk beberapa minit sementara anda membayar; jika bayaran tidak selesai, tarikh dilepaskan secara automatik.",
+      "Online melalui CHIP: FPX, kad atau e-wallet. Sewa, add-on dan deposit dibayar sekali gus. Tarikh anda ditahan beberapa minit masa anda bayar; kalau bayaran tak siap, tarikh tu dilepaskan secara automatik.",
   },
   {
-    question: "Di mana saya ambil dan pulangkan kamera?",
+    question: "Ambil dan pulang kamera kat mana?",
     answer: `Di ${areaLine}. ${slotsNote} ${meetupNote}`,
   },
   {
-    question: "Apakah dokumen yang perlu dibawa?",
+    question: "Kena bawa dokumen apa?",
     answer:
-      "MyKad yang sah. Semasa serahan kami mengambil gambar MyKad (depan dan belakang, bertanda untuk sewaan ini sahaja) dan gambar anda memegang kamera. MyKad asal tidak ditahan, dan gambar itu dimusnahkan sebaik deposit dipulangkan tanpa pertikaian.",
+      "MyKad yang sah. Masa ambil kamera, kami ambil gambar MyKad (depan dan belakang, bertanda untuk sewaan ni sahaja) dan gambar anda pegang kamera. MyKad asal tak ditahan, dan gambar tu dimusnahkan sebaik deposit dipulangkan tanpa pertikaian.",
   },
   {
-    question: "Bagaimana jika kamera rosak atau item hilang?",
+    question: "Kalau kamera rosak atau barang hilang?",
     answer:
-      "Maklumkan kami secepat mungkin. Kerosakan (termasuk haus dan lusuh) dan item yang hilang boleh dicaj mengikut nilai ganti dalam perjanjian sewaan, dan ditolak daripada deposit. Gambar keadaan unit semasa serahan dan pemulangan menjadi rujukan bersama.",
+      "Beritahu kami secepat mungkin. Kerosakan (termasuk haus dan lusuh) dan barang yang hilang boleh dicaj ikut nilai ganti dalam perjanjian sewaan, dan ditolak daripada deposit. Gambar keadaan unit masa ambil dan pulang jadi rujukan bersama.",
   },
   {
-    question: "Bagaimana jika saya lewat memulangkan kamera?",
-    answer: `Ada tempoh ihsan ${lateFee.grace.toString()} minit. Selepas itu, caj ${lateFee.perBlock} dikenakan bagi setiap ${lateFee.blockHours.toString()} jam yang dimulakan, dihadkan kepada ${lateFee.cap} bagi setiap 24 jam.`,
+    question: "Kalau saya lewat pulangkan kamera?",
+    answer: `Ada masa ihsan ${lateFee.grace.toString()} minit. Lepas tu, caj ${lateFee.perBlock} dikenakan bagi setiap ${lateFee.blockHours.toString()} jam yang bermula, maksimum ${lateFee.cap} bagi setiap 24 jam.`,
   },
   {
-    question: "Bagaimana jika saya perlu membatalkan tempahan?",
-    answer: `Lebih ${cancellation.fullAbove.toString()} jam sebelum ambil: bayaran dipulangkan sepenuhnya (tolak caj gerbang pembayaran). Antara ${cancellation.feeFrom.toString()} hingga ${cancellation.fullAbove.toString()} jam: tukar tarikh sekali secara percuma, atau dapatkan bayaran balik tolak ${cancellation.fee}. Kurang ${cancellation.feeFrom.toString()} jam atau tidak hadir: ${cancellation.fee} dilucutkan, baki termasuk deposit dipulangkan.`,
+    question: "Kalau nak batalkan tempahan?",
+    answer: `Lebih ${cancellation.fullAbove.toString()} jam sebelum ambil: bayaran dipulangkan penuh (tolak caj gerbang pembayaran). Antara ${cancellation.feeFrom.toString()} hingga ${cancellation.fullAbove.toString()} jam: tukar tarikh sekali secara percuma, atau dapat bayaran balik tolak ${cancellation.fee}. Kurang ${cancellation.feeFrom.toString()} jam atau tak datang: ${cancellation.fee} dilucutkan, baki termasuk deposit dipulangkan.`,
   },
   {
-    question: `Adakah ${brand} menghantar kamera?`,
-    answer: `Buat masa ini tidak. Serahan dan pemulangan dibuat secara bersemuka di ${areaLine}.`,
+    question: `${brand} ada hantar kamera tak?`,
+    answer: `Buat masa ni tak. Ambil dan pulang kamera dibuat secara bersemuka di ${areaLine}.`,
   },
 ];

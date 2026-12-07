@@ -190,7 +190,7 @@ describe("landing page (redesign)", () => {
     const doc = landing();
     expect(doc.match(/<li class="choice">/g)).toHaveLength(2);
     expect(doc).toContain('<table class="compare">');
-    expect(doc).toContain("Pilih ini jika:");
+    expect(doc).toContain("Sesuai kalau anda:");
   });
 
   it("never invents reviews and says so honestly", () => {
