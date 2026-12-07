@@ -21,7 +21,7 @@ export const BOOKING_STATUS_LABELS: Readonly<Record<BookingStatus, string>> = {
 
 /** What the customer should know or do next, per status. */
 export const BOOKING_STATUS_HELP: Readonly<Record<BookingStatus, string>> = {
-  pending_payment: "Tarikh anda ditahan sementara. Lengkapkan bayaran sebelum masa tamat.",
+  pending_payment: "Tarikh dikunci untuk anda sementara. Lengkapkan bayaran sebelum masa tamat.",
   confirmed: "Bayaran diterima. Kami akan menghubungi anda sebelum hari ambil.",
   ready_for_pickup: "Kamera sudah disediakan. Jumpa anda di lokasi dan slot yang dipilih.",
   active_rental: "Selamat merakam! Sila pulangkan dalam slot pulang yang dipilih.",

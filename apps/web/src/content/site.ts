@@ -196,7 +196,7 @@ export const steps = [
   },
   {
     title: "Bayar online",
-    text: "Sewa, add-on dan deposit dibayar sekali gus melalui CHIP (FPX, kad atau e-wallet). Tarikh anda ditahan masa anda bayar.",
+    text: "Sewa, add-on dan deposit dibayar sekali gus melalui CHIP (FPX, kad atau e-wallet). Tarikh dikunci untuk anda masa anda bayar.",
   },
   {
     title: "Ambil kamera",
@@ -311,7 +311,7 @@ export const faqs: Faq[] = [
   {
     question: "Macam mana nak bayar?",
     answer:
-      "Online melalui CHIP: FPX, kad atau e-wallet. Sewa, add-on dan deposit dibayar sekali gus. Tarikh anda ditahan beberapa minit masa anda bayar; kalau bayaran tak siap, tarikh tu dilepaskan secara automatik.",
+      "Online melalui CHIP: FPX, kad atau e-wallet. Sewa, add-on dan deposit dibayar sekali gus. Tarikh dikunci untuk anda beberapa minit masa anda bayar; kalau bayaran tak siap, tarikh tu dilepaskan secara automatik.",
   },
   {
     question: "Ambil dan pulang kamera kat mana?",

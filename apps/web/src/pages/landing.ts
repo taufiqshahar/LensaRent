@@ -752,8 +752,8 @@ function finale(): SafeHtml {
         ${kicker("11", "Sedia?")}
         <h2 id="finale-title">Dah sedia <span class="display-italic">nak abadikan momen?</span></h2>
         <p>
-          Pilih tarikh sekarang — harga keluar terus, dan tarikh ditahan masa anda bayar. Tempah
-          sekurang-kurangnya ${minLeadHours.toString()} jam awal.
+          Pilih tarikh sekarang — harga keluar terus, dan tarikh dikunci untuk anda masa anda bayar.
+          Tempah sekurang-kurangnya ${minLeadHours.toString()} jam awal.
         </p>
         <div class="hero__actions">
           <a class="button button--large button--ivory" href="/tempah">Tempah sekarang</a>

@@ -251,13 +251,13 @@ function bookingForm(context: BuildContext): SafeHtml {
           <div class="turnstile" id="turnstile"></div>
           ${error("turnstileToken")}
           <button class="button button--block button--large" type="submit">
-            Tahan tarikh &amp; bayar
+            Tempah &amp; bayar
           </button>
           <p class="form-status" id="booking-status" role="status" aria-live="polite"></p>
           <p class="muted small" id="payment-note">
-            Selepas anda tekan butang ini, tarikh ditahan sementara dan anda dibawa ke halaman
-            bayaran CHIP (FPX, kad atau e-dompet). Jika bayaran tidak selesai, tarikh dilepaskan
-            secara automatik. Deposit ${deposit} dipulangkan selepas pemeriksaan.
+            Selepas anda tekan butang ini, tarikh dikunci untuk anda sementara dan anda dibawa ke
+            halaman bayaran CHIP (FPX, kad atau e-dompet). Jika bayaran tidak selesai, tarikh
+            dilepaskan secara automatik. Deposit ${deposit} dipulangkan selepas pemeriksaan.
           </p>
         </aside>
       </form>

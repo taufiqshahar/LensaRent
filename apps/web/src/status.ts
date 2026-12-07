@@ -31,8 +31,8 @@ interface View {
 
 const PAYMENT_NOTES: Readonly<Record<string, string>> = {
   berjaya: "Bayaran anda sedang disahkan. Halaman ini akan dikemas kini sebentar lagi.",
-  gagal: "Bayaran tidak berjaya. Anda boleh cuba sekali lagi sebelum masa tahanan tamat.",
-  batal: "Bayaran dibatalkan. Anda boleh cuba sekali lagi sebelum masa tahanan tamat.",
+  gagal: "Bayaran tidak berjaya. Anda boleh cuba sekali lagi sebelum tempoh kunci tarikh tamat.",
+  batal: "Bayaran dibatalkan. Anda boleh cuba sekali lagi sebelum tempoh kunci tarikh tamat.",
 };
 
 const root = byId("status-app", HTMLElement);
@@ -79,7 +79,7 @@ function render(view: View): void {
       row("Jumlah", rm(view.breakdown.totalPayableSen)),
       view.receiptNo ? row("No. resit", view.receiptNo) : null,
       pending && view.holdExpiresAt
-        ? row("Tahanan tamat", formatMytDateTime(new Date(view.holdExpiresAt)))
+        ? row("Tarikh dikunci sehingga", formatMytDateTime(new Date(view.holdExpiresAt)))
         : null,
     ),
     view.checkoutUrl

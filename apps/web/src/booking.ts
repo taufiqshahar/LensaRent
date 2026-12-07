@@ -84,7 +84,7 @@ function setup(config: Config): void {
   form.hidden = false;
   const note = byId("payment-note", HTMLElement);
   if (note) {
-    note.textContent = `Selepas anda tekan butang ini, tarikh ditahan selama ${config.holdMinutes.toString()} minit dan anda dibawa ke halaman bayaran CHIP (FPX, kad atau e-dompet). Jika bayaran tidak selesai, tarikh dilepaskan secara automatik.`;
+    note.textContent = `Selepas anda tekan butang ini, tarikh dikunci untuk anda selama ${config.holdMinutes.toString()} minit dan anda dibawa ke halaman bayaran CHIP (FPX, kad atau e-dompet). Jika bayaran tidak selesai, tarikh dilepaskan secara automatik.`;
   }
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
 
@@ -328,7 +328,10 @@ function setup(config: Config): void {
           checkoutUrl: string;
         };
         rememberBooking(hold.refCode, hold.lookupToken);
-        setStatus(`Tarikh ditahan (${hold.refCode}). Membawa anda ke halaman bayaran…`, "ok");
+        setStatus(
+          `Tarikh dikunci untuk anda (${hold.refCode}). Membawa anda ke halaman bayaran…`,
+          "ok",
+        );
         window.location.assign(hold.checkoutUrl);
         return;
       }

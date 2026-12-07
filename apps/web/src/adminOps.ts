@@ -846,7 +846,7 @@ function showCalendar(container: HTMLElement): void {
                   lock.kind === "booking"
                     ? "Tempahan"
                     : lock.kind === "hold"
-                      ? "Ditahan"
+                      ? "Menunggu bayaran"
                       : "Penyelenggaraan",
                 ),
                 lock.ref_code
@@ -1094,7 +1094,7 @@ const SETTING_HELP: Readonly<Record<string, string>> = {
   handoverSlots:
     "Slot serahan. daysOfWeek: 0 = Ahad … 6 = Sabtu. kinds: pickup/return. locationIds: ID lokasi.",
   peakPeriods: "Tempoh puncak (buffer lebih panjang): from/to yyyy-MM-dd.",
-  holdMinutes: "Berapa minit tarikh ditahan sementara pelanggan membayar.",
+  holdMinutes: "Berapa minit tarikh dikunci sementara pelanggan membayar.",
   minLeadHours: "Tempahan minimum berapa jam sebelum ambil.",
   buffer: "Jam kosong selepas pemulangan: normalHours / peakHours.",
   retention:

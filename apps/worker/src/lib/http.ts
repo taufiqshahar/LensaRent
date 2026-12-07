@@ -66,7 +66,7 @@ export const API_ERRORS = {
   PAYMENT_UNAVAILABLE: {
     status: 502,
     message:
-      "Sistem pembayaran tidak dapat dihubungi. Tarikh anda tidak ditahan. Sila cuba sebentar lagi.",
+      "Sistem pembayaran tidak dapat dihubungi. Tarikh anda belum dikunci. Sila cuba sebentar lagi.",
   },
   INTERNAL_ERROR: { status: 500, message: "Ralat dalaman. Sila cuba sebentar lagi." },
 } as const satisfies Record<string, { status: number; message: string }>;
