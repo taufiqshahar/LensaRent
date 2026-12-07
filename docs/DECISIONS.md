@@ -782,7 +782,8 @@ Kemas kini 6 Dis 2026 (jawapan pemilik):
   vari-angle 3.2" sentuh, EVF OLED, input mic & bicu fon kepala.
 - **Nilai ganti** (dikemas kini 7 Dis 2026, kumpulan `NIKON_Z50II`): body kamera RM3,500
   (`NIKON_Z50II`), kanta 16-50mm RM899 (`NIKON_LENS_16_50`), bateri RM299 setiap satu
-  (`NIKON_BATTERY`; set ada 2). Kad, beg, strap, kabel dan penutup kanta masih kosong.
+  (`NIKON_BATTERY`; set ada 2), kad 64GB RM40 (`NIKON_SD_64GB`), beg RM50 (`NIKON_BAG`),
+  strap + kabel USB + penutup kanta RM30 sekali (`NIKON_ACCESSORIES`). Jumlah set: RM5,117.
 - **Deposit Nikon kekal RM100** (sama seperti Pocket), keputusan pemilik 7 Dis 2026, walaupun
   nilai ganti set hampir RM5,000. Risiko diterima: perlindungan bergantung pada MyKad dan
   perjanjian sewaan. Pilihan lain yang ditolak buat masa ini: deposit lebih tinggi untuk Nikon,
@@ -798,7 +799,7 @@ langkah pilih kamera dan kedua-dua kamera. Teks pemilihan (`cameraGuide`,
 `cameraComparison`) berada dalam `content/site.ts`.
 
 Belum ada: unit Nikon sebenar dalam armada production (admin → Unit → Tambah, kamera
-"Nikon Z50 II"); nilai ganti kad, beg, strap, kabel dan penutup kanta; Jadual 1 PDF pemilik untuk Nikon. Di staging, unit
+"Nikon Z50 II"); Jadual 1 PDF pemilik untuk Nikon. Di staging, unit
 ujian `nikonz50ii-01` dimasukkan terus ke D1.
 
 ---

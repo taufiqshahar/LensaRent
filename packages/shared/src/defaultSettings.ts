@@ -235,8 +235,8 @@ export const DEFAULT_SETTINGS: AllSettings = {
       },
       {
         // ADR-033: the owner's values for the Nikon set (7 Dec 2026): body RM3,500, kit lens
-        // RM899, battery RM299 each (the set has two). Card, bag, strap, cable and lens cap
-        // are still to come.
+        // RM899, battery RM299 each (the set has two), card RM40, bag RM50, strap + USB cable
+        // + lens cap RM30 together.
         code: "NIKON_Z50II",
         name: "Nikon Z50 II (body kamera)",
         valueSen: 350000,
@@ -254,6 +254,27 @@ export const DEFAULT_SETTINGS: AllSettings = {
         code: "NIKON_BATTERY",
         name: "Bateri Nikon (setiap satu; set ada 2)",
         valueSen: 29900,
+        group: "NIKON_Z50II",
+        estimate: true,
+      },
+      {
+        code: "NIKON_SD_64GB",
+        name: "Kad memori 64GB",
+        valueSen: 4000,
+        group: "NIKON_Z50II",
+        estimate: true,
+      },
+      {
+        code: "NIKON_BAG",
+        name: "Beg bahu kecil",
+        valueSen: 5000,
+        group: "NIKON_Z50II",
+        estimate: true,
+      },
+      {
+        code: "NIKON_ACCESSORIES",
+        name: "Strap kamera, kabel USB dan penutup kanta",
+        valueSen: 3000,
         group: "NIKON_Z50II",
         estimate: true,
       },
