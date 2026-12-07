@@ -85,7 +85,7 @@ function hero(): SafeHtml {
       <div class="hero__head">
         ${kicker("", `Sewa kamera · ${areaLine}`)}
         <h1 id="hero-title">
-          Rakam semua momen. <span class="display-italic">Sewa je, tak payah beli.</span>
+          Gambar cantik, video kemas. <span class="display-italic">Sewa je, tak payah beli.</span>
         </h1>
       </div>
       <figure class="hero__product hero__duo">
@@ -188,7 +188,7 @@ function chooserSection(): SafeHtml {
           ${kicker("01", "Pilih kamera")}
           <h2 id="kamera-title">
             ${cameras.length.toString()} kamera.
-            <span class="display-italic">Pilih ikut apa yang nak dirakam.</span>
+            <span class="display-italic">Pilih ikut apa yang anda nak hasilkan.</span>
           </h2>
         </div>
         <p>
@@ -379,12 +379,12 @@ function nikonSection(): SafeHtml {
         <div>
           ${kicker("03", nikon.name)}
           <h2 id="nikon-title">
-            Kamera mirrorless. <span class="display-italic">Sewa ikut hari je.</span>
+            Gambar tajam, rupa pro. <span class="display-italic">Sewa ikut hari je.</span>
           </h2>
         </div>
         <p>
-          Kamera mirrorless dengan kanta zum 16-50mm. Sesuai untuk potret, majlis, gambar produk dan
-          video yang nak nampak lebih pro.
+          Kamera mirrorless dengan kanta zum 16-50mm. Hebat untuk tangkap gambar — potret, majlis,
+          gambar produk — dan boleh rakam video 4K juga.
         </p>
       </div>
       <div class="product product--reverse">
@@ -422,8 +422,8 @@ function nikonSection(): SafeHtml {
         <figure class="nikon-set__detail">
           ${photo("detail-nikon-back", { sizes: "(min-width: 60rem) 36rem, 92vw" })}
           <figcaption>
-            Skrin sentuh 3.2 inci yang boleh dipusing, dan viewfinder OLED — senang rakam dari sudut
-            mana pun, bawah matahari pun nampak.
+            Skrin sentuh 3.2 inci yang boleh dipusing, dan viewfinder OLED — senang snap gambar atau
+            rakam dari sudut mana pun, bawah matahari pun nampak.
           </figcaption>
         </figure>
       </div>
@@ -436,9 +436,7 @@ function reasonsSection(): SafeHtml {
     <div class="container story__grid">
       <div class="story__lead">
         ${kicker("04", `Kenapa ${brand}`)}
-        <h2 id="kenapa-title">
-          Rakam puas-puas, <span class="display-italic">risau kurang.</span>
-        </h2>
+        <h2 id="kenapa-title">Guna puas-puas, <span class="display-italic">risau kurang.</span></h2>
         <p class="muted">Apa yang kami buat supaya semuanya senang — dari tempah sampai pulang.</p>
       </div>
       <ol class="reasons">
@@ -752,7 +750,7 @@ function finale(): SafeHtml {
     <div class="container finale__grid">
       <div class="finale__copy">
         ${kicker("11", "Sedia?")}
-        <h2 id="finale-title">Dah sedia <span class="display-italic">nak rakam?</span></h2>
+        <h2 id="finale-title">Dah sedia <span class="display-italic">nak abadikan momen?</span></h2>
         <p>
           Pilih tarikh sekarang — harga keluar terus, dan tarikh ditahan masa anda bayar. Tempah
           sekurang-kurangnya ${minLeadHours.toString()} jam awal.

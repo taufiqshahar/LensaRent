@@ -100,26 +100,30 @@ export const nikonKit = [
  */
 export const nikonHighlights = [
   { figure: "20.9 MP", label: "Sensor APS-C" },
-  { figure: "4K/60p", label: "Video" },
   { figure: "30 fps", label: "Tangkapan pantas" },
   { figure: "9", label: "Jenis subjek dikesan AF" },
+  { figure: "4K/60p", label: "Video" },
 ];
 
 export const nikonSpecs = [
   {
-    title: "Sensor APS-C 20.9 MP",
-    text: "Sensor DX dengan pemproses EXPEED 7 — gambar tajam dan bersih, dalam cahaya malap pun okay.",
+    title: "Gambar tajam, sensor APS-C 20.9 MP",
+    text: "Sensor DX yang jauh lebih besar daripada sensor telefon, dengan pemproses EXPEED 7 — gambar tajam dan bersih, dalam cahaya malap pun okay.",
   },
   {
     title: "Autofokus pintar",
     text: "Boleh kesan 9 jenis subjek (orang, haiwan, kenderaan dan lain-lain), jadi fokus tak lari walaupun subjek bergerak.",
   },
   {
-    title: "Video 4K/60p",
+    title: "Tak terlepas momen",
+    text: "Snap sampai 30 gambar sesaat. Pre-Release Capture pula simpan gambar sejurus sebelum butang ditekan sepenuhnya — sesuai untuk anak-anak, haiwan atau aksi laju.",
+  },
+  {
+    title: "Video pun boleh",
     text: "Rakam 4K/60p (crop) dan Full HD/120p untuk slow-mo. Ada input mic 3.5 mm dan bicu headphone.",
   },
   {
-    title: "Mudah untuk vlog dan selfie",
+    title: "Senang snap dari mana-mana sudut",
     text: "Skrin sentuh 3.2 inci boleh dipusing ke depan, dan ada viewfinder elektronik (EVF) OLED untuk hari yang panas terik.",
   },
 ];
@@ -142,17 +146,22 @@ export const cameraGuide: Readonly<
   },
   "nikon-z50ii": {
     type: "Kamera mirrorless",
-    tagline: "Untuk potret, majlis, gambar produk dan video yang nampak lebih pro.",
+    tagline: "Untuk gambar yang tajam dan nampak pro — potret, majlis, produk — dan video 4K juga.",
     pickIf: [
-      "Nak gambar dan video yang nampak lebih pro",
-      "Nak rakam orang, majlis atau produk",
-      "Selesa pegang kamera penuh dan guna viewfinder (EVF)",
+      "Nak gambar yang tajam dan nampak pro",
+      "Nak ambil gambar orang, majlis atau produk",
+      "Nak tangkap subjek yang bergerak — anak-anak, haiwan, sukan",
     ],
   },
 };
 
 /** The comparison table, row by row: [label, Pocket 4P, Nikon Z50 II]. */
 export const cameraComparison: readonly (readonly [string, string, string])[] = [
+  [
+    "Paling sesuai untuk",
+    "Video, vlog, rakam sambil bergerak",
+    "Gambar (foto): potret, majlis, produk",
+  ],
   ["Jenis", "Kamera poket dengan gimbal 3 paksi", "Mirrorless, kanta boleh tukar"],
   ["Sensor", "1 inci + kamera tele 1/1.28 inci (3x)", "APS-C 20.9 MP"],
   ["Video", "Sehingga 4K, gerak perlahan 4K/240fps", "4K/60p (crop), Full HD/120p"],
@@ -275,7 +284,7 @@ export const faqs: Faq[] = [
   },
   {
     question: "Kamera mana yang sesuai untuk saya?",
-    answer: `Ambil DJI Osmo Pocket 4P kalau anda banyak rakam video sambil bergerak — vlog, bercuti, majlis — dan nak kamera yang kecil dan stabil. Ambil Nikon Z50 II kalau nak gambar dan video yang nampak lebih pro: potret, majlis, gambar produk atau content media sosial. Masih tak pasti? WhatsApp ${phoneDisplay} dan cerita apa yang nak dirakam.`,
+    answer: `Ambil DJI Osmo Pocket 4P kalau anda banyak rakam video sambil bergerak — vlog, bercuti, majlis — dan nak kamera yang kecil dan stabil. Ambil Nikon Z50 II kalau fokus anda pada gambar: potret, majlis, gambar produk atau content media sosial yang nampak pro — dan ia boleh rakam video 4K juga. Masih tak pasti? WhatsApp ${phoneDisplay} dan cerita nak guna untuk apa.`,
   },
   {
     question: "Apa yang ada dalam setiap set?",
