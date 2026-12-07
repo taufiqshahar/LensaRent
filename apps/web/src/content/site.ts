@@ -192,7 +192,7 @@ export const steps = [
   },
   {
     title: "Pilih tarikh",
-    text: `Kalendar tunjuk tarikh yang masih kosong je. Tempah sekurang-kurangnya ${minLeadHours.toString()} jam awal, paling lama ${maxDays.toString()} hari.`,
+    text: `Kalendar tunjuk tarikh yang masih kosong je. Book sekurang-kurangnya ${minLeadHours.toString()} jam awal, paling lama ${maxDays.toString()} hari.`,
   },
   {
     title: "Bayar online",
@@ -200,11 +200,11 @@ export const steps = [
   },
   {
     title: "Ambil kamera",
-    text: `Jumpa kami di ${areaLine}. Bawa MyKad — kami ambil gambarnya depan anda, lepas tu terus pulangkan. Kita semak kit sama-sama.`,
+    text: `Jumpa kami di ${areaLine}. Bawa MyKad — kami ambil gambarnya depan anda, lepas tu terus pulangkan. Kita check kit sama-sama.`,
   },
   {
     title: "Pulangkan",
-    text: `Pulangkan ikut slot yang dipilih. Lepas unit diperiksa, deposit ${deposit} dimasukkan semula melalui DuitNow.`,
+    text: `Pulangkan ikut slot yang dipilih. Lepas kamera di-check, deposit ${deposit} dimasukkan semula melalui DuitNow.`,
   },
 ];
 
@@ -220,11 +220,11 @@ export const reasons = [
   },
   {
     title: "Harga jelas",
-    text: "Jumlah keluar terus sebelum anda bayar. Takde caj tersembunyi — caj lain semua ada dalam polisi.",
+    text: "Jumlah keluar terus sebelum anda bayar. Takde hidden charges — caj lain semua ada dalam polisi.",
   },
   {
-    title: "Tempah online",
-    text: "Pilih tarikh kosong, bayar guna FPX, kad atau e-wallet, terus dapat pengesahan dan resit.",
+    title: "Booking online",
+    text: "Pilih tarikh kosong, bayar guna FPX, kad atau e-wallet, terus dapat confirmation dan resit.",
   },
   {
     title: "Ambil dekat je",
@@ -232,7 +232,7 @@ export const reasons = [
   },
   {
     title: "Ada apa-apa, WhatsApp je",
-    text: "Tanya apa saja sebelum tempah, atau masa tengah guna kamera.",
+    text: "Tanya apa saja sebelum book, atau masa tengah guna kamera.",
   },
 ];
 
@@ -240,7 +240,7 @@ export const reasons = [
 export const trustPoints = [
   {
     title: "Setiap unit diperiksa",
-    text: "Sebelum serah dan lepas pulang, kami ikut senarai semak dan ambil gambar keadaan unit sebagai rekod bersama.",
+    text: "Sebelum serah dan lepas pulang, kami ikut checklist dan ambil gambar keadaan kamera sebagai rekod bersama.",
   },
   {
     title: "Deposit dipulangkan",
@@ -280,7 +280,7 @@ export interface Faq {
 export const faqs: Faq[] = [
   {
     question: "Macam mana nak sewa?",
-    answer: `Tekan "Tempah", pilih kamera (dan add-on kalau sewa Pocket 4P), pilih tarikh yang masih kosong, isi nama, telefon dan emel, lepas tu bayar online. Pengesahan dan resit akan dihantar ke emel anda. Nak tanya dulu? WhatsApp ${phoneDisplay}.`,
+    answer: `Tekan "Book", pilih kamera (dan add-on kalau sewa Pocket 4P), pilih tarikh yang masih kosong, isi nama, telefon dan emel, lepas tu bayar online. Confirmation dan resit akan dihantar ke email anda. Nak tanya dulu? WhatsApp ${phoneDisplay}.`,
   },
   {
     question: "Kamera mana yang sesuai untuk saya?",
@@ -298,15 +298,15 @@ export const faqs: Faq[] = [
   },
   {
     question: "Berapa harga sewa?",
-    answer: `Tengok jadual harga. Harga ikut bilangan hari; setiap 24 jam dikira satu hari (lebih sikit pun dikira hari baru), paling lama ${maxDays.toString()} hari. Add-on dicaj setiap hari sewa. Jumlah penuh ditunjuk sebelum anda bayar.`,
+    answer: `Tengok jadual harga. Harga ikut bilangan hari; setiap 24 jam dikira satu hari (lebih sikit pun dikira hari baru), paling lama ${maxDays.toString()} hari. Add-on dicaj setiap hari sewa. Total penuh ditunjuk sebelum anda bayar.`,
   },
   {
     question: "Kena bayar deposit ke?",
     answer: `Ya, deposit ${deposit} dibayar sekali dengan sewa. Deposit ni bukan sebahagian daripada harga sewa — ia dipulangkan melalui DuitNow lepas kamera dipulangkan dan diperiksa, kecuali kalau ada caj lewat, kerosakan atau barang hilang.`,
   },
   {
-    question: "Macam mana nak tengok tarikh kosong?",
-    answer: `Buka halaman Tempah. Kalendar tunjuk tarikh yang masih kosong; tarikh yang dah ditempah tak boleh dipilih. Tempah sekurang-kurangnya ${minLeadHours.toString()} jam sebelum masa ambil.`,
+    question: "Macam mana nak check tarikh kosong?",
+    answer: `Buka page Book. Kalendar tunjuk tarikh yang masih kosong; tarikh yang dah di-book tak boleh dipilih. Book sekurang-kurangnya ${minLeadHours.toString()} jam sebelum masa ambil.`,
   },
   {
     question: "Macam mana nak bayar?",
@@ -332,7 +332,7 @@ export const faqs: Faq[] = [
     answer: `Ada masa ihsan ${lateFee.grace.toString()} minit. Lepas tu, caj ${lateFee.perBlock} dikenakan bagi setiap ${lateFee.blockHours.toString()} jam yang bermula, maksimum ${lateFee.cap} bagi setiap 24 jam.`,
   },
   {
-    question: "Kalau nak batalkan tempahan?",
+    question: "Kalau nak cancel booking?",
     answer: `Lebih ${cancellation.fullAbove.toString()} jam sebelum ambil: bayaran dipulangkan penuh (tolak caj gerbang pembayaran). Antara ${cancellation.feeFrom.toString()} hingga ${cancellation.fullAbove.toString()} jam: tukar tarikh sekali secara percuma, atau dapat bayaran balik tolak ${cancellation.fee}. Kurang ${cancellation.feeFrom.toString()} jam atau tak datang: ${cancellation.fee} dilucutkan, baki termasuk deposit dipulangkan.`,
   },
   {

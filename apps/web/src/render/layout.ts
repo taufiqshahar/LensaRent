@@ -70,7 +70,7 @@ const NAV_LINKS = [
   { href: "/#kamera", label: "Kamera" },
   { href: "/#harga", label: "Harga" },
   { href: "/#cara-sewa", label: "Cara sewa" },
-  { href: "/#soalan", label: "Soalan" },
+  { href: "/#soalan", label: "FAQ" },
   { href: "#hubungi", label: "Hubungi" },
 ] as const;
 
@@ -91,7 +91,7 @@ function header(): SafeHtml {
             <li><a href="${whatsappGeneral}" rel="noopener">WhatsApp ${phoneDisplay}</a></li>
           </ul>
         </details>
-        <a class="button button--small" href="/tempah">Tempah</a>
+        <a class="button button--small" href="/tempah">Book</a>
       </div>
     </div>
   </header>`;
@@ -117,11 +117,11 @@ function footer(): SafeHtml {
       <nav aria-label="Laman">
         <p class="footer__title">Laman</p>
         <ul class="footer__links">
-          <li><a href="/tempah">Tempah</a></li>
+          <li><a href="/tempah">Book online</a></li>
           <li><a href="/#kamera">Kamera</a></li>
           <li><a href="/#harga">Harga</a></li>
           <li><a href="/#cara-sewa">Cara sewa</a></li>
-          <li><a href="/soalan-lazim">Soalan lazim</a></li>
+          <li><a href="/soalan-lazim">FAQ</a></li>
         </ul>
       </nav>
       <nav aria-label="Polisi">

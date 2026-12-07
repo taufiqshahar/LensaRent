@@ -64,13 +64,13 @@ function bookingForm(context: BuildContext): SafeHtml {
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="kicker">Tempah dalam talian</p>
-          <h1>Pilih tarikh, <span class="display-italic">semak jumlah, bayar.</span></h1>
+          <p class="kicker">Booking online</p>
+          <h1>Pilih tarikh, <span class="display-italic">check total, bayar.</span></h1>
         </div>
         <p>
           ${listBm(cameras.map((item) => item.name))}, mula ${fromPrice}/hari. Satu tempahan, satu
-          kamera. Tempah sekurang-kurangnya ${minLeadHours} jam lebih awal, sehingga ${maxDays}
-          hari. Jumlah penuh dipaparkan sebelum anda membayar.
+          kamera. Book sekurang-kurangnya ${minLeadHours} jam awal, paling lama ${maxDays} hari.
+          Total penuh ditunjuk sebelum anda bayar.
         </p>
       </div>
       <div class="card notice" id="booking-closed" hidden role="status">
@@ -250,9 +250,7 @@ function bookingForm(context: BuildContext): SafeHtml {
           </dl>
           <div class="turnstile" id="turnstile"></div>
           ${error("turnstileToken")}
-          <button class="button button--block button--large" type="submit">
-            Tempah &amp; bayar
-          </button>
+          <button class="button button--block button--large" type="submit">Book &amp; bayar</button>
           <p class="form-status" id="booking-status" role="status" aria-live="polite"></p>
           <p class="muted small" id="payment-note">
             Selepas anda tekan butang ini, tarikh dikunci untuk anda sementara dan anda dibawa ke
@@ -275,7 +273,7 @@ export const bookingPage: Page = {
   entry: "tempah",
   path: "/tempah",
   title: "Tempah",
-  description: `Tempah DJI Osmo Pocket 4P dalam talian dengan ${brand}: pilih tarikh, slot dan bayar.`,
+  description: `Book DJI Osmo Pocket 4P atau Nikon Z50 II online dengan ${brand}: pilih kamera, tarikh, slot dan bayar.`,
   script: "/src/booking.ts",
   body: bookingForm,
 };

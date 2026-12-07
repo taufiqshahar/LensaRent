@@ -110,7 +110,7 @@ function hero(): SafeHtml {
         <p class="hero__lead">
           Ada dua kamera untuk disewa: DJI Osmo Pocket 4P untuk vlog dan jalan-jalan, Nikon Z50 II
           untuk potret, majlis dan gambar produk. Semua dah lengkap dalam set — pilih tarikh, tengok
-          harga, terus tempah online.
+          harga, terus book online.
         </p>
         <ul class="hero__offers" aria-label="Kamera dan harga">
           ${cameras.map(
@@ -127,15 +127,16 @@ function hero(): SafeHtml {
           )}
         </ul>
         <div class="hero__actions">
-          <a class="button button--large" href="/tempah">Tempah sekarang</a>
-          <a class="button button--large button--light" href="#kamera">Banding dua kamera</a>
+          <a class="button button--large" href="/tempah">Book sekarang</a>
+          <a class="button button--large button--light" href="#kamera">Compare dua kamera</a>
         </div>
       </div>
     </div>
     <div class="container">
       <ul class="facts" aria-label="Ringkasan">
         <li>
-          <strong>${cameras.length.toString()} kamera</strong><span>set lengkap, sedia guna</span>
+          <strong>${cameras.length.toString()} kamera</strong
+          ><span>full set, terus boleh guna</span>
         </li>
         <li>
           <strong>${handoverWindow}</strong
@@ -212,7 +213,7 @@ function chooserSection(): SafeHtml {
               <small>Mula</small> ${item.fromPrice}<small>/hari · ${setLabel(item.id)}</small>
             </p>
             <div class="choice__actions">
-              <a class="button" href="/tempah?kamera=${item.id}">Tempah ${item.name}</a>
+              <a class="button" href="/tempah?kamera=${item.id}">Book ${item.name}</a>
               <a class="button button--ghost" href="#kamera-${item.id}">Tengok detail</a>
             </div>
           </li>`;
@@ -308,7 +309,7 @@ function pocketSection(): SafeHtml {
           <ul class="package__list">
             ${kit.map((item) => html`<li>${item}</li>`)}
           </ul>
-          <a class="button button--block" href="/tempah?kamera=${pocket.id}">Tempah pakej asas</a>
+          <a class="button button--block" href="/tempah?kamera=${pocket.id}">Book pakej asas</a>
         </li>
         ${
           vlog
@@ -330,7 +331,7 @@ function pocketSection(): SafeHtml {
                 <a
                   class="button button--block button--ghost"
                   href="/tempah?kamera=${pocket.id}&addon=${vlog.code}"
-                  >Tempah dengan Vlog Combo</a
+                  >Book dengan Vlog Combo</a
                 >
               </li>`
             : null
@@ -354,7 +355,7 @@ function pocketSection(): SafeHtml {
                 <a
                   class="button button--block button--ghost"
                   href="/tempah?kamera=${pocket.id}&addon=${lens.code}"
-                  >Tempah dengan lens filter</a
+                  >Book dengan lens filter</a
                 >
               </li>`
             : null
@@ -417,7 +418,7 @@ function nikonSection(): SafeHtml {
           <ul class="package__list">
             ${nikonKit.map((item) => html`<li>${item}</li>`)}
           </ul>
-          <a class="button button--block" href="/tempah?kamera=${nikon.id}">Tempah ${nikon.name}</a>
+          <a class="button button--block" href="/tempah?kamera=${nikon.id}">Book ${nikon.name}</a>
         </div>
         <figure class="nikon-set__detail">
           ${photo("detail-nikon-back", { sizes: "(min-width: 60rem) 36rem, 92vw" })}
@@ -458,9 +459,7 @@ function stepsSection(): SafeHtml {
       <div class="section-head">
         <div>
           ${kicker("05", "Cara sewa")}
-          <h2 id="cara-title">
-            Lima langkah je. <span class="display-italic">Takde kejutan.</span>
-          </h2>
+          <h2 id="cara-title">Lima step je. <span class="display-italic">Takde surprise.</span></h2>
         </div>
         <p>${slotsNote} ${meetupNote}</p>
       </div>
@@ -521,7 +520,7 @@ function pricingSection(): SafeHtml {
         <div>
           ${kicker("07", "Harga")}
           <h2 id="harga-title">
-            Harga jelas, <span class="display-italic">tahu jumlah sebelum bayar.</span>
+            Harga jelas, <span class="display-italic">tahu total sebelum bayar.</span>
           </h2>
         </div>
         <p>
@@ -570,7 +569,7 @@ function pricingSection(): SafeHtml {
                 </li>`,
             )}
           </ul>
-          <h3>Caj lain (kalau berlaku)</h3>
+          <h3>Caj lain (kalau ada)</h3>
           <ul class="charges">
             <li>
               <strong>Lewat pulang</strong>
@@ -593,7 +592,7 @@ function pricingSection(): SafeHtml {
         </div>
 
         <form class="calculator card" id="kalkulator" aria-labelledby="kalkulator-title">
-          <h3 id="kalkulator-title">Kira anggaran</h3>
+          <h3 id="kalkulator-title">Kira harga</h3>
           <label for="calc-camera">Kamera</label>
           <select id="calc-camera" name="product">
             ${cameras.map((item) => html`<option value="${item.id}">${item.name}</option>`)}
@@ -635,11 +634,9 @@ function pricingSection(): SafeHtml {
               <dd data-out="total"></dd>
             </div>
           </dl>
-          <a class="button button--block" href="/tempah" data-out="book"
-            >Pilih tarikh &amp; tempah</a
-          >
+          <a class="button button--block" href="/tempah" data-out="book">Pilih tarikh &amp; book</a>
           <p class="muted small">
-            Ni anggaran je. Jumlah sebenar dikira semula oleh sistem sebelum anda bayar.
+            Ni anggaran je. Total sebenar dikira semula oleh sistem sebelum anda bayar.
           </p>
         </form>
       </div>
@@ -658,13 +655,13 @@ function bookingShowcase(): SafeHtml | null {
     <div class="container">
       <div class="section-head">
         <div>
-          ${kicker("08", "Tempah dalam talian")}
+          ${kicker("08", "Booking online")}
           <h2 id="tempah-title">
-            Tempah online, <span class="display-italic">siap dalam beberapa minit.</span>
+            Book online, <span class="display-italic">siap dalam beberapa minit.</span>
           </h2>
         </div>
         <p>
-          Ni paparan sebenar sistem tempahan kami. Anda boleh nampak tarikh kosong dan jumlah penuh
+          Ni paparan sebenar sistem tempahan kami. Anda boleh nampak tarikh kosong dan total penuh
           sebelum bayar.
         </p>
       </div>
@@ -698,7 +695,7 @@ function bookingShowcase(): SafeHtml | null {
               decoding="async"
             />
             <figcaption>
-              <strong>Semak jumlah</strong>
+              <strong>Check total</strong>
               <span>Sewa, add-on dan deposit ditunjuk satu per satu sebelum bayar.</span>
             </figcaption>
           </figure>
@@ -715,8 +712,8 @@ function bookingShowcase(): SafeHtml | null {
               decoding="async"
             />
             <figcaption>
-              <strong>Bayar &amp; dapat pengesahan</strong>
-              <span>Status tempahan dan resit boleh disemak bila-bila masa.</span>
+              <strong>Bayar &amp; dapat confirmation</strong>
+              <span>Status booking dan resit boleh check bila-bila masa.</span>
             </figcaption>
           </figure>
         </li>
@@ -730,7 +727,7 @@ function faqSection(): SafeHtml {
   return html`<section class="section" aria-labelledby="soalan-title" id="soalan">
     <div class="container faq-layout">
       <div>
-        ${kicker("09", "Soalan lazim")}
+        ${kicker("09", "FAQ")}
         <h2 id="soalan-title">Soalan biasa <span class="display-italic">sebelum sewa.</span></h2>
         <div class="contact-card">
           <p><strong>Ada soalan lain?</strong></p>
@@ -753,10 +750,10 @@ function finale(): SafeHtml {
         <h2 id="finale-title">Dah sedia <span class="display-italic">nak abadikan momen?</span></h2>
         <p>
           Pilih tarikh sekarang — harga keluar terus, dan tarikh dikunci untuk anda masa anda bayar.
-          Tempah sekurang-kurangnya ${minLeadHours.toString()} jam awal.
+          Book sekurang-kurangnya ${minLeadHours.toString()} jam awal.
         </p>
         <div class="hero__actions">
-          <a class="button button--large button--ivory" href="/tempah">Tempah sekarang</a>
+          <a class="button button--large button--ivory" href="/tempah">Book sekarang</a>
           <a class="button button--large button--whatsapp" href="${whatsappGeneral}" rel="noopener"
             >WhatsApp kami</a
           >
@@ -786,7 +783,7 @@ function stickyCta(): SafeHtml {
     <p class="sticky-cta__price">
       Mula ${fromPrice}/hari<small>${cameras.map((item) => item.name).join(" · ")}</small>
     </p>
-    <a class="button" href="/tempah">Tempah</a>
+    <a class="button" href="/tempah">Book</a>
   </div>`;
 }
 
@@ -904,7 +901,7 @@ export const landingPage: Page = {
   entry: "index",
   path: "/",
   title: `Sewa DJI Osmo Pocket 4P & Nikon Z50 II di ${areaLine} — mula ${fromPrice}/hari | ${brand}`,
-  description: `Sewa kamera DJI Osmo Pocket 4P atau Nikon Z50 II di ${areaLine}, mula ${fromPrice} sehari. Pilih tarikh kosong, tengok jumlah penuh dan tempah online.`,
+  description: `Sewa kamera DJI Osmo Pocket 4P atau Nikon Z50 II di ${areaLine}, mula ${fromPrice} sehari. Pilih tarikh kosong, tengok total penuh dan book online.`,
   script: "/src/main.ts",
   bodyClass: "has-sticky-cta",
   body: (context) =>
