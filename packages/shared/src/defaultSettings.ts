@@ -234,11 +234,26 @@ export const DEFAULT_SETTINGS: AllSettings = {
         estimate: false,
       },
       {
-        // ADR-033: the owner's value for the camera with its kit lens (6 Dec 2026). Values
-        // for the rest of the Nikon set are still to come.
+        // ADR-033: the owner's values for the Nikon set (7 Dec 2026): body RM3,500, kit lens
+        // RM899, battery RM299 each (the set has two). Card, bag, strap, cable and lens cap
+        // are still to come.
         code: "NIKON_Z50II",
-        name: "Nikon Z50 II + kanta 16-50mm (kamera)",
+        name: "Nikon Z50 II (body kamera)",
         valueSen: 350000,
+        group: "NIKON_Z50II",
+        estimate: true,
+      },
+      {
+        code: "NIKON_LENS_16_50",
+        name: "Kanta NIKKOR Z DX 16-50mm f/3.5-6.3 VR",
+        valueSen: 89900,
+        group: "NIKON_Z50II",
+        estimate: true,
+      },
+      {
+        code: "NIKON_BATTERY",
+        name: "Bateri Nikon (setiap satu; set ada 2)",
+        valueSen: 29900,
         group: "NIKON_Z50II",
         estimate: true,
       },

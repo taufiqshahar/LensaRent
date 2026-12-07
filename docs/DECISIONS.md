@@ -780,8 +780,9 @@ Kemas kini 6 Dis 2026 (jawapan pemilik):
 - **Spesifikasi** disemak dengan halaman rasmi Nikon (imaging.nikon.com/…/z50_2/): 20.9 MP
   DX, EXPEED 7, AF 9 jenis subjek, sehingga 30 fps, 4K/60p (crop), Full HD/120p, skrin
   vari-angle 3.2" sentuh, EVF OLED, input mic & bicu fon kepala.
-- **Nilai ganti:** kamera + kanta RM3,500 (`NIKON_Z50II`, kumpulan `NIKON_Z50II`); item lain
-  set Nikon dibiarkan kosong buat masa ini, atas arahan pemilik.
+- **Nilai ganti** (dikemas kini 7 Dis 2026, kumpulan `NIKON_Z50II`): body kamera RM3,500
+  (`NIKON_Z50II`), kanta 16-50mm RM899 (`NIKON_LENS_16_50`), bateri RM299 setiap satu
+  (`NIKON_BATTERY`; set ada 2). Kad, beg, strap, kabel dan penutup kanta masih kosong.
 
 Landing page disusun semula untuk dua kamera (6 Dis 2026, permintaan pemilik — sebelum ini
 ia berpusat pada Pocket): hero menunjukkan kedua-dua kamera dan harga mula setiap satu;
@@ -793,7 +794,7 @@ langkah pilih kamera dan kedua-dua kamera. Teks pemilihan (`cameraGuide`,
 `cameraComparison`) berada dalam `content/site.ts`.
 
 Belum ada: unit Nikon sebenar dalam armada production (admin → Unit → Tambah, kamera
-"Nikon Z50 II"); nilai ganti item lain; Jadual 1 PDF pemilik untuk Nikon. Di staging, unit
+"Nikon Z50 II"); nilai ganti kad, beg, strap, kabel dan penutup kanta; Jadual 1 PDF pemilik untuk Nikon. Di staging, unit
 ujian `nikonz50ii-01` dimasukkan terus ke D1.
 
 ---
