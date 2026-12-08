@@ -380,7 +380,7 @@ function nikonSection(): SafeHtml {
         <div>
           ${kicker("03", nikon.name)}
           <h2 id="nikon-title">
-            Gambar tajam, rupa pro. <span class="display-italic">Sewa ikut hari je.</span>
+            Setiap snap, nampak pro. <span class="display-italic">Sewa ikut hari je.</span>
           </h2>
         </div>
         <p>
