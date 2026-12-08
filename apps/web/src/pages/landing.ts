@@ -17,7 +17,6 @@ import {
   handoverWindow,
   lateFee,
   listBm,
-  locationCount,
   maxDays,
   minLeadHours,
   cameras,
@@ -29,6 +28,7 @@ import { photo, photoCredits, screenshots } from "../content/media";
 import {
   addOnDetails,
   areaLine,
+  handoverFact,
   cameraComparison,
   cameraGuide,
   faqs,
@@ -142,7 +142,7 @@ function hero(): SafeHtml {
           <strong>${handoverWindow}</strong
           ><span>${handoverEveryDay ? "ambil & pulang setiap hari" : "waktu ambil & pulang"}</span>
         </li>
-        <li><strong>${locationCount} lokasi</strong><span>${areaLine}</span></li>
+        <li><strong>${handoverFact.figure}</strong><span>${handoverFact.label}</span></li>
         <li><strong>1–${maxDays} hari</strong><span>tempoh sewa</span></li>
       </ul>
     </div>

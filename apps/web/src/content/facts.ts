@@ -79,8 +79,12 @@ export const filterBase =
     ?.name ?? "";
 
 export const locations = settings.meetupLocations.locations.filter((location) => location.active);
-export const locationNames = locations.map((location) => location.name);
-export const meetupFree = locations.every((location) => location.feeSen === 0);
+/** ADR-034: where the customer collects for free (our home) — only the town is published. */
+export const selfLocation = locations.find((location) => location.kind === "self");
+/** ADR-034: delivery to the customer's home, charged per trip. */
+export const deliveryLocations = locations.filter((location) => location.kind === "delivery");
+/** The towns we serve, without repeats: "Parit Buntar", "Nibong Tebal", … */
+export const areas = [...new Set(locations.map((location) => location.area))];
 
 export const cancellation = {
   fullAbove: settings.cancellation.fullRefundAboveHours,
@@ -137,4 +141,3 @@ export const slotTimes = listBm(
 const firstSlot = settings.handoverSlots.slots.find((slot) => slot.active);
 export const handoverWindow = firstSlot ? `${firstSlot.startTime}–${firstSlot.endTime}` : "";
 export const handoverEveryDay = firstSlot?.daysOfWeek.length === 7;
-export const locationCount = locations.length;

@@ -76,9 +76,20 @@ export function addOnsForProduct(
   };
 }
 
+/**
+ * Where a camera changes hands (ADR-034). `self`: the customer comes to us (free).
+ * `delivery`: we go to the customer's home in `area`; the fee is charged per trip, so
+ * the pickup leg and the return leg are each charged on their own.
+ */
+export const LOCATION_KINDS = ["self", "delivery"] as const;
+export type LocationKind = (typeof LOCATION_KINDS)[number];
+
 export interface MeetupLocation {
   id: string;
   name: string;
+  kind: LocationKind;
+  /** The town, for the service-area line on the site ("Parit Buntar"). */
+  area: string;
   feeSen: Sen;
   active: boolean;
 }

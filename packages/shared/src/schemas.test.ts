@@ -76,10 +76,19 @@ describe("DEFAULT_SETTINGS", () => {
     expect(DEFAULT_SETTINGS.maxRentalDays.days).toBe(7);
     const buffer: BufferSettings = DEFAULT_SETTINGS.buffer;
     expect(buffer).toEqual({ normalHours: 2, peakHours: 24 });
-    expect(DEFAULT_SETTINGS.meetupLocations.locations.map((location) => location.name)).toEqual([
-      "Parit Buntar",
-      "Bandar Baharu",
-      "Nibong Tebal",
+    // ADR-034: free at our home, delivery charged per trip.
+    expect(
+      DEFAULT_SETTINGS.meetupLocations.locations.map(({ id, kind, area, feeSen }) => ({
+        id,
+        kind,
+        area,
+        feeSen,
+      })),
+    ).toEqual([
+      { id: "rumah-lensarent", kind: "self", area: "Parit Buntar", feeSen: 0 },
+      { id: "hantar-parit-buntar", kind: "delivery", area: "Parit Buntar", feeSen: 500 },
+      { id: "hantar-nibong-tebal", kind: "delivery", area: "Nibong Tebal", feeSen: 1000 },
+      { id: "hantar-bandar-baharu", kind: "delivery", area: "Bandar Baharu", feeSen: 1000 },
     ]);
   });
 });
@@ -240,7 +249,7 @@ describe("settings validation", () => {
       startTime: "20:00",
       endTime: "22:00",
       kinds: ["pickup", "return"],
-      locationIds: ["parit-buntar"],
+      locationIds: ["rumah-lensarent"],
       active: true,
     };
 

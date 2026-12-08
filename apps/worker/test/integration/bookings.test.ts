@@ -10,6 +10,7 @@ import {
 } from "../../src/lib/bookings";
 import { createChipProvider } from "../../src/lib/chip";
 import { createHasher } from "../../src/lib/crypto";
+import { renderEmail } from "../../src/lib/emails";
 import { createLogger } from "../../src/lib/logger";
 import { TEST_ENV, testDb } from "../helpers";
 import type { FakeChip } from "../support/fakeChip";
@@ -534,6 +535,41 @@ describe("POST /api/webhooks/chip", () => {
       { amount_sen: 1000, note: "LENS_FILTER CPL+VND, 2 hari" },
       { amount_sen: 2000, note: "VLOG_COMBO, 2 hari" },
     ]);
+  });
+
+  it("charges home delivery per trip and asks for the address on WhatsApp (ADR-034)", async () => {
+    const { row, purchase } = await heldBooking({
+      addOns: [],
+      pickupLocationId: "hantar-nibong-tebal",
+      returnLocationId: "hantar-nibong-tebal",
+    });
+    // 2 days: rental RM80 + delivery RM10 + collection RM10 + deposit RM100.
+    expect(row.total_payable_sen).toBe(8000 + 2000 + 10000);
+    expect(purchase.purchase.products.map((product) => product.name)).toContain(
+      "Caj hantar/ambil di rumah",
+    );
+
+    chip.pay(purchase.id);
+    await deliver(purchase.id);
+    const { results } = await db
+      .prepare("SELECT amount_sen FROM ledger_entries WHERE booking_id = ? AND type = 'MEETUP_FEE'")
+      .bind(row.id)
+      .all();
+    expect(results).toEqual([{ amount_sen: 2000 }]);
+
+    const email = await renderEmail(
+      {
+        db,
+        hasher: createHasher("test-pepper-test-pepper-test-pepper"),
+        settings: TEST_SETTINGS,
+        siteOrigin: undefined,
+      },
+      "booking_confirmed",
+      { bookingId: String(row.id) },
+    );
+    expect(email?.text).toContain("Rumah anda di Nibong Tebal");
+    expect(email?.text).toContain("WhatsApp alamat penuh atau pin lokasi");
+    expect(email?.text).not.toContain("Alamat penuh rumah kami");
   });
 
   it("refuses a lens filter without a lens", async () => {

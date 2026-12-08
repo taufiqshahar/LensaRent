@@ -254,7 +254,7 @@ export function checkoutLines(plan: BookingPlan): CheckoutLine[] {
     })),
   ];
   if (breakdown.meetupSen > 0)
-    lines.push({ name: "Caj lokasi serahan", priceSen: breakdown.meetupSen });
+    lines.push({ name: "Caj hantar/ambil di rumah", priceSen: breakdown.meetupSen });
   if (breakdown.depositSen > 0) {
     lines.push({
       name: `Deposit keselamatan ${formatRM(breakdown.depositSen)} (dipulangkan)`,

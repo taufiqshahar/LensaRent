@@ -17,8 +17,8 @@ const settings: QuoteSettings = { ...DEFAULT_SETTINGS, pricing: pocket.pricing }
 const baseInput: QuoteInput = {
   rentalDays: 1,
   addOns: [],
-  pickupLocationId: "parit-buntar",
-  returnLocationId: "parit-buntar",
+  pickupLocationId: "rumah-lensarent",
+  returnLocationId: "rumah-lensarent",
   customerTier: "new",
 };
 
@@ -191,9 +191,23 @@ describe("quote", () => {
       ...settings,
       meetupLocations: {
         locations: [
-          { id: "parit-buntar", name: "Parit Buntar", feeSen: 0, active: true },
-          { id: "nibong-tebal", name: "Nibong Tebal", feeSen: 1000, active: true },
-          { id: "closed", name: "Tutup", feeSen: 0, active: false },
+          {
+            id: "rumah-lensarent",
+            name: "Rumah",
+            kind: "self",
+            area: "Parit Buntar",
+            feeSen: 0,
+            active: true,
+          },
+          {
+            id: "nibong-tebal",
+            name: "Rumah anda di Nibong Tebal",
+            kind: "delivery",
+            area: "Nibong Tebal",
+            feeSen: 1000,
+            active: true,
+          },
+          { id: "closed", name: "Tutup", kind: "self", area: "X", feeSen: 0, active: false },
         ],
       },
     };
@@ -207,6 +221,15 @@ describe("quote", () => {
       );
       expect(both.breakdown.meetupSen).toBe(2000);
       expect(both.breakdown.totalPayableSen).toBe(4900 + 2000 + 10000);
+    });
+
+    it("uses the owner's fees: free at our home, delivery per trip (ADR-034)", () => {
+      const fee = (pickupLocationId: string, returnLocationId: string) =>
+        quote({ ...baseInput, pickupLocationId, returnLocationId }, settings).breakdown.meetupSen;
+      expect(fee("rumah-lensarent", "rumah-lensarent")).toBe(0);
+      expect(fee("hantar-parit-buntar", "rumah-lensarent")).toBe(500);
+      expect(fee("hantar-parit-buntar", "hantar-parit-buntar")).toBe(1000);
+      expect(fee("hantar-nibong-tebal", "hantar-bandar-baharu")).toBe(2000);
     });
 
     it.each(["nowhere", "closed"])("rejects location %s", (locationId) => {

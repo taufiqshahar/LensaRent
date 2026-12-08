@@ -18,7 +18,7 @@ export const TEST_SETTINGS: AllSettings = {
         startTime: "10:00",
         endTime: "11:00",
         kinds: ["pickup", "return"],
-        locationIds: ["parit-buntar", "bandar-baharu", "nibong-tebal"],
+        locationIds: ["rumah-lensarent", "hantar-bandar-baharu", "hantar-nibong-tebal"],
         active: true,
       },
       {
@@ -28,7 +28,7 @@ export const TEST_SETTINGS: AllSettings = {
         startTime: "18:00",
         endTime: "19:00",
         kinds: ["pickup", "return"],
-        locationIds: ["parit-buntar", "bandar-baharu", "nibong-tebal"],
+        locationIds: ["rumah-lensarent", "hantar-bandar-baharu", "hantar-nibong-tebal"],
         active: true,
       },
     ],
@@ -92,10 +92,10 @@ export function period(today: string, startOffset = 2, days = 2) {
     productId: "pocket-4p",
     pickupDate: addDays(today, startOffset),
     pickupSlotId: "pagi",
-    pickupLocationId: "parit-buntar",
+    pickupLocationId: "rumah-lensarent",
     returnDate: addDays(today, startOffset + days),
     returnSlotId: "pagi",
-    returnLocationId: "nibong-tebal",
+    returnLocationId: "rumah-lensarent",
     addOns: [{ code: "LENS_FILTER", options: ["CPL"] }],
   };
 }

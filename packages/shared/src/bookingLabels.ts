@@ -37,7 +37,7 @@ export const BOOKING_STATUS_HELP: Readonly<Record<BookingStatus, string>> = {
 export const LEDGER_TYPE_LABELS: Readonly<Record<LedgerEntryType, string>> = {
   RENTAL: "Sewa",
   ADD_ON: "Tambahan",
-  MEETUP_FEE: "Caj lokasi",
+  MEETUP_FEE: "Caj hantar/ambil",
   DISCOUNT: "Diskaun",
   DEPOSIT_IN: "Deposit diterima",
   DEPOSIT_REFUND: "Deposit dipulangkan",

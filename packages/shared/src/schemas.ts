@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { LEDGER_ENTRY_TYPES } from "./ledger";
-import { CUSTOMER_TIERS } from "./pricing";
+import { CUSTOMER_TIERS, LOCATION_KINDS } from "./pricing";
 import { ACTOR_TYPES, BOOKING_STATUSES } from "./stateMachine";
 import { isDateString, isTimeOfDay } from "./time";
 
@@ -125,6 +125,8 @@ const meetupLocationsSchema = z
         z.object({
           id: slugSchema,
           name: labelSchema,
+          kind: z.enum(LOCATION_KINDS),
+          area: labelSchema,
           feeSen: nonNegativeSenSchema,
           active: z.boolean(),
         }),

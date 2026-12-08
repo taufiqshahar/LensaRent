@@ -7,9 +7,11 @@ import {
   deposit,
   lateFee,
   listBm,
-  locationNames,
+  areas,
+  deliveryLocations,
   maxDays,
-  meetupFree,
+  rm,
+  selfLocation,
   minLeadHours,
   slotTimes,
 } from "./facts";
@@ -19,7 +21,26 @@ import {
  * in `draft()` and blocks a production build until it is (see render/drafts.ts).
  */
 
-export const areaLine = listBm(locationNames);
+export const areaLine = listBm(areas);
+
+/** ADR-034: "Parit Buntar RM5, Nibong Tebal RM10 dan Bandar Baharu RM10". */
+const deliveryLine = listBm(
+  deliveryLocations.map((location) => `${location.area} ${rm(location.feeSen)}`),
+);
+/** The cheapest delivery trip, "RM5" (empty when there is no delivery). */
+export const deliveryFrom =
+  deliveryLocations.length > 0
+    ? rm(Math.min(...deliveryLocations.map((location) => location.feeSen)))
+    : "";
+const homeArea = selfLocation?.area ?? "";
+
+/** The short handover fact for the hero strip. */
+export const handoverFact = deliveryFrom
+  ? {
+      figure: `Hantar dari ${deliveryFrom}`,
+      label: homeArea ? `atau ambil percuma di ${homeArea}` : areaLine,
+    }
+  : { figure: "Ambil percuma", label: homeArea };
 
 /**
  * Checked on 29 Nov 2026 against DJI's official spec sheet and FAQ
@@ -200,7 +221,7 @@ export const steps = [
   },
   {
     title: "Ambil kamera",
-    text: `Jumpa kami di ${areaLine}. Bawa MyKad — kami ambil gambarnya depan anda, lepas tu terus pulangkan. Kita check kit sama-sama.`,
+    text: `${homeArea ? `Ambil sendiri di rumah kami di ${homeArea}` : "Ambil ikut lokasi yang anda pilih"}${deliveryFrom ? `, atau kami hantar ke rumah anda (dari ${deliveryFrom})` : ""}. Bawa MyKad — kami ambil gambarnya depan anda, lepas tu terus pulangkan. Kita check kit sama-sama.`,
   },
   {
     title: "Pulangkan",
@@ -227,8 +248,10 @@ export const reasons = [
     text: "Pilih tarikh kosong, bayar guna FPX, kad atau e-wallet, terus dapat confirmation dan resit.",
   },
   {
-    title: "Ambil dekat je",
-    text: `Di ${areaLine}, ikut slot masa tetap setiap hari.`,
+    title: deliveryFrom ? "Ambil sendiri atau kami hantar" : "Ambil dekat je",
+    text: deliveryFrom
+      ? `Ambil percuma di ${homeArea || areaLine}, atau kami hantar ke rumah anda di ${areaLine} dari ${deliveryFrom} setiap trip.`
+      : `Di ${areaLine}, ikut slot masa tetap setiap hari.`,
   },
   {
     title: "Ada apa-apa, WhatsApp je",
@@ -268,9 +291,21 @@ export const slotsNote = slotTimes
   ? `Ambil dan pulang kamera ${slotTimes} (waktu Malaysia).`
   : "Ambil dan pulang kamera ikut slot masa tetap. Slot untuk tarikh anda akan dimaklumkan melalui WhatsApp.";
 
-export const meetupNote = meetupFree
-  ? `Ambil dan pulang di ${areaLine} — percuma.`
-  : `Ambil dan pulang di ${areaLine}. Caj lokasi dimaklumkan masa pengesahan.`;
+/** Under the location pickers on /tempah. */
+export const handoverHelp = deliveryFrom
+  ? `Pilih "Rumah anda" kalau nak kami hantar atau ambil balik di rumah anda — caj dikira setiap trip. Alamat dikongsi melalui WhatsApp lepas bayar.`
+  : "Alamat dikongsi melalui WhatsApp lepas bayar.";
+
+/** ADR-034: free at our home; delivery charged per trip; addresses only on WhatsApp. */
+export const meetupNote = [
+  homeArea ? `Ambil dan pulang sendiri di rumah kami di ${homeArea} — percuma.` : "",
+  deliveryLocations.length > 0
+    ? `Nak kami hantar dan ambil balik di rumah anda? ${deliveryLine} setiap trip (hantar dan ambil balik dikira berasingan).`
+    : "",
+  "Alamat dikongsi melalui WhatsApp lepas bayar.",
+]
+  .filter((part) => part !== "")
+  .join(" ");
 
 export interface Faq {
   question: string;
@@ -315,7 +350,7 @@ export const faqs: Faq[] = [
   },
   {
     question: "Ambil dan pulang kamera kat mana?",
-    answer: `Di ${areaLine}. ${slotsNote} ${meetupNote}`,
+    answer: `${meetupNote} ${slotsNote}`,
   },
   {
     question: "Kena bawa dokumen apa?",
@@ -337,6 +372,8 @@ export const faqs: Faq[] = [
   },
   {
     question: `${brand} ada hantar kamera tak?`,
-    answer: `Buat masa ni tak. Ambil dan pulang kamera dibuat secara bersemuka di ${areaLine}.`,
+    answer: deliveryFrom
+      ? `Ada — ke rumah anda di ${areaLine}: ${deliveryLine} setiap trip. Pilih "Rumah anda" masa book, lepas bayar WhatsApp alamat atau pin lokasi ke ${phoneDisplay}. Kami serahkan sendiri; tak hantar guna kurier atau pos.`
+      : `Buat masa ni tak. Ambil dan pulang kamera dibuat secara bersemuka di ${areaLine}.`,
   },
 ];

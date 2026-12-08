@@ -11,7 +11,7 @@ import {
   settings,
   whatsappGeneral,
 } from "../content/facts";
-import { areaLine, meetupNote } from "../content/site";
+import { meetupNote } from "../content/site";
 import { draft } from "../render/drafts";
 import type { SafeHtml } from "../render/html";
 import { html } from "../render/html";
@@ -125,6 +125,11 @@ export const privacyPage: Page = {
             <li>
               Tempahan dalam talian: nama, nombor telefon bimbit, alamat emel, tarikh, slot dan
               lokasi serahan, tambahan yang dipilih, jumlah bayaran dan rekod bayaran.
+            </li>
+            <li>
+              Jika anda memilih penghantaran: alamat atau pin lokasi yang anda kongsi melalui
+              WhatsApp, digunakan hanya untuk menghantar dan mengambil balik peralatan. Alamat tidak
+              disimpan dalam sistem tempahan dalam talian.
             </li>
             <li>
               Semasa serahan (syarat wajib sewaan): gambar MyKad anda, depan dan belakang, dengan
@@ -371,7 +376,9 @@ export const guidePage: Page = {
         <h2>Sebelum memulangkan</h2>
         <ul>
           <li>Salin semua rakaman anda. Kami akan memadam storan selepas pemulangan.</li>
-          <li>Pulangkan semua item dalam kit, dalam slot yang dipersetujui di ${areaLine}.</li>
+          <li>
+            Pulangkan semua item dalam kit, dalam slot dan di lokasi yang dipilih semasa tempahan.
+          </li>
         </ul>
         <h2>Deposit</h2>
         <p>

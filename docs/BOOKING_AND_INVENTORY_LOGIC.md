@@ -49,7 +49,7 @@ dipercayai.
 | ----------------- | ------------------------------------------------------------------------- |
 | `rentalSen`       | Jadual di atas                                                            |
 | `addOnsSen`       | Σ (harga add-on sehari × `rentalDays`)                                    |
-| `meetupSen`       | Yuran lokasi pickup + yuran lokasi pemulangan ⚠️                          |
+| `meetupSen`       | Yuran lokasi pickup + yuran lokasi pemulangan, setiap trip (ADR-034)      |
 | `discountSen`     | 0 pada MVP; tidak boleh melebihi caj sewa; tidak pernah menyentuh deposit |
 | `depositSen`      | `depositTiers[tier]` — RM100 rata untuk semua tier                        |
 | `totalPayableSen` | sewa + add-on + meetup − diskaun + deposit                                |

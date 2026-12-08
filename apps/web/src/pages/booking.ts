@@ -11,6 +11,7 @@ import {
   rm,
   whatsappGeneral,
 } from "../content/facts";
+import { handoverHelp } from "../content/site";
 import { addOnInputs } from "../render/addOnInputs";
 import type { SafeHtml } from "../render/html";
 import { html } from "../render/html";
@@ -34,7 +35,7 @@ function locationSelect(id: string, label: string): SafeHtml {
       ${locations.map(
         (location) =>
           html`<option value="${location.id}">
-            ${location.name}${location.feeSen > 0 ? ` (+${rm(location.feeSen)})` : ""}
+            ${location.name} (${location.feeSen > 0 ? `+${rm(location.feeSen)}` : "percuma"})
           </option>`,
       )}
     </select>
@@ -123,15 +124,16 @@ function bookingForm(context: BuildContext): SafeHtml {
             "3",
             "Masa & lokasi serahan",
             html`<div class="booking__pair">
-              <div>
-                ${slotSelect("pickup", "Masa ambil")}
-                ${locationSelect("pickupLocationId", "Lokasi ambil")}
+                <div>
+                  ${slotSelect("pickup", "Masa ambil")}
+                  ${locationSelect("pickupLocationId", "Ambil kamera di")}
+                </div>
+                <div>
+                  ${slotSelect("return", "Masa pulang")}
+                  ${locationSelect("returnLocationId", "Pulang kamera di")}
+                </div>
               </div>
-              <div>
-                ${slotSelect("return", "Masa pulang")}
-                ${locationSelect("returnLocationId", "Lokasi pulang")}
-              </div>
-            </div>`,
+              <p class="muted small">${handoverHelp}</p>`,
           )}
           ${step(
             "4",
@@ -236,7 +238,7 @@ function bookingForm(context: BuildContext): SafeHtml {
               <dd data-out="addons"></dd>
             </div>
             <div>
-              <dt>Caj lokasi</dt>
+              <dt>Caj hantar/ambil</dt>
               <dd data-out="meetup"></dd>
             </div>
             <div>

@@ -804,6 +804,42 @@ ujian `nikonz50ii-01` dimasukkan terus ke D1.
 
 ---
 
+## ADR-034 — Ambil percuma di rumah, hantar ke rumah pelanggan dicaj setiap trip ✅
+
+**Keputusan pemilik (8 Dis 2026).** Tiada lagi "ambil & pulang percuma di tiga lokasi".
+Pelanggan ambil dan pulang kamera **percuma di rumah pemilik (Parit Buntar)**, atau pemilik
+hantar/ambil balik **di rumah pelanggan** dengan caj **setiap trip**: Parit Buntar RM5,
+Nibong Tebal RM10, Bandar Baharu RM10. Hantar dan ambil balik dikira berasingan (contoh:
+hantar ke Nibong Tebal, pulang sendiri ke rumah pemilik = RM10).
+
+**Pelaksanaan.** Tiada logik harga baharu — `quote()` memang sudah caj yuran lokasi ambil +
+yuran lokasi pulang secara berasingan. Yang berubah:
+
+- `meetupLocations` dapat dua medan: `kind` (`self` = datang ke kami, `delivery` = kami ke
+  rumah pelanggan) dan `area` (nama bandar untuk baris kawasan di laman). ID baharu:
+  `rumah-lensarent`, `hantar-parit-buntar`, `hantar-nibong-tebal`, `hantar-bandar-baharu`.
+  `meetupLocations` bukan tetapan boleh-ubah admin (ADR-020), jadi tiada override D1 yang
+  perlu dipindahkan. Slot `malam` melayan keempat-empat lokasi.
+- Salinan laman (`content/site.ts`) dijana daripada `kind`/`area`/`feeSen`: langkah, sebab,
+  FAQ, terma, nota di bawah pilihan lokasi `/tempah`, dan fakta hero "Hantar dari RM5".
+- Label caj: "Caj hantar/ambil" (lejar `MEETUP_FEE` tidak berubah).
+- Emel pengesahan dan peringatan ambil memberitahu di mana alamat dikongsi (lihat bawah).
+
+**Privasi — alamat tidak masuk sistem.**
+
+- _Alamat pemilik:_ laman dan emel hanya menyebut "Rumah LensaRent, Parit Buntar"; alamat
+  penuh dihantar melalui WhatsApp selepas bayar. Alamat rumah tidak terdedah kepada umum.
+- _Alamat pelanggan:_ dikongsi melalui WhatsApp, tidak disimpan dalam D1 (kurang data
+  peribadi, kurang skop PDPA). Polisi privasi menyatakannya.
+
+**Alternatif ditolak.** Ruangan alamat dalam borang (data peribadi tambahan, perlu polisi
+simpanan dan pemadaman; YAGNI pada skala sekarang). Caj sekali setiap tempahan (pemilik
+menanggung dua trip).
+
+**Risiko.** Pelanggan lupa WhatsApp alamat → emel pengesahan dan peringatan sehari sebelum
+mengingatkan. Tempahan staging lama yang merujuk ID lokasi lama memaparkan ID mentah dalam
+emel (data ujian sahaja).
+
 ## Dependency & justifikasi
 
 | Pakej                                                                                           | Di mana        | Sebab                                                                                                                                                                                    |
@@ -864,8 +900,8 @@ Semua ini nilai dalam `settings/*` (boleh diubah tanpa deploy), ditanda `TO CONF
    ✅ Buffer biasa disahkan **2 jam** (28 Nov 2026): pulangan 22:00 selesai sebelum tengah
    malam, jadi pelanggan seterusnya boleh ambil malam berikutnya. (12 jam akan mengunci hari
    itu juga.) Buffer peak 24 jam masih mengunci satu hari selepas pemulangan pada musim puncak.
-6. **Yuran meetup** — yuran lokasi pickup + yuran lokasi pemulangan (kedua-duanya RM0
-   sekarang).
+6. **Yuran meetup** — yuran lokasi pickup + yuran lokasi pemulangan, setiap trip. ✅
+   ADR-034: rumah pemilik RM0; hantar Parit Buntar RM5, Nibong Tebal RM10, Bandar Baharu RM10.
 7. **Sempadan pembatalan** — `> 72 jam` refund penuh; `24–72 jam` inklusif; `< 24 jam`
    lucut RM30.
 

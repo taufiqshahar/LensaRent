@@ -10,7 +10,7 @@ const slots: HandoverSlot[] = [
     startTime: "20:00",
     endTime: "22:00",
     kinds: ["pickup", "return"],
-    locationIds: ["parit-buntar"],
+    locationIds: ["rumah-lensarent"],
     active: true,
   },
   {
@@ -20,7 +20,7 @@ const slots: HandoverSlot[] = [
     startTime: "09:00",
     endTime: "11:00",
     kinds: ["pickup"],
-    locationIds: ["parit-buntar", "nibong-tebal"],
+    locationIds: ["rumah-lensarent", "hantar-nibong-tebal"],
     active: true,
   },
   {
@@ -30,7 +30,7 @@ const slots: HandoverSlot[] = [
     startTime: "12:00",
     endTime: "13:00",
     kinds: ["pickup"],
-    locationIds: ["parit-buntar"],
+    locationIds: ["rumah-lensarent"],
     active: true,
   },
   {
@@ -40,7 +40,7 @@ const slots: HandoverSlot[] = [
     startTime: "07:00",
     endTime: "08:00",
     kinds: ["pickup", "return"],
-    locationIds: ["parit-buntar"],
+    locationIds: ["rumah-lensarent"],
     active: false,
   },
 ];
@@ -63,7 +63,7 @@ describe("resolveSlot", () => {
       date: "2026-12-24",
       slotId: "malam",
       kind: "pickup",
-      locationId: "parit-buntar",
+      locationId: "rumah-lensarent",
     });
     expect(result.ok && result.value.start.toISOString()).toBe("2026-12-24T12:00:00.000Z");
     expect(result.ok && result.value.end.toISOString()).toBe("2026-12-24T14:00:00.000Z");
@@ -78,14 +78,18 @@ describe("resolveSlot", () => {
       "SLOT_NOT_FOR_KIND",
     ],
     ["a weekday slot on Saturday", { date: "2026-12-26" }, "SLOT_NOT_ON_DAY"],
-    ["a location the slot does not serve", { locationId: "nibong-tebal" }, "LOCATION_NOT_SERVED"],
+    [
+      "a location the slot does not serve",
+      { locationId: "hantar-nibong-tebal" },
+      "LOCATION_NOT_SERVED",
+    ],
   ])("refuses %s", (_label, override, problem) => {
     expect(
       resolveSlot(slots, {
         date: "2026-12-24",
         slotId: "malam",
         kind: "pickup",
-        locationId: "parit-buntar",
+        locationId: "rumah-lensarent",
         ...override,
       }),
     ).toEqual({ ok: false, problem });

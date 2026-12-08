@@ -50,12 +50,11 @@ function render(content: Content, settings: AllSettings): RenderedEmail {
   const contact = `WhatsApp ${formatMyMobile(settings.businessInfo.whatsappE164)}`;
   const footer = `${brand} · ${contact}`;
   const linkText = content.link ? [`${content.link.label}: ${content.link.url}`] : [];
-  const text = [...content.paragraphs, ...linkText, "", footer].join("\n\n");
+  const paragraphs = content.paragraphs.filter((paragraph) => paragraph !== "");
+  const text = [...paragraphs, ...linkText, "", footer].join("\n\n");
   const html = [
     '<!doctype html><html lang="ms"><body style="font-family:sans-serif;line-height:1.5">',
-    ...content.paragraphs.map(
-      (paragraph) => `<p>${escapeHtml(paragraph).replaceAll("\n", "<br>")}</p>`,
-    ),
+    ...paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph).replaceAll("\n", "<br>")}</p>`),
     content.link
       ? `<p><a href="${escapeHtml(content.link.url)}">${escapeHtml(content.link.label)}</a></p>`
       : "",
@@ -67,6 +66,27 @@ function render(content: Content, settings: AllSettings): RenderedEmail {
 
 function locationName(settings: AllSettings, id: string): string {
   return settings.meetupLocations.locations.find((location) => location.id === id)?.name ?? id;
+}
+
+/**
+ * ADR-034: addresses never enter the system. Our home address goes to the customer on
+ * WhatsApp; a customer who chose delivery sends theirs the same way.
+ */
+function addressNote(booking: BookingRow, settings: AllSettings): string {
+  const kinds = [booking.pickup_location_id, booking.return_location_id].map(
+    (id) => settings.meetupLocations.locations.find((location) => location.id === id)?.kind,
+  );
+  const phone = formatMyMobile(settings.businessInfo.whatsappE164);
+  return [
+    kinds.includes("delivery")
+      ? `Anda pilih penghantaran ke rumah: sila WhatsApp alamat penuh atau pin lokasi ke ${phone} sebelum hari ambil.`
+      : "",
+    kinds.includes("self")
+      ? `Alamat penuh rumah kami akan dihantar melalui WhatsApp (${phone}).`
+      : "",
+  ]
+    .filter((line) => line !== "")
+    .join("\n");
 }
 
 function schedule(booking: BookingRow, settings: AllSettings): string {
@@ -107,6 +127,7 @@ async function bookingContent(
           `Salam ${booking.customer_name},`,
           `Terima kasih. Bayaran diterima dan tempahan ${ref} telah disahkan.`,
           schedule(booking, settings),
+          addressNote(booking, settings),
           [
             `Jumlah dibayar: ${formatRM(booking.total_payable_sen)}`,
             `Termasuk deposit keselamatan ${formatRM(booking.deposit_sen)}, dipulangkan selepas pemeriksaan kamera.`,
@@ -125,6 +146,7 @@ async function bookingContent(
           `Salam ${booking.customer_name},`,
           `Ini peringatan untuk tempahan ${ref}.`,
           schedule(booking, settings),
+          addressNote(booking, settings),
           "Sila bawa MyKad. Jika ada perubahan, hubungi kami melalui WhatsApp secepat mungkin.",
         ],
         link: await statusLink(context, booking),

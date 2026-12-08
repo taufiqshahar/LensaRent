@@ -16,10 +16,10 @@ const period = {
   productId: "pocket-4p",
   pickupDate: "2026-12-24",
   pickupSlotId: "malam",
-  pickupLocationId: "parit-buntar",
+  pickupLocationId: "rumah-lensarent",
   returnDate: "2026-12-26",
   returnSlotId: "malam",
-  returnLocationId: "parit-buntar",
+  returnLocationId: "rumah-lensarent",
 };
 
 const hold = {
@@ -98,7 +98,7 @@ describe("planBooking", () => {
           startTime: "10:00",
           endTime: "11:00",
           kinds: ["pickup", "return"],
-          locationIds: ["parit-buntar", "nibong-tebal"],
+          locationIds: ["rumah-lensarent", "hantar-nibong-tebal"],
           active: true,
         },
         {
@@ -108,7 +108,7 @@ describe("planBooking", () => {
           startTime: "20:00",
           endTime: "21:00",
           kinds: ["return"],
-          locationIds: ["parit-buntar"],
+          locationIds: ["rumah-lensarent"],
           active: true,
         },
       ],
@@ -118,10 +118,10 @@ describe("planBooking", () => {
     productId: "pocket-4p",
     pickupDate: "2026-12-10",
     pickupSlotId: "pagi",
-    pickupLocationId: "parit-buntar",
+    pickupLocationId: "rumah-lensarent",
     returnDate: "2026-12-12",
     returnSlotId: "pagi",
-    returnLocationId: "parit-buntar",
+    returnLocationId: "rumah-lensarent",
     addOns: [{ code: "LENS_FILTER", options: ["CPL"] }],
   };
 
@@ -170,13 +170,13 @@ describe("planBooking", () => {
     ],
     [
       "a pickup slot not served at the location",
-      { pickupLocationId: "bandar-baharu" },
+      { pickupLocationId: "hantar-bandar-baharu" },
       "pickupLocationId",
       "LOCATION_NOT_SERVED",
     ],
     [
       "a return slot not served at the location",
-      { returnSlotId: "malam", returnLocationId: "nibong-tebal" },
+      { returnSlotId: "malam", returnLocationId: "hantar-nibong-tebal" },
       "returnLocationId",
       "LOCATION_NOT_SERVED",
     ],
@@ -243,10 +243,10 @@ describe("the owner's schedule (default settings)", () => {
     productId: "pocket-4p",
     pickupDate,
     pickupSlotId: "malam",
-    pickupLocationId: "parit-buntar",
+    pickupLocationId: "rumah-lensarent",
     returnDate,
     returnSlotId: "malam",
-    returnLocationId: "nibong-tebal",
+    returnLocationId: "hantar-nibong-tebal",
     addOns: [],
   });
 
@@ -267,10 +267,10 @@ describe("products (ADR-033)", () => {
     productId: "nikon-z50ii",
     pickupDate: "2026-12-05",
     pickupSlotId: "malam",
-    pickupLocationId: "parit-buntar",
+    pickupLocationId: "rumah-lensarent",
     returnDate: "2026-12-07",
     returnSlotId: "malam",
-    returnLocationId: "parit-buntar",
+    returnLocationId: "rumah-lensarent",
     addOns: [] as { code: string; options: string[] }[],
   };
 

@@ -2,7 +2,7 @@ import {
   brand,
   fromPrice,
   listBm,
-  locationNames,
+  areas,
   phoneDisplay,
   settings,
   whatsappGeneral,
@@ -104,8 +104,8 @@ function footer(): SafeHtml {
       <div>
         <a class="brand" href="/">${brandMark()}</a>
         <p class="footer__about">
-          Sewa DJI Osmo Pocket 4P dan Nikon Z50 II di ${listBm(locationNames)}. Set lengkap, harga
-          telus dan tempahan dalam talian.
+          Sewa DJI Osmo Pocket 4P dan Nikon Z50 II di ${listBm(areas)}. Set lengkap, harga telus dan
+          tempahan dalam talian.
         </p>
         <p>
           <a class="button button--whatsapp" href="${whatsappGeneral}" rel="noopener"

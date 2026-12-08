@@ -70,9 +70,41 @@ export const DEFAULT_SETTINGS: AllSettings = {
   },
   meetupLocations: {
     locations: [
-      { id: "parit-buntar", name: "Parit Buntar", feeSen: 0, active: true },
-      { id: "bandar-baharu", name: "Bandar Baharu", feeSen: 0, active: true },
-      { id: "nibong-tebal", name: "Nibong Tebal", feeSen: 0, active: true },
+      // Owner, 8 Dec 2026 (ADR-034): collecting at our home is free; delivery to the
+      // customer's home is charged per trip. Only the town is published — the full address
+      // goes to the customer on WhatsApp after payment, and theirs comes back the same way.
+      {
+        id: "rumah-lensarent",
+        name: "Rumah LensaRent, Parit Buntar",
+        kind: "self",
+        area: "Parit Buntar",
+        feeSen: 0,
+        active: true,
+      },
+      {
+        id: "hantar-parit-buntar",
+        name: "Rumah anda di Parit Buntar",
+        kind: "delivery",
+        area: "Parit Buntar",
+        feeSen: 500,
+        active: true,
+      },
+      {
+        id: "hantar-nibong-tebal",
+        name: "Rumah anda di Nibong Tebal",
+        kind: "delivery",
+        area: "Nibong Tebal",
+        feeSen: 1000,
+        active: true,
+      },
+      {
+        id: "hantar-bandar-baharu",
+        name: "Rumah anda di Bandar Baharu",
+        kind: "delivery",
+        area: "Bandar Baharu",
+        feeSen: 1000,
+        active: true,
+      },
     ],
   },
   // Confirmed by the owner (28 Nov 2026): one slot every day, 21:00–22:00 MYT, at every
@@ -86,7 +118,12 @@ export const DEFAULT_SETTINGS: AllSettings = {
         startTime: "21:00",
         endTime: "22:00",
         kinds: ["pickup", "return"],
-        locationIds: ["parit-buntar", "bandar-baharu", "nibong-tebal"],
+        locationIds: [
+          "rumah-lensarent",
+          "hantar-parit-buntar",
+          "hantar-nibong-tebal",
+          "hantar-bandar-baharu",
+        ],
         active: true,
       },
     ],
