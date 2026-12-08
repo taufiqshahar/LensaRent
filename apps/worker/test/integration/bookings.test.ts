@@ -565,7 +565,7 @@ describe("POST /api/webhooks/chip", () => {
         siteOrigin: undefined,
       },
       "booking_confirmed",
-      { bookingId: String(row.id) },
+      { bookingId: row.id },
     );
     expect(email?.text).toContain("Rumah anda di Nibong Tebal");
     expect(email?.text).toContain("WhatsApp alamat penuh atau pin lokasi");
