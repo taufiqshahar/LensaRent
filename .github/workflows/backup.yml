@@ -59,13 +59,27 @@ jobs:
       - if: steps.ready.outputs.run == 'true'
         run: pnpm install --frozen-lockfile
 
+      # Until `wrangler d1 create lensarent-production` has run, wrangler.toml holds a
+      # placeholder id and the export fails with "database could not be found". Back up
+      # staging meanwhile, so the nightly run stays green and the pipeline keeps being tested.
+      - name: Choose the database
+        if: steps.ready.outputs.run == 'true'
+        run: |
+          db_env="$TARGET"
+          if [ "$TARGET" = production ] \
+            && grep -q '00000000-0000-0000-0000-000000000002' apps/worker/wrangler.toml; then
+            echo "::warning::Production D1 not created yet (placeholder id); backing up staging instead."
+            db_env=staging
+          fi
+          echo "DB_ENV=$db_env" >> "$GITHUB_ENV"
+
       - name: Export
         if: steps.ready.outputs.run == 'true'
         working-directory: apps/worker
         run: |
           stamp="$(date -u +%Y-%m-%dT%H%MZ)"
           echo "STAMP=$stamp" >> "$GITHUB_ENV"
-          npx wrangler d1 export DB --remote --env "$TARGET" --output "$RUNNER_TEMP/d1.sql"
+          npx wrangler d1 export DB --remote --env "$DB_ENV" --output "$RUNNER_TEMP/d1.sql"
 
       - name: Verify by restoring into a throw-away database
         if: steps.ready.outputs.run == 'true'
@@ -77,6 +91,6 @@ jobs:
         working-directory: apps/worker
         run: |
           gzip -9 "$RUNNER_TEMP/d1.sql"
-          npx wrangler r2 object put "lensarent-backups/d1/$TARGET/$STAMP.sql.gz" \
+          npx wrangler r2 object put "lensarent-backups/d1/$DB_ENV/$STAMP.sql.gz" \
             --file "$RUNNER_TEMP/d1.sql.gz" --content-type application/gzip --remote
           rm -f "$RUNNER_TEMP/d1.sql.gz"
