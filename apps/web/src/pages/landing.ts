@@ -420,13 +420,24 @@ function nikonSection(): SafeHtml {
           </ul>
           <a class="button button--block" href="/tempah?kamera=${nikon.id}">Book ${nikon.name}</a>
         </div>
-        <figure class="nikon-set__detail">
-          ${photo("detail-nikon-back", { sizes: "(min-width: 60rem) 36rem, 92vw" })}
-          <figcaption>
-            Skrin sentuh 3.2 inci yang boleh dipusing, dan viewfinder OLED — senang snap gambar atau
-            rakam dari sudut mana pun, bawah matahari pun nampak.
-          </figcaption>
-        </figure>
+        <div class="nikon-set__media">
+          <figure class="nikon-set__detail">
+            ${photo("detail-nikon-back", { sizes: "(min-width: 60rem) 36rem, 92vw" })}
+            <figcaption>
+              Skrin sentuh 3.2 inci yang boleh dipusing, dan viewfinder OLED — senang snap gambar
+              atau rakam dari sudut mana pun, bawah matahari pun nampak.
+            </figcaption>
+          </figure>
+          <figure class="nikon-set__lens">
+            ${photo("detail-nikon-lens", { sizes: "(min-width: 40rem) 14rem, 60vw" })}
+            <figcaption>
+              <strong>Kanta yang datang dengan set: NIKKOR Z DX 16-50mm f/3.5-6.3 VR</strong>
+              Ringan (135 g) dan boleh dipendekkan masa simpan. Zum dari 16mm — muat ramai orang
+              dalam satu frame — sampai 50mm untuk potret. VR bantu kurangkan gambar kabur sebab
+              tangan bergegar.
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>`;

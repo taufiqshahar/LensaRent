@@ -10,7 +10,9 @@ isinya sama dengan kit: `hero-pocket4p`, `detail-gimbal`, `addon-vlog-combo`, `k
 (DJI) dan `detail-hardcase`, `addon-powerbank` (LionShield). Gambar ini dilabel "Gambar: DJI" / "Gambar:
 LionShield" di laman. `addon-lens-filter` ialah ilustrasi AI berdasarkan gambar LionShield,
 dilabel "Gambar: ilustrasi AI" (ADR-030). `camera-nikon-z50ii` ialah gambar rasmi Nikon (hadapan,
-kanta 16-50mm), dilabel "Gambar: Nikon" (ADR-033). Gantikan dengan foto kit sendiri bila ada (lebih dipercayai,
+kanta 16-50mm), dilabel "Gambar: Nikon" (ADR-033); begitu juga `detail-nikon-back` dan
+`detail-nikon-lens` (kanta NIKKOR Z DX 16-50mm sahaja, dari imaging.nikon.com, diputar dan
+latar dibuang dengan `cutout.py`). Gantikan dengan foto kit sendiri bila ada (lebih dipercayai,
 tiada risiko hak cipta): jalankan skrip tanpa `--credit`.
 
 ## Enam foto yang diperlukan

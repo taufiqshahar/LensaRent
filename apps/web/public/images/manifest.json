@@ -34,6 +34,11 @@
     "ratio": [1418, 1000],
     "widths": [480, 960, 1418]
   },
+  "detail-nikon-lens": {
+    "credit": "Nikon",
+    "ratio": [724, 540],
+    "widths": [480, 724]
+  },
   "hero-pocket4p": {
     "credit": "DJI",
     "ratio": [502, 1499],

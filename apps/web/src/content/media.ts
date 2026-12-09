@@ -64,6 +64,11 @@ export const PHOTO_SLOTS = {
     brief: "Belakang Nikon Z50 II, skrin dan EVF kelihatan, latar kosong (landskap).",
     ratio: [3, 2],
   },
+  "detail-nikon-lens": {
+    alt: "Kanta NIKKOR Z DX 16-50mm f/3.5-6.3 VR, kanta zum kecil yang datang dengan set Nikon Z50 II",
+    brief: "Kanta 16-50mm sahaja, serong dari hadapan, latar kosong (landskap).",
+    ratio: [4, 3],
+  },
   "detail-gimbal": {
     alt: "Pandangan dekat gimbal DJI Osmo Pocket 4P dengan kamera 1 inci dan kamera 3x",
     brief: "Close-up gimbal/skrin unit sebenar (potret).",
